@@ -1,0 +1,234 @@
+# MS004 ftgo-application, derived from the repository docker-compose.yml.
+# MS004_SRC must point at the built working copy (see README.md).
+name: ms004
+
+x-kafka-env: &tram
+  EVENTUATELOCAL_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+  EVENTUATELOCAL_ZOOKEEPER_CONNECTION_STRING: zookeeper:2181
+  JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m -XX:MaxMetaspaceSize=192m"
+
+services:
+  zookeeper:
+    image: eventuateio/eventuate-zookeeper:0.15.0.RELEASE
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      KAFKA_HEAP_OPTS: -Xmx64m
+
+  kafka:
+    image: eventuateio/eventuate-kafka:0.15.0.RELEASE
+    depends_on: [zookeeper]
+    environment:
+      KAFKA_LISTENERS: LC://kafka:29092
+      KAFKA_ADVERTISED_LISTENERS: LC://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: LC:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: LC
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_HEAP_OPTS: -Xmx256m
+
+  mysql:
+    build:
+      context: ${MS004_SRC:?}/mysql
+      args:
+        EVENTUATE_COMMON_VERSION: 0.15.0.RELEASE
+        EVENTUATE_SAGA_VERSION: 0.19.0.RELEASE
+    image: ms004-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_USER: mysqluser
+      MYSQL_PASSWORD: mysqlpw
+
+  cdc-service:
+    image: eventuateio/eventuate-cdc-service:0.13.0.RELEASE
+    depends_on: [mysql, kafka]
+    restart: on-failure
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m"
+      EVENTUATELOCAL_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      EVENTUATELOCAL_ZOOKEEPER_CONNECTION_STRING: zookeeper:2181
+      EVENTUATE_CDC_PIPELINE_PIPELINE1_TYPE: eventuate-tram
+      EVENTUATE_CDC_PIPELINE_PIPELINE1_READER: reader1
+      EVENTUATE_CDC_PIPELINE_PIPELINE1_EVENTUATEDATABASESCHEMA: ftgo_consumer_service
+      EVENTUATE_CDC_PIPELINE_PIPELINE2_TYPE: eventuate-tram
+      EVENTUATE_CDC_PIPELINE_PIPELINE2_READER: reader1
+      EVENTUATE_CDC_PIPELINE_PIPELINE2_EVENTUATEDATABASESCHEMA: ftgo_order_service
+      EVENTUATE_CDC_PIPELINE_PIPELINE3_TYPE: eventuate-tram
+      EVENTUATE_CDC_PIPELINE_PIPELINE3_READER: reader1
+      EVENTUATE_CDC_PIPELINE_PIPELINE3_EVENTUATEDATABASESCHEMA: ftgo_kitchen_service
+      EVENTUATE_CDC_PIPELINE_PIPELINE4_TYPE: eventuate-tram
+      EVENTUATE_CDC_PIPELINE_PIPELINE4_READER: reader1
+      EVENTUATE_CDC_PIPELINE_PIPELINE4_EVENTUATEDATABASESCHEMA: ftgo_restaurant_service
+      EVENTUATE_CDC_PIPELINE_PIPELINE5_TYPE: eventuate-tram
+      EVENTUATE_CDC_PIPELINE_PIPELINE5_READER: reader1
+      EVENTUATE_CDC_PIPELINE_PIPELINE5_EVENTUATEDATABASESCHEMA: ftgo_accounting_service
+      EVENTUATE_CDC_PIPELINE_PIPELINE6_TYPE: eventuate-tram
+      EVENTUATE_CDC_PIPELINE_PIPELINE6_READER: reader1
+      EVENTUATE_CDC_PIPELINE_PIPELINE6_EVENTUATEDATABASESCHEMA: ftgoorderhistoryservice
+      EVENTUATE_CDC_PIPELINE_PIPELINE7_TYPE: eventuate-local
+      EVENTUATE_CDC_PIPELINE_PIPELINE7_READER: reader1
+      EVENTUATE_CDC_PIPELINE_PIPELINE7_EVENTUATEDATABASESCHEMA: ftgo_accounting_service
+      EVENTUATE_CDC_PIPELINE_PIPELINE8_TYPE: eventuate-tram
+      EVENTUATE_CDC_PIPELINE_PIPELINE8_READER: reader1
+      EVENTUATE_CDC_PIPELINE_PIPELINE8_EVENTUATEDATABASESCHEMA: ftgo_delivery_service
+      EVENTUATE_CDC_READER_READER1_TYPE: mysql-binlog
+      EVENTUATE_CDC_READER_READER1_DATASOURCEURL: jdbc:mysql://mysql:3306/eventuate
+      EVENTUATE_CDC_READER_READER1_DATASOURCEUSERNAME: root
+      EVENTUATE_CDC_READER_READER1_DATASOURCEPASSWORD: rootpassword
+      EVENTUATE_CDC_READER_READER1_DATASOURCEDRIVERCLASSNAME: com.mysql.jdbc.Driver
+      EVENTUATE_CDC_READER_READER1_LEADERSHIPLOCKPATH: /eventuate/cdc/leader/common
+      EVENTUATE_CDC_READER_READER1_CDCDBUSERNAME: root
+      EVENTUATE_CDC_READER_READER1_CDCDBPASSWORD: rootpassword
+      EVENTUATE_CDC_READER_READER1_READOLDDEBEZIUMDBOFFSETSTORAGETOPIC: "false"
+      EVENTUATE_CDC_READER_READER1_MYSQLBINLOGCLIENTUNIQUEID: 1
+      EVENTUATE_CDC_READER_READER1_OFFSETSTOREKEY: MySqlBinlog
+      EVENTUATE_CDC_READER_READER1_OFFSETSTORAGETOPICNAME: db.history.common
+      EVENTUATE_CDC_READER_READER1_OUTBOXID: 1
+
+  ftgo-consumer-service:
+    build:
+      context: ${MS004_SRC:?}/ftgo-consumer-service
+      args:
+        baseImageVersion: BUILD-15
+    image: ms004-consumer-service
+    ports: ["127.0.0.1:21001:8080"]
+    depends_on: [mysql, kafka, cdc-service]
+    restart: on-failure
+    environment:
+      <<: *tram
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql/ftgo_consumer_service
+      SPRING_DATASOURCE_USERNAME: ftgo_consumer_service_user
+      SPRING_DATASOURCE_PASSWORD: ftgo_consumer_service_password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.jdbc.Driver
+      EVENTUATE_DATABASE_SCHEMA: ftgo_consumer_service
+
+  ftgo-restaurant-service:
+    build:
+      context: ${MS004_SRC:?}/ftgo-restaurant-service
+      args:
+        baseImageVersion: BUILD-15
+    image: ms004-restaurant-service
+    ports: ["127.0.0.1:21002:8080"]
+    depends_on: [mysql, kafka, cdc-service]
+    restart: on-failure
+    environment:
+      <<: *tram
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql/ftgo_restaurant_service
+      SPRING_DATASOURCE_USERNAME: ftgo_restaurant_service_user
+      SPRING_DATASOURCE_PASSWORD: ftgo_restaurant_service_password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.jdbc.Driver
+      EVENTUATE_DATABASE_SCHEMA: ftgo_restaurant_service
+
+  ftgo-order-service:
+    build:
+      context: ${MS004_SRC:?}/ftgo-order-service
+      args:
+        baseImageVersion: BUILD-15
+    image: ms004-order-service
+    ports: ["127.0.0.1:21003:8080"]
+    depends_on: [mysql, kafka, cdc-service]
+    restart: on-failure
+    environment:
+      <<: *tram
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql/ftgo_order_service
+      SPRING_DATASOURCE_USERNAME: ftgo_order_service_user
+      SPRING_DATASOURCE_PASSWORD: ftgo_order_service_password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.jdbc.Driver
+      EVENTUATE_DATABASE_SCHEMA: ftgo_order_service
+
+  ftgo-kitchen-service:
+    build:
+      context: ${MS004_SRC:?}/ftgo-kitchen-service
+      args:
+        baseImageVersion: BUILD-15
+    image: ms004-kitchen-service
+    ports: ["127.0.0.1:21004:8080"]
+    depends_on: [mysql, kafka, cdc-service]
+    restart: on-failure
+    environment:
+      <<: *tram
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql/ftgo_kitchen_service
+      SPRING_DATASOURCE_USERNAME: ftgo_kitchen_service_user
+      SPRING_DATASOURCE_PASSWORD: ftgo_kitchen_service_password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.jdbc.Driver
+      EVENTUATE_DATABASE_SCHEMA: ftgo_kitchen_service
+
+  ftgo-accounting-service:
+    build:
+      context: ${MS004_SRC:?}/ftgo-accounting-service
+      args:
+        baseImageVersion: BUILD-15
+    image: ms004-accounting-service
+    ports: ["127.0.0.1:21005:8080"]
+    depends_on: [mysql, kafka, cdc-service]
+    restart: on-failure
+    environment:
+      <<: *tram
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql/ftgo_accounting_service
+      SPRING_DATASOURCE_USERNAME: ftgo_accounting_service_user
+      SPRING_DATASOURCE_PASSWORD: ftgo_accounting_service_password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.jdbc.Driver
+      EVENTUATE_DATABASE_SCHEMA: ftgo_accounting_service
+
+  ftgo-delivery-service:
+    build:
+      context: ${MS004_SRC:?}/ftgo-delivery-service
+      args:
+        baseImageVersion: BUILD-15
+    image: ms004-delivery-service
+    ports: ["127.0.0.1:21006:8080"]
+    depends_on: [mysql, kafka, cdc-service]
+    restart: on-failure
+    environment:
+      <<: *tram
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql/ftgo_delivery_service
+      SPRING_DATASOURCE_USERNAME: ftgo_delivery_service_user
+      SPRING_DATASOURCE_PASSWORD: ftgo_delivery_service_password
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.jdbc.Driver
+      EVENTUATE_DATABASE_SCHEMA: ftgo_delivery_service
+
+  ftgo-order-history-service:
+    build:
+      context: ${MS004_SRC:?}/ftgo-order-history-service
+      args:
+        baseImageVersion: BUILD-15
+    image: ms004-order-history-service
+    ports: ["127.0.0.1:21007:8080"]
+    depends_on: [kafka, cdc-service, dynamodblocal, dynamodblocal-init]
+    restart: on-failure
+    environment:
+      <<: *tram
+      AWS_ACCESS_KEY_ID: id_key
+      AWS_SECRET_ACCESS_KEY: access_key
+      AWS_DYNAMODB_ENDPOINT_URL: http://dynamodblocal:8000
+      AWS_REGION: us-west-2
+
+  ftgo-api-gateway:
+    build:
+      context: ${MS004_SRC:?}/ftgo-api-gateway
+      args:
+        baseImageVersion: BUILD-15
+    image: ms004-api-gateway
+    ports: ["127.0.0.1:21000:8080"]
+    depends_on: [ftgo-order-service]
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m"
+      ORDER_DESTINATIONS_ORDERSERVICEURL: http://ftgo-order-service:8080
+      ORDER_DESTINATIONS_ORDERHISTORYSERVICEURL: http://ftgo-order-history-service:8080
+      CONSUMER_DESTINATIONS_CONSUMERSERVICEURL: http://ftgo-consumer-service:8080
+
+  dynamodblocal:
+    build: ${MS004_SRC:?}/dynamodblocal
+    image: ms004-dynamodblocal
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx128m
+
+  dynamodblocal-init:
+    build: ${MS004_SRC:?}/dynamodblocal-init
+    image: ms004-dynamodblocal-init
+    depends_on: [dynamodblocal]
+    restart: on-failure
+    environment:
+      AWS_DYNAMODB_ENDPOINT_URL: http://dynamodblocal:8000
+      AWS_ACCESS_KEY_ID: id_key
+      AWS_SECRET_ACCESS_KEY: access_key
+      AWS_REGION: us-west-2
