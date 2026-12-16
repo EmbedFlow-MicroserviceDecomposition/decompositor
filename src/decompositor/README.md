@@ -85,6 +85,8 @@ The static metrics score a class-to-service partition using the dependency graph
 
 Jaccard similarity is the size of the intersection divided by the size of the union. For CHD and CHM, record how the scorer identifies exposed operations, handles empty inputs, and applies cohesion defaults when a service has too few operations for pairwise comparison. Keep those conventions fixed across runs.
 
+Basic defines exposed operations as extracted methods with an incoming cross-service call. Domain terms come from the method name and Javadoc. Jaccard similarity of two empty sets is 1, and a service with fewer than two exposed operations has CHD and CHM of 1. ICP counts distinct directed class-level caller–callee pairs. Basic scores every cut with between 2 and `N - 1` services from one average-linkage Euclidean hierarchy and breaks a CDQ tie in favor of fewer services. Hierarchical clustering stores pairwise distances, so memory grows quadratically with the number of classes.
+
 Use the static ICP definition and recalibrated NED bounds above when reproducing this project's scores. For background on the metrics and their bounds, see the [companion research repository on GitHub](https://github.com/yumyum-web/fyp-paper-1/blob/main/METRIC_BOUNDS_PROOFS.md).
 
 ## CDQ and evaluation

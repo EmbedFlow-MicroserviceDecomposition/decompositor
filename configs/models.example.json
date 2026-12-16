@@ -1,0 +1,15 @@
+{
+  "classes": {
+    "model": "../checkpoints/Meta-Llama-3-8B-Instruct",
+    "adapters": ["../checkpoints/LLM2Vec-MNTP", "../checkpoints/ME-llm2vec-340K"],
+    "instruction": "Given the source code, retrieve the bounded contexts; ",
+    "maxLength": 512,
+    "revision": "REPLACE_WITH_BACKBONE_AND_BOTH_ADAPTER_REVISIONS"
+  },
+  "methods": {
+    "model": "../checkpoints/Meta-Llama-3-8B-Instruct",
+    "adapters": ["../checkpoints/LLM2Vec-MNTP"],
+    "maxLength": 512,
+    "revision": "REPLACE_WITH_BACKBONE_AND_MNTP_ADAPTER_REVISIONS"
+  }
+}

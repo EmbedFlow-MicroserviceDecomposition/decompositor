@@ -2,7 +2,7 @@
 
 FYP Decompositor is a research project that identifies candidate microservice boundaries in Java monoliths. It combines static dependencies with class and method semantics, then scores candidate partitions using Composite Decomposition Quality (CDQ). The intended output is a decomposition report with class-to-service assignments and metric scores.
 
-The repository currently provides the Python and Java build setup, component layout, and dataset workflow. The decomposition pipeline, reference checkpoints, and benchmark datasets are planned.
+The Basic pipeline can extract Java source and decompose it using local semantic checkpoints or a supplied embedding artifact. Full and the benchmark dataset are planned.
 
 ## Getting started
 
@@ -16,7 +16,18 @@ uv run --locked decompositor --help
 mvn -f extractor/pom.xml verify
 ```
 
-The Python command currently provides help and version information. The Maven command builds the JavaParser module.
+### Run Basic
+
+Pass each Java package root, such as `src/main/java`, to the extractor. All source roots are resolved together.
+
+```sh
+mkdir -p runs
+java -jar extractor/target/extractor-0.1.0.jar runs/extraction.json path/to/monolith/src/main/java
+uv run --locked decompositor basic runs/extraction.json runs/vectors.json \
+  --source-revision MONOLITH_COMMIT --output runs/report.json
+```
+
+The Basic command consumes `vectors.json` generated against that exact extraction. Generate it on the same machine or on a workstation and copy it back with the extraction. See the [local embedding setup](configs/#local-semantic-embeddings) and [artifact formats](schemas/). The report includes the chosen partition, scores for every candidate cut, and the source and embedding provenance.
 
 ## Decomposition designs
 
