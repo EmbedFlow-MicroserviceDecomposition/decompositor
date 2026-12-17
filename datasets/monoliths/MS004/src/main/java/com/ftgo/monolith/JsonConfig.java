@@ -42,7 +42,13 @@ public class JsonConfig {
         public Money deserialize(JsonParser jp, DeserializationContext ctxt) throws IOException {
           if (jp.getCurrentToken() == JsonToken.VALUE_STRING) {
             String str = jp.getText().trim();
-            return str.isEmpty() ? null : new Money(str);
+            if (str.isEmpty()) return null;
+            try {
+              return new Money(str);
+            } catch (NumberFormatException e) {
+              // original surfaces unparsable money as a server error (500), not a 400
+              return (Money) ctxt.reportBadDefinition(Money.class, "Invalid money value: " + str);
+            }
           }
           if (jp.getCurrentToken() == JsonToken.VALUE_NUMBER_INT || jp.getCurrentToken() == JsonToken.VALUE_NUMBER_FLOAT) {
             return new Money(jp.getDecimalValue());

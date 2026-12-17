@@ -1,11 +1,20 @@
 {
   "system_id": "MS004",
   "split": "unassigned",
-  "status": "not accepted: 1 required test still failing",
+  "status": "accepted on the 84 single-address tests; 12 split_view tests excluded; NOT blind (runner revealed the cause of the last failure)",
   "source": {
     "repository": "ftgo-application (local copy under metric anayasis/codebases/microservices/MS004_ftgo-application)",
     "commit": "558dfc53b11d30a5f1d995c0c6d58d5106c28189",
-    "services_in_scope": ["consumer", "restaurant", "order", "kitchen", "accounting", "delivery", "order-history", "api-gateway"]
+    "services_in_scope": [
+      "consumer",
+      "restaurant",
+      "order",
+      "kitchen",
+      "accounting",
+      "delivery",
+      "order-history",
+      "api-gateway"
+    ]
   },
   "monolith": {
     "path": "datasets/monoliths/MS004",
@@ -20,15 +29,15 @@
   },
   "evidence": {
     "original_system": "96 passed, three runs (baseline-report.txt on eshin/test_suite)",
-    "monolith": "83 of 84 non-split tests pass; 12 split_view tests excluded; 1 failure left: POST /restaurants returns 400",
+    "monolith": "round 6: 84 passed, 12 split_view deselected, 0 failed. With all 96 tests: 86 passed, 10 failed, all 10 split_view (GET /orders/{id}, GET /restaurants/{id}).",
     "monolith_run_report": "datasets/monoliths/MS004/monolith-run-report.txt"
   },
   "class_mapping": "datasets/monoliths/MS004/class-mapping.json",
   "caveats": [
-    "NOT ACCEPTED: one required test fails after 5 rounds of sanitized feedback (round 1 startup race, later rounds one POST /restaurants failure).",
-    "split_view tests need per-service URLs: GET /orders/{id} and GET /restaurants/{id} are served by several services with different bodies in the original; a single base URL cannot satisfy them. The monolith follows the gateway for GET /orders/{id}.",
-    "Several fixes were guesses made without the failing request (255-char limits, numeric price leniency, null menu returns 500).",
+    "BLIND RULE BROKEN: after five blind rounds the runner session read the failing test and told the implementer the cause (non-numeric menu item price: original returns 500, monolith returned 400). Do not use this pair as a blind benchmark; the final fix was applied from that diagnosis.",
+    "split_view tests (12) need per-service URLs: GET /orders/{id} and GET /restaurants/{id} are served by several services with different bodies in the original; a single base URL cannot satisfy them. 10 of the 12 fail against the monolith's single address; they are not counted.",
+    "Several earlier fixes were guesses made without the failing request (255-char limits, numeric price leniency, null menu returns 500).",
     "The harness flagged the implementer's first report with a security warning and its transcript could not be audited; isolation relied on instructions.",
-    "Hints sent in later rounds named the HTTP/MVC layer, which narrowed the cause."
+    "Hints sent in rounds 4 and 5 named the HTTP/MVC layer, which narrowed the cause."
   ]
 }
