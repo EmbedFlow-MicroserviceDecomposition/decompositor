@@ -1,0 +1,10 @@
+Runner output, final accepted runs (fresh state, then dirty state), BASE_URL=http://127.0.0.1:24080
+Destructive tests (RUN_DESTRUCTIVE=1) were not run against the monolith.
+
+........................................................................ [ 65%]
+...................................sss                                   [100%]
+107 passed, 3 skipped in 1.34s
+
+........................................................................ [ 65%]
+...................................sss                                   [100%]
+107 passed, 3 skipped in 1.08s

@@ -1,0 +1,13 @@
+{
+  "pl.piomin.monolith.MonolithApplication": "shared",
+  "pl.piomin.monolith.WebConfig": "shared",
+  "pl.piomin.monolith.account.AccountApi": "account-service",
+  "pl.piomin.monolith.account.Account": "account-service",
+  "pl.piomin.monolith.account.AccountNotFoundException": "account-service",
+  "pl.piomin.monolith.customer.CustomerApi": "customer-service",
+  "pl.piomin.monolith.customer.Customer": "customer-service",
+  "pl.piomin.monolith.customer.CustomerAccount": "customer-service",
+  "pl.piomin.monolith.customer.CustomerType": "customer-service",
+  "pl.piomin.monolith.customer.CustomerNotFoundException": "customer-service",
+  "pl.piomin.monolith.customer.AccountClient": "customer-service"
+}
