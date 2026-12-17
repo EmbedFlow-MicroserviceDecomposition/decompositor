@@ -1,0 +1,34 @@
+{
+  "system_id": "MS004",
+  "split": "unassigned",
+  "status": "not accepted: 1 required test still failing",
+  "source": {
+    "repository": "ftgo-application (local copy under metric anayasis/codebases/microservices/MS004_ftgo-application)",
+    "commit": "558dfc53b11d30a5f1d995c0c6d58d5106c28189",
+    "services_in_scope": ["consumer", "restaurant", "order", "kitchen", "accounting", "delivery", "order-history", "api-gateway"]
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS004",
+    "generated_by": "low-effort implementer agent in a separate clone of eshin/monolith without tests",
+    "build": "mvn -DskipTests package",
+    "start": "java -jar target/ftgo-monolith.jar (127.0.0.1:26080; in-memory state; in-process message bus replaces Kafka/Eventuate; Spring Boot 2.7.18, JDK 21)"
+  },
+  "suite": {
+    "location": "private (suite folder on branch eshin/test_suite: datasets/test_suites/MS004)",
+    "tests": 96,
+    "split_view_tests": 12
+  },
+  "evidence": {
+    "original_system": "96 passed, three runs (baseline-report.txt on eshin/test_suite)",
+    "monolith": "83 of 84 non-split tests pass; 12 split_view tests excluded; 1 failure left: POST /restaurants returns 400",
+    "monolith_run_report": "datasets/monoliths/MS004/monolith-run-report.txt"
+  },
+  "class_mapping": "datasets/monoliths/MS004/class-mapping.json",
+  "caveats": [
+    "NOT ACCEPTED: one required test fails after 5 rounds of sanitized feedback (round 1 startup race, later rounds one POST /restaurants failure).",
+    "split_view tests need per-service URLs: GET /orders/{id} and GET /restaurants/{id} are served by several services with different bodies in the original; a single base URL cannot satisfy them. The monolith follows the gateway for GET /orders/{id}.",
+    "Several fixes were guesses made without the failing request (255-char limits, numeric price leniency, null menu returns 500).",
+    "The harness flagged the implementer's first report with a security warning and its transcript could not be audited; isolation relied on instructions.",
+    "Hints sent in later rounds named the HTTP/MVC layer, which narrowed the cause."
+  ]
+}
