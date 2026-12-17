@@ -1,0 +1,50 @@
+diff --git a/payment/src/main/resources/db/changelog/data/changelog-0001-provider.sql b/payment/src/main/resources/db/changelog/data/changelog-0001-provider.sql
+index dfc3a5e9..9c3810eb 100644
+--- a/payment/src/main/resources/db/changelog/data/changelog-0001-provider.sql
++++ b/payment/src/main/resources/db/changelog/data/changelog-0001-provider.sql
+@@ -1,7 +1,7 @@
+ --liquibase formatted sql
+ 
+ --changeset hoanglam:paypal
+-insert into payment_provider (id, is_enabled, name, configure_url, landing_view_component_name, additional_settings)
++insert into payment_provider (id, enabled, name, configure_url, landing_view_component_name, additional_settings)
+     values ('PaypalPayment', 'true', 'paypal', 'paypal-config', 'paypal landing view', '{"clientId": "AW7GUe26RhVRlWKHeKHjl43ZqON8NFgJbEOljFDkuBiLlFYWj7mskz77QgVMHkl2M9VBMA5jWMFwxRll", "clientSecret": "ENX1js2V-5bdTe86voCAcyrT6bcRtVzRcvNsdo0XDhDYT_5KEBmlYT7oOBWVVwjPsS4i6bktL1R8eL3j", "mode": "sandbox"}');
+ 
+ 
+diff --git a/payment/src/main/resources/db/changelog/data/changelog-0002-provider.sql b/payment/src/main/resources/db/changelog/data/changelog-0002-provider.sql
+index 3c5d1c1c..f14608ab 100644
+--- a/payment/src/main/resources/db/changelog/data/changelog-0002-provider.sql
++++ b/payment/src/main/resources/db/changelog/data/changelog-0002-provider.sql
+@@ -1,7 +1,7 @@
+ --liquibase formatted sql
+ 
+ --changeset hieunc:cod
+-insert into payment_provider (id, is_enabled, name, configure_url, landing_view_component_name, additional_settings)
++insert into payment_provider (id, enabled, name, configure_url, landing_view_component_name, additional_settings)
+     values ('CodPayment', 'true', 'Cash on Delivery', 'cod-config', 'cod landing view', '');
+ 
+ 
+diff --git a/search/src/main/java/com/yas/search/kafka/config/consumer/ProductCdcKafkaListenerConfig.java b/search/src/main/java/com/yas/search/kafka/config/consumer/ProductCdcKafkaListenerConfig.java
+index 927ae2c5..690a4f8c 100644
+--- a/search/src/main/java/com/yas/search/kafka/config/consumer/ProductCdcKafkaListenerConfig.java
++++ b/search/src/main/java/com/yas/search/kafka/config/consumer/ProductCdcKafkaListenerConfig.java
+@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
+ import org.springframework.context.annotation.Configuration;
+ import org.springframework.kafka.annotation.EnableKafka;
+ import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
++import org.springframework.kafka.listener.ContainerProperties;
+ 
+ /**
+  * Product CDC kafka listener, support convert product cdc message to java object.
+@@ -25,7 +26,9 @@ public class ProductCdcKafkaListenerConfig extends BaseKafkaListenerConfig<Produ
+     @Bean(name = PRODUCT_CDC_LISTENER_CONTAINER_FACTORY)
+     @Override
+     public ConcurrentKafkaListenerContainerFactory<ProductMsgKey, ProductCdcMessage> listenerContainerFactory() {
+-        return super.kafkaListenerContainerFactory();
++        var factory = super.kafkaListenerContainerFactory();
++        factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL);
++        return factory;
+     }
+ 
+ }
+\ No newline at end of file

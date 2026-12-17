@@ -1,0 +1,45 @@
+# MS118 LakesideMutual at 357ca2d, Java services built from source.
+# Deviations from the repository's docker-compose.yml:
+#  - base image eclipse-temurin:21 (openjdk:21-slim-buster is gone); see Dockerfile.java
+#  - no frontends, no spring-boot-admin, no risk-management-server (Node.js, gRPC only)
+#  - customer-self-service rate limit raised (it counts per client IP, and every test
+#    request arrives from the proxy)
+#  - a test-only nginx gives one base URL on 127.0.0.1:20118
+name: ms118
+
+x-java: &java
+  restart: unless-stopped
+  environment: &env
+    CUSTOMERCORE_BASEURL: http://customer-core:8110
+    SPRING_BOOT_ADMIN_CLIENT_ENABLED: "false"
+
+services:
+  customer-core:
+    <<: *java
+    build: {context: "${MS118_SRC:?set MS118_SRC}/customer-core", dockerfile: "${PWD}/Dockerfile.java"}
+    image: ms118/customer-core:357ca2d
+  customer-management-backend:
+    <<: *java
+    build: {context: "${MS118_SRC}/customer-management-backend", dockerfile: "${PWD}/Dockerfile.java"}
+    image: ms118/customer-management-backend:357ca2d
+    depends_on: [customer-core]
+  policy-management-backend:
+    <<: *java
+    build: {context: "${MS118_SRC}/policy-management-backend", dockerfile: "${PWD}/Dockerfile.java"}
+    image: ms118/policy-management-backend:357ca2d
+    depends_on: [customer-core]
+  customer-self-service-backend:
+    <<: *java
+    build: {context: "${MS118_SRC}/customer-self-service-backend", dockerfile: "${PWD}/Dockerfile.java"}
+    image: ms118/customer-self-service-backend:357ca2d
+    environment:
+      <<: *env
+      POLICYMANAGEMENT_TCPBROKERBINDADDRESS: tcp://policy-management-backend:61616
+      RATE_LIMIT_PERMINUTE: "1000000"
+    depends_on: [customer-core, policy-management-backend]
+  proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    ports: ["127.0.0.1:20118:80"]
+    depends_on: [customer-self-service-backend, customer-management-backend, policy-management-backend]

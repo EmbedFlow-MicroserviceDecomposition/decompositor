@@ -1,0 +1,136 @@
+MS021 baseline, source commit 34b37f7e7be433ce72d5f9455e66922a13116749, images built from source (ms021/teastore-*:34b37f7)
+Wed Dec 16 19:40:48 UTC 2026
+
+===== Run 1: after reset (down -v, up), via webui
+============================= test session starts ==============================
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 100 items
+
+test_account.py::test_login_page PASSED                                  [  1%]
+test_account.py::test_login PASSED                                       [  2%]
+test_account.py::test_seeded_users_can_log_in[user0] PASSED              [  3%]
+test_account.py::test_seeded_users_can_log_in[user99] PASSED             [  4%]
+test_account.py::test_bad_credentials_are_refused[user4-wrong] PASSED    [  5%]
+test_account.py::test_bad_credentials_are_refused[user100-password] PASSED [  6%]
+test_account.py::test_bad_credentials_are_refused[nobody-password] PASSED [  7%]
+test_account.py::test_bad_credentials_are_refused[user4-] PASSED         [  8%]
+test_account.py::test_usernames_are_case_insensitive PASSED              [  9%]
+test_account.py::test_login_without_password_field_goes_home PASSED      [ 10%]
+test_account.py::test_login_from_the_cart_returns_to_the_cart PASSED     [ 11%]
+test_account.py::test_logout PASSED                                      [ 12%]
+test_account.py::test_sessions_are_per_visitor PASSED                    [ 13%]
+test_account.py::test_failed_login_keeps_the_current_session[user8-wrong] PASSED [ 14%]
+test_account.py::test_failed_login_keeps_the_current_session[nobody-password] PASSED [ 15%]
+test_account.py::test_profile_needs_login PASSED                         [ 16%]
+test_account.py::test_profile_shows_the_user PASSED                      [ 17%]
+test_account.py::test_checkout_needs_login PASSED                        [ 18%]
+test_account.py::test_checkout_with_empty_cart_goes_home PASSED          [ 19%]
+test_account.py::test_checkout_shows_the_order_form PASSED               [ 20%]
+test_account.py::test_checkout_saves_changed_quantities PASSED           [ 21%]
+test_account.py::test_place_order PASSED                                 [ 22%]
+test_account.py::test_orders_are_per_user PASSED                         [ 23%]
+test_account.py::test_incomplete_order_form_is_shown_again[firstname] PASSED [ 24%]
+test_account.py::test_incomplete_order_form_is_shown_again[lastname] PASSED [ 25%]
+test_account.py::test_incomplete_order_form_is_shown_again[address1] PASSED [ 26%]
+test_account.py::test_incomplete_order_form_is_shown_again[address2] PASSED [ 27%]
+test_account.py::test_incomplete_order_form_is_shown_again[cardtype] PASSED [ 28%]
+test_account.py::test_incomplete_order_form_is_shown_again[cardnumber] PASSED [ 29%]
+test_account.py::test_incomplete_order_form_is_shown_again[expirydate] PASSED [ 30%]
+test_account.py::test_bad_expiry_date_is_a_server_error[2031-12] PASSED  [ 31%]
+test_account.py::test_bad_expiry_date_is_a_server_error[13/2031] PASSED  [ 32%]
+test_account.py::test_bad_expiry_date_is_a_server_error[soon] PASSED     [ 33%]
+test_account.py::test_confirming_without_login_is_not_found PASSED       [ 34%]
+test_account.py::test_order_total_uses_quantities PASSED                 [ 35%]
+test_cart.py::test_new_visitor_has_an_empty_cart PASSED                  [ 36%]
+test_cart.py::test_add_to_cart PASSED                                    [ 37%]
+test_cart.py::test_message_is_shown_once PASSED                          [ 38%]
+test_cart.py::test_adding_again_increases_quantity PASSED                [ 39%]
+test_cart.py::test_cart_with_several_products PASSED                     [ 40%]
+test_cart.py::test_update_quantities PASSED                              [ 41%]
+test_cart.py::test_update_ignores_products_not_in_cart PASSED            [ 42%]
+test_cart.py::test_quantity_zero_is_ignored PASSED                       [ 43%]
+test_cart.py::test_invalid_quantity_is_a_server_error[-2] PASSED         [ 44%]
+test_cart.py::test_invalid_quantity_is_a_server_error[x] PASSED          [ 45%]
+test_cart.py::test_invalid_quantity_is_a_server_error[1.5] PASSED        [ 46%]
+test_cart.py::test_remove_from_cart PASSED                               [ 47%]
+test_cart.py::test_removing_the_last_item_empties_the_cart PASSED        [ 48%]
+test_cart.py::test_adding_an_unknown_product_is_not_found PASSED         [ 49%]
+test_cart.py::test_carts_belong_to_one_visitor PASSED                    [ 50%]
+test_cart.py::test_cart_shows_recommendations PASSED                     [ 51%]
+test_cart.py::test_cart_survives_login PASSED                            [ 52%]
+test_cart.py::test_logout_empties_the_cart PASSED                        [ 53%]
+test_catalog.py::test_home_lists_the_categories PASSED                   [ 54%]
+test_catalog.py::test_home_shows_the_store_icon PASSED                   [ 55%]
+test_catalog.py::test_category_page_shows_its_products PASSED            [ 56%]
+test_catalog.py::test_every_category_has_its_own_products[Black Tea] PASSED [ 57%]
+test_catalog.py::test_every_category_has_its_own_products[Green Tea] PASSED [ 58%]
+test_catalog.py::test_every_category_has_its_own_products[Herbal Tea] PASSED [ 59%]
+test_catalog.py::test_every_category_has_its_own_products[Rooibos] PASSED [ 60%]
+test_catalog.py::test_every_category_has_its_own_products[White Tea] PASSED [ 61%]
+test_catalog.py::test_all_products_of_a_category_can_be_paged_through PASSED [ 62%]
+test_catalog.py::test_categories_do_not_share_products PASSED            [ 63%]
+test_catalog.py::test_pagination_links[1-expected0] PASSED               [ 64%]
+test_catalog.py::test_pagination_links[2-expected1] PASSED               [ 65%]
+test_catalog.py::test_pagination_links[3-expected2] PASSED               [ 66%]
+test_catalog.py::test_pagination_links[5-expected3] PASSED               [ 67%]
+test_catalog.py::test_page_beyond_the_last_shows_the_first[6] PASSED     [ 68%]
+test_catalog.py::test_page_beyond_the_last_shows_the_first[999] PASSED   [ 69%]
+test_catalog.py::test_pages_do_not_overlap PASSED                        [ 70%]
+test_catalog.py::test_products_per_page_can_be_chosen[5-20] PASSED       [ 71%]
+test_catalog.py::test_products_per_page_can_be_chosen[10-10] PASSED      [ 72%]
+test_catalog.py::test_products_per_page_can_be_chosen[30-4] PASSED       [ 73%]
+test_catalog.py::test_products_per_page_can_be_chosen[50-2] PASSED       [ 74%]
+test_catalog.py::test_products_per_page_is_per_visitor PASSED            [ 75%]
+test_catalog.py::test_last_page_with_small_page_size PASSED              [ 76%]
+test_catalog.py::test_product_page PASSED                                [ 77%]
+test_catalog.py::test_product_page_recommends_other_products PASSED      [ 78%]
+test_catalog.py::test_every_product_on_a_page_opens PASSED               [ 79%]
+test_catalog.py::test_unknown_item_is_not_found[product] PASSED          [ 80%]
+test_catalog.py::test_unknown_item_is_not_found[category] PASSED         [ 81%]
+test_catalog.py::test_non_numeric_item_is_a_server_error[product] PASSED [ 82%]
+test_catalog.py::test_non_numeric_item_is_a_server_error[category] PASSED [ 83%]
+test_catalog.py::test_missing_item_parameter_goes_home[product] PASSED   [ 84%]
+test_catalog.py::test_missing_item_parameter_goes_home[category] PASSED  [ 85%]
+test_pages.py::test_about_page PASSED                                    [ 86%]
+test_pages.py::test_status_page PASSED                                   [ 87%]
+test_pages.py::test_database_page_offers_regeneration PASSED             [ 88%]
+test_pages.py::test_ready_endpoint PASSED                                [ 89%]
+test_pages.py::test_unknown_and_bare_pages_go_home[nonexistent] PASSED   [ 90%]
+test_pages.py::test_unknown_and_bare_pages_go_home[error] PASSED         [ 91%]
+test_pages.py::test_unknown_and_bare_pages_go_home[loginAction] PASSED   [ 92%]
+test_pages.py::test_pages_show_the_category_menu[] PASSED                [ 93%]
+test_pages.py::test_pages_show_the_category_menu[category] PASSED        [ 94%]
+test_pages.py::test_pages_show_the_category_menu[product] PASSED         [ 95%]
+test_pages.py::test_pages_show_the_category_menu[cart] PASSED            [ 96%]
+test_pages.py::test_pages_show_the_category_menu[login] PASSED           [ 97%]
+test_pages.py::test_pages_show_the_category_menu[order] PASSED           [ 98%]
+test_pages.py::test_pages_show_the_category_menu[profile] PASSED         [ 99%]
+test_zz_database.py::test_regenerating_the_database_resets_orders_and_keeps_the_catalogue PASSED [100%]
+
+============================= 100 passed in 34.96s =============================
+
+===== Run 2: no reset (dirty state)
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 11.51s
+
+===== Run 3: no reset, reversed order
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 10.68s
+
+===== Run 4: after second reset
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 34.42s
+
+===== Run 5: through run_suite.sh (sanitized output)
+run MS021-20261216T194249Z
+system MS021: 100 passed, 0 failed, 0 skipped
+
+===== Run 6: no reset, third pass
+........................................................................ [ 72%]
+............................                                             [100%]
+100 passed in 10.84s

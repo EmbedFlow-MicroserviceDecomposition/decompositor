@@ -1,0 +1,69 @@
+# MS032 event-sourcing-microservices-example at f6fedc8, using the published
+# hyperskale/* images (pushed 2022-11-26, minutes after f6fedc8).
+# Deviations from the repository's docker-compose.yml:
+#  - infrastructure pinned: cp-kafka/cp-zookeeper 7.5.3 (newer drop ZooKeeper), postgres 15
+#  - amd64 images run under emulation; restart on failure while dependencies start
+#  - only the edge gateway is published, on 127.0.0.1:20320
+name: ms032
+
+x-app: &app
+  platform: linux/amd64
+  restart: unless-stopped
+  environment:
+    SPRING_PROFILES_ACTIVE: docker
+    PROMETHEUS_URL: "prometheus-pushgateway:9091"
+
+services:
+  discovery-service:
+    <<: *app
+    image: hyperskale/discovery-service:0.0.1-SNAPSHOT
+
+  edge-service:
+    <<: *app
+    image: hyperskale/edge-service:0.0.1-SNAPSHOT
+    ports: ["127.0.0.1:20320:9000"]
+
+  friend-service:
+    <<: *app
+    image: hyperskale/friend-service:0.0.2-SNAPSHOT
+    depends_on: [friend-db, kafka, discovery-service]
+
+  user-service:
+    <<: *app
+    image: hyperskale/user-service:0.0.2-SNAPSHOT
+    depends_on: [user-db, kafka, discovery-service]
+
+  recommendation-service:
+    <<: *app
+    image: hyperskale/recommendation-service:0.0.1-SNAPSHOT
+    depends_on: [neo4j, kafka, discovery-service]
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.3
+    restart: unless-stopped
+    environment:
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092
+      KAFKA_BROKER_ID: 1
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:32181
+    depends_on: [zookeeper]
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.3
+    restart: unless-stopped
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 32181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  friend-db:
+    image: postgres:15
+    environment: {POSTGRES_PASSWORD: example}
+
+  user-db:
+    image: postgres:15
+    environment: {POSTGRES_PASSWORD: example}
+
+  neo4j:
+    image: neo4j:3.5.0
+    platform: linux/amd64
+    environment: {NEO4J_AUTH: none}

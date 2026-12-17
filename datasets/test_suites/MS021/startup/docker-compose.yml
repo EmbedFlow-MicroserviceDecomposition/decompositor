@@ -1,0 +1,44 @@
+# MS021 TeaStore at 34b37f7, built from source (examples/docker/docker-compose_default.yaml
+# with images built locally; see README for the build). Native arm64.
+# Deviations from the repository's compose file:
+#  - locally built images tagged 34b37f7 instead of descartesresearch/*:latest
+#  - start order registry/db -> persistence -> others; restart on failure
+#  - only the webui is published, on 127.0.0.1:20210
+name: ms021
+
+x-svc: &svc
+  restart: unless-stopped
+
+services:
+  registry:
+    <<: *svc
+    image: ms021/teastore-registry:34b37f7
+  db:
+    <<: *svc
+    image: ms021/teastore-db:34b37f7
+  persistence:
+    <<: *svc
+    image: ms021/teastore-persistence:34b37f7
+    environment: {HOST_NAME: persistence, REGISTRY_HOST: registry, DB_HOST: db, DB_PORT: "3306"}
+    depends_on: [registry, db]
+  auth:
+    <<: *svc
+    image: ms021/teastore-auth:34b37f7
+    environment: {HOST_NAME: auth, REGISTRY_HOST: registry}
+    depends_on: [persistence]
+  image:
+    <<: *svc
+    image: ms021/teastore-image:34b37f7
+    environment: {HOST_NAME: image, REGISTRY_HOST: registry}
+    depends_on: [persistence]
+  recommender:
+    <<: *svc
+    image: ms021/teastore-recommender:34b37f7
+    environment: {HOST_NAME: recommender, REGISTRY_HOST: registry}
+    depends_on: [persistence]
+  webui:
+    <<: *svc
+    image: ms021/teastore-webui:34b37f7
+    environment: {HOST_NAME: webui, REGISTRY_HOST: registry}
+    depends_on: [auth, image, recommender]
+    ports: ["127.0.0.1:20210:8080"]

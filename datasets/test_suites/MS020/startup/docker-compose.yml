@@ -1,0 +1,79 @@
+# MS020 piggymetrics at 6bb2cf9, using the published images tagged fd5ee3c
+# (only README.md differs between fd5ee3c and 6bb2cf9).
+# Deviations from the repository's docker-compose.yml:
+#  - pinned image tags instead of latest
+#  - monitoring and turbine-stream-service (Hystrix dashboards) are not run
+#  - rates.url points at a local stub of the external exchange-rates API
+#  - only the gateway is published, on 127.0.0.1:20400
+name: ms020
+
+x-svc: &svc
+  platform: linux/amd64
+  restart: unless-stopped
+  env_file: ms020.env
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.8-management
+    restart: unless-stopped
+
+  rates-stub:
+    image: nginx:1.27-alpine
+    volumes: ["./rates-stub.conf:/etc/nginx/conf.d/default.conf:ro"]
+
+  config:
+    <<: *svc
+    image: sqshq/piggymetrics-config:fd5ee3c
+    environment:
+      SPRING_APPLICATION_JSON: '{"spring.cloud.config.server.overrides": {"rates.url": "http://rates-stub"}}'
+
+  registry:
+    <<: *svc
+    image: sqshq/piggymetrics-registry:fd5ee3c
+    depends_on: {config: {condition: service_healthy}}
+
+  gateway:
+    <<: *svc
+    image: sqshq/piggymetrics-gateway:fd5ee3c
+    depends_on: {config: {condition: service_healthy}}
+    ports: ["127.0.0.1:20400:4000"]
+
+  auth-service:
+    <<: *svc
+    image: sqshq/piggymetrics-auth-service:fd5ee3c
+    depends_on: {config: {condition: service_healthy}}
+
+  auth-mongodb:
+    <<: *svc
+    image: sqshq/piggymetrics-mongodb:fd5ee3c
+
+  account-service:
+    <<: *svc
+    image: sqshq/piggymetrics-account-service:fd5ee3c
+    depends_on: {config: {condition: service_healthy}}
+
+  account-mongodb:
+    <<: *svc
+    image: sqshq/piggymetrics-mongodb:fd5ee3c
+    environment:
+      INIT_DUMP: account-service-dump.js
+
+  statistics-service:
+    <<: *svc
+    image: sqshq/piggymetrics-statistics-service:fd5ee3c
+    depends_on:
+      config: {condition: service_healthy}
+      rates-stub: {condition: service_started}
+
+  statistics-mongodb:
+    <<: *svc
+    image: sqshq/piggymetrics-mongodb:fd5ee3c
+
+  notification-service:
+    <<: *svc
+    image: sqshq/piggymetrics-notification-service:fd5ee3c
+    depends_on: {config: {condition: service_healthy}}
+
+  notification-mongodb:
+    <<: *svc
+    image: sqshq/piggymetrics-mongodb:fd5ee3c

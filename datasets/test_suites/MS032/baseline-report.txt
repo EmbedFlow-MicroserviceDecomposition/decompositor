@@ -1,0 +1,114 @@
+MS032 baseline, source commit f6fedc89a5269ca1d64f5cab74b5a4fdee5e1a52, images hyperskale/*:0.0.1/0.0.2-SNAPSHOT
+Wed Dec 16 19:11:32 UTC 2026
+
+===== Run 1: after reset (down -v, up), via gateway
+============================= test session starts ==============================
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 78 items
+
+test_flows.py::test_small_social_network PASSED                          [  1%]
+test_flows.py::test_separate_networks_do_not_mix PASSED                  [  2%]
+test_flows.py::test_unknown_routes_are_not_found PASSED                  [  3%]
+test_friends.py::test_add_friend_returns_friendship PASSED               [  5%]
+test_friends.py::test_friendship_can_be_read_by_id PASSED                [  6%]
+test_friends.py::test_friends_list_shows_own_friendships PASSED          [  7%]
+test_friends.py::test_friendships_are_one_way PASSED                     [  8%]
+test_friends.py::test_friendship_can_be_added_in_both_directions PASSED  [ 10%]
+test_friends.py::test_new_user_has_no_friends PASSED                     [ 11%]
+test_friends.py::test_friends_of_unknown_user_is_empty PASSED            [ 12%]
+test_friends.py::test_unknown_friendship_is_empty PASSED                 [ 14%]
+test_friends.py::test_duplicate_friendship_is_a_server_error PASSED      [ 15%]
+test_friends.py::test_befriending_oneself_is_a_server_error PASSED       [ 16%]
+test_friends.py::test_befriending_unknown_users_is_a_server_error[user] PASSED [ 17%]
+test_friends.py::test_befriending_unknown_users_is_a_server_error[friend] PASSED [ 19%]
+test_friends.py::test_befriending_unknown_users_is_a_server_error[both] PASSED [ 20%]
+test_friends.py::test_add_friend_needs_friend_id PASSED                  [ 21%]
+test_friends.py::test_non_integer_ids_are_rejected[abc-1] PASSED         [ 23%]
+test_friends.py::test_non_integer_ids_are_rejected[1-abc] PASSED         [ 24%]
+test_friends.py::test_non_integer_ids_are_rejected[1.5-2] PASSED         [ 25%]
+test_friends.py::test_non_integer_lookup_is_rejected[/friend/v1/users/abc/friends] PASSED [ 26%]
+test_friends.py::test_non_integer_lookup_is_rejected[/friend/v1/friends/abc] PASSED [ 28%]
+test_friends.py::test_remove_friend PASSED                               [ 29%]
+test_friends.py::test_removed_friendship_can_be_added_again PASSED       [ 30%]
+test_friends.py::test_remove_only_affects_that_direction PASSED          [ 32%]
+test_friends.py::test_removing_a_missing_friendship_is_a_server_error PASSED [ 33%]
+test_friends.py::test_removed_friendship_id_reads_as_empty PASSED        [ 34%]
+test_friends.py::test_remove_friend_needs_friend_id PASSED               [ 35%]
+test_recommendations.py::test_new_user_has_no_recommendations PASSED     [ 37%]
+test_recommendations.py::test_unknown_user_has_no_recommendations PASSED [ 38%]
+test_recommendations.py::test_friend_of_a_friend_is_recommended PASSED   [ 39%]
+test_recommendations.py::test_recommendation_shows_the_user PASSED       [ 41%]
+test_recommendations.py::test_weight_counts_mutual_friends_and_orders_results PASSED [ 42%]
+test_recommendations.py::test_existing_friends_are_not_recommended PASSED [ 43%]
+test_recommendations.py::test_removing_a_friendship_updates_recommendations PASSED [ 44%]
+test_recommendations.py::test_renamed_user_shows_new_name PASSED         [ 46%]
+test_recommendations.py::test_reciprocal_friendship_recommends_oneself_and_counts_twice PASSED [ 47%]
+test_recommendations.py::test_mutual_friends PASSED                      [ 48%]
+test_recommendations.py::test_mutual_friends_show_the_users PASSED       [ 50%]
+test_recommendations.py::test_mutual_friends_listed_once PASSED          [ 51%]
+test_recommendations.py::test_no_mutual_friends PASSED                   [ 52%]
+test_recommendations.py::test_removing_a_friendship_updates_mutual_friends PASSED [ 53%]
+test_recommendations.py::test_mutual_friends_need_friend_id PASSED       [ 55%]
+test_recommendations.py::test_non_integer_ids_are_rejected[/recommendation/v1/users/abc/commands/recommendFriends] PASSED [ 56%]
+test_recommendations.py::test_non_integer_ids_are_rejected[/recommendation/v1/users/abc/commands/findMutualFriends?friendId=1] PASSED [ 57%]
+test_recommendations.py::test_failed_friendship_changes_nothing PASSED   [ 58%]
+test_users.py::test_create_returns_user PASSED                           [ 60%]
+test_users.py::test_created_user_can_be_read PASSED                      [ 61%]
+test_users.py::test_each_user_gets_its_own_id PASSED                     [ 62%]
+test_users.py::test_same_names_make_separate_users PASSED                [ 64%]
+test_users.py::test_names_are_kept_as_sent[-] PASSED                     [ 65%]
+test_users.py::test_names_are_kept_as_sent[Zo\xeb-\xd1\xfa\xf1ez \u674e] PASSED [ 66%]
+test_users.py::test_names_are_kept_as_sent[first2-y] PASSED              [ 67%]
+test_users.py::test_names_are_kept_as_sent[O'Brien-a"b] PASSED           [ 69%]
+test_users.py::test_unknown_fields_are_ignored PASSED                    [ 70%]
+test_users.py::test_missing_names_are_a_server_error[body0] PASSED       [ 71%]
+test_users.py::test_missing_names_are_a_server_error[body1] PASSED       [ 73%]
+test_users.py::test_missing_names_are_a_server_error[body2] PASSED       [ 74%]
+test_users.py::test_missing_names_are_a_server_error[body3] PASSED       [ 75%]
+test_users.py::test_client_supplied_id_is_a_server_error PASSED          [ 76%]
+test_users.py::test_unreadable_body_is_rejected[] PASSED                 [ 78%]
+test_users.py::test_unreadable_body_is_rejected[{bad] PASSED             [ 79%]
+test_users.py::test_unreadable_body_is_rejected[[]] PASSED               [ 80%]
+test_users.py::test_unreadable_body_is_rejected["text"] PASSED           [ 82%]
+test_users.py::test_unreadable_body_is_rejected[null] PASSED             [ 83%]
+test_users.py::test_non_json_body_is_rejected PASSED                     [ 84%]
+test_users.py::test_unknown_user_is_a_server_error[0] PASSED             [ 85%]
+test_users.py::test_unknown_user_is_a_server_error[-1] PASSED            [ 87%]
+test_users.py::test_unknown_user_is_a_server_error[999999999] PASSED     [ 88%]
+test_users.py::test_non_integer_user_id_is_rejected[abc] PASSED          [ 89%]
+test_users.py::test_non_integer_user_id_is_rejected[1.5] PASSED          [ 91%]
+test_users.py::test_update_changes_names PASSED                          [ 92%]
+test_users.py::test_update_ignores_timestamps_in_body PASSED             [ 93%]
+test_users.py::test_update_touches_only_that_user PASSED                 [ 94%]
+test_users.py::test_update_with_mismatched_id_is_a_server_error PASSED   [ 96%]
+test_users.py::test_update_without_id_is_a_server_error PASSED           [ 97%]
+test_users.py::test_update_with_missing_name_is_a_server_error PASSED    [ 98%]
+test_users.py::test_update_of_unknown_user_is_a_server_error PASSED      [100%]
+
+======================== 78 passed in 162.07s (0:02:42) ========================
+
+===== Run 2: no reset (dirty state)
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 88.84s (0:01:28)
+
+===== Run 3: no reset, reversed order
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 85.91s (0:01:25)
+
+===== Run 4: after second reset
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 183.28s (0:03:03)
+
+===== Run 5: through run_suite.sh (sanitized output)
+run MS032-20261216T192029Z
+system MS032: 78 passed, 0 failed, 0 skipped
+
+===== Diagnostic: USER_SETTLE=0 (no pause between creating and befriending users; not part of the acceptance runs)
+........................................................................ [ 92%]
+......                                                                   [100%]
+78 passed in 28.99s

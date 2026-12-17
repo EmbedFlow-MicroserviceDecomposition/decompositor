@@ -1,0 +1,171 @@
+MS118 baseline, source commit 357ca2db7e6b814fce663183f2be954b051e6be4, images built from source (ms118/*:357ca2d)
+Thu Dec 17 06:53:09 UTC 2026
+
+Note: earlier attempts (kept privately in reports/) exposed a race in the original (README, suspected bug 9); the acceptance tests now tolerate it.
+
+===== Run 1: after reset (down -v, up), via test proxy
+============================= test session starts ==============================
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 128 items
+
+test_policies.py::test_seed_policy PASSED                                [  0%]
+test_policies.py::test_create_policy PASSED                              [  1%]
+test_policies.py::test_policies_of_a_customer PASSED                     [  2%]
+test_policies.py::test_new_customer_has_no_policies PASSED               [  3%]
+test_policies.py::test_update_policy PASSED                              [  3%]
+test_policies.py::test_delete_policy PASSED                              [  4%]
+test_policies.py::test_deleting_twice_is_still_no_content PASSED         [  5%]
+test_policies.py::test_unknown_policy_is_not_found PASSED                [  6%]
+test_policies.py::test_policy_for_unknown_customer_is_refused PASSED     [  7%]
+test_policies.py::test_invalid_policy_is_a_server_error[change0] PASSED  [  7%]
+test_policies.py::test_invalid_policy_is_a_server_error[change1] PASSED  [  8%]
+test_policies.py::test_invalid_policy_is_a_server_error[change2] PASSED  [  9%]
+test_policies.py::test_negative_amounts_are_accepted PASSED              [ 10%]
+test_policies.py::test_policy_list_pages PASSED                          [ 10%]
+test_policies.py::test_newest_policies_come_first PASSED                 [ 11%]
+test_policies.py::test_default_page_size PASSED                          [ 12%]
+test_policies.py::test_negative_page_size_is_a_server_error PASSED       [ 13%]
+test_policies.py::test_policy_can_include_the_customer PASSED            [ 14%]
+test_policies.py::test_customer_directory_pages[/customer-management] PASSED [ 14%]
+test_policies.py::test_customer_directory_pages[/policy-management] PASSED [ 15%]
+test_policies.py::test_customer_directory_filter[/customer-management] PASSED [ 16%]
+test_policies.py::test_customer_directory_filter[/policy-management] PASSED [ 17%]
+test_policies.py::test_seed_customer_is_found_by_name PASSED             [ 17%]
+test_policies.py::test_unknown_customer_is_not_found_for_staff[/customer-management] PASSED [ 18%]
+test_policies.py::test_unknown_customer_is_not_found_for_staff[/policy-management] PASSED [ 19%]
+test_policies.py::test_staff_update_customer_profile PASSED              [ 20%]
+test_policies.py::test_staff_update_of_unknown_customer PASSED           [ 21%]
+test_policies.py::test_staff_update_with_invalid_phone_is_a_bad_gateway PASSED [ 21%]
+test_policies.py::test_new_customer_has_an_empty_interaction_log PASSED  [ 22%]
+test_policies.py::test_acknowledging_without_interactions_is_not_found PASSED [ 23%]
+test_policies.py::test_notifications_list PASSED                         [ 24%]
+test_policies.py::test_risk_factor[8640-80-20-40] PASSED                 [ 25%]
+test_policies.py::test_risk_factor[8640-80-30-20] PASSED                 [ 25%]
+test_policies.py::test_risk_factor[8640-80-45-50] PASSED                 [ 26%]
+test_policies.py::test_risk_factor[8640-80-55-60] PASSED                 [ 27%]
+test_policies.py::test_risk_factor[8640-80-65-70] PASSED                 [ 28%]
+test_policies.py::test_risk_factor[8640-80-80-90] PASSED                 [ 28%]
+test_policies.py::test_risk_factor[8640-80-95-100] PASSED                [ 29%]
+test_policies.py::test_risk_factor[1200-80-20-40] PASSED                 [ 30%]
+test_policies.py::test_risk_factor[1200-80-30-20] PASSED                 [ 31%]
+test_policies.py::test_risk_factor[1200-80-45-50] PASSED                 [ 32%]
+test_policies.py::test_risk_factor[1200-80-55-60] PASSED                 [ 32%]
+test_policies.py::test_risk_factor[1200-80-65-70] PASSED                 [ 33%]
+test_policies.py::test_risk_factor[1200-80-80-90] PASSED                 [ 34%]
+test_policies.py::test_risk_factor[1200-80-95-100] PASSED                [ 35%]
+test_policies.py::test_risk_factor[5630-10-20-40] PASSED                 [ 35%]
+test_policies.py::test_risk_factor[5630-10-30-20] PASSED                 [ 36%]
+test_policies.py::test_risk_factor[5630-10-45-50] PASSED                 [ 37%]
+test_policies.py::test_risk_factor[5630-10-55-60] PASSED                 [ 38%]
+test_policies.py::test_risk_factor[5630-10-65-70] PASSED                 [ 39%]
+test_policies.py::test_risk_factor[5630-10-80-90] PASSED                 [ 39%]
+test_policies.py::test_risk_factor[5630-10-95-100] PASSED                [ 40%]
+test_policies.py::test_risk_factor[3000-30-20-40] PASSED                 [ 41%]
+test_policies.py::test_risk_factor[3000-30-30-20] PASSED                 [ 42%]
+test_policies.py::test_risk_factor[3000-30-45-50] PASSED                 [ 42%]
+test_policies.py::test_risk_factor[3000-30-55-60] PASSED                 [ 43%]
+test_policies.py::test_risk_factor[3000-30-65-70] PASSED                 [ 44%]
+test_policies.py::test_risk_factor[3000-30-80-90] PASSED                 [ 45%]
+test_policies.py::test_risk_factor[3000-30-95-100] PASSED                [ 46%]
+test_policies.py::test_risk_factor[abcd-0-20-40] PASSED                  [ 46%]
+test_policies.py::test_risk_factor[abcd-0-30-20] PASSED                  [ 47%]
+test_policies.py::test_risk_factor[abcd-0-45-50] PASSED                  [ 48%]
+test_policies.py::test_risk_factor[abcd-0-55-60] PASSED                  [ 49%]
+test_policies.py::test_risk_factor[abcd-0-65-70] PASSED                  [ 50%]
+test_policies.py::test_risk_factor[abcd-0-80-90] PASSED                  [ 50%]
+test_policies.py::test_risk_factor[abcd-0-95-100] PASSED                 [ 51%]
+test_policies.py::test_risk_factor_age_boundaries[25-40] PASSED          [ 52%]
+test_policies.py::test_risk_factor_age_boundaries[26-20] PASSED          [ 53%]
+test_policies.py::test_risk_factor_age_boundaries[40-20] PASSED          [ 53%]
+test_policies.py::test_risk_factor_age_boundaries[41-50] PASSED          [ 54%]
+test_policies.py::test_risk_factor_age_boundaries[90-90] PASSED          [ 55%]
+test_policies.py::test_risk_factor_age_boundaries[91-100] PASSED         [ 56%]
+test_policies.py::test_risk_factor_without_birthday_is_a_server_error PASSED [ 57%]
+test_policies.py::test_policy_without_type_breaks_policy_lists SKIPPED   [ 57%]
+test_quotes.py::test_customer_requests_a_quote PASSED                    [ 58%]
+test_quotes.py::test_request_is_listed_for_the_customer PASSED           [ 59%]
+test_quotes.py::test_staff_see_the_request PASSED                        [ 60%]
+test_quotes.py::test_staff_quote_reaches_the_customer PASSED             [ 60%]
+test_quotes.py::test_accepting_a_quote_creates_a_policy PASSED           [ 61%]
+test_quotes.py::test_customer_view_does_not_show_the_policy_id PASSED    [ 62%]
+test_quotes.py::test_customer_rejects_the_quote PASSED                   [ 63%]
+test_quotes.py::test_staff_reject_the_request PASSED                     [ 64%]
+test_quotes.py::test_quote_after_rejection_is_a_server_error PASSED      [ 64%]
+test_quotes.py::test_customer_cannot_accept_before_a_quote PASSED        [ 65%]
+test_quotes.py::test_decision_cannot_be_changed[QUOTE_REJECTED-QUOTE_ACCEPTED] PASSED [ 66%]
+test_quotes.py::test_decision_cannot_be_changed[QUOTE_ACCEPTED-QUOTE_REJECTED] PASSED [ 67%]
+test_quotes.py::test_unknown_customer_decision_is_ignored PASSED         [ 67%]
+test_quotes.py::test_unknown_staff_response_is_ignored PASSED            [ 68%]
+test_quotes.py::test_quote_without_amounts_is_a_server_error PASSED      [ 69%]
+test_quotes.py::test_other_customers_cannot_see_or_decide PASSED         [ 70%]
+test_quotes.py::test_customer_cannot_request_for_someone_else PASSED     [ 71%]
+test_quotes.py::test_quote_requests_need_login PASSED                    [ 71%]
+test_quotes.py::test_incomplete_quote_request_is_a_server_error PASSED   [ 72%]
+test_quotes.py::test_unknown_quote_request_is_not_found[customer] PASSED [ 73%]
+test_quotes.py::test_unknown_quote_request_is_not_found[staff] PASSED    [ 74%]
+test_quotes.py::test_quote_expires PASSED                                [ 75%]
+test_quotes.py::test_quote_with_far_expiry_does_not_expire PASSED        [ 75%]
+test_self_service.py::test_seeded_user_can_log_in PASSED                 [ 76%]
+test_self_service.py::test_current_user PASSED                           [ 77%]
+test_self_service.py::test_bad_credentials_are_refused[admin@example.com-wrong] PASSED [ 78%]
+test_self_service.py::test_bad_credentials_are_refused[nobody@example.com-1password] PASSED [ 78%]
+test_self_service.py::test_bad_credentials_are_refused[admin@example.com-] PASSED [ 79%]
+test_self_service.py::test_current_user_needs_a_valid_token[headers0] PASSED [ 80%]
+test_self_service.py::test_current_user_needs_a_valid_token[headers1] PASSED [ 81%]
+test_self_service.py::test_signup_then_login PASSED                      [ 82%]
+test_self_service.py::test_password_is_checked_after_signup PASSED       [ 82%]
+test_self_service.py::test_duplicate_signup_is_unauthorized PASSED       [ 83%]
+test_self_service.py::test_incomplete_signup_is_unauthorized[body0] PASSED [ 84%]
+test_self_service.py::test_incomplete_signup_is_unauthorized[body1] PASSED [ 85%]
+test_self_service.py::test_signup_accepts_any_email_text PASSED          [ 85%]
+test_self_service.py::test_register_customer PASSED                      [ 86%]
+test_self_service.py::test_phone_numbers_are_normalised[055 222 4111-055 222 41 11] PASSED [ 87%]
+test_self_service.py::test_phone_numbers_are_normalised[+41 44 668 18 00-044 668 18 00] PASSED [ 88%]
+test_self_service.py::test_registered_customer_can_be_read PASSED        [ 89%]
+test_self_service.py::test_registered_customer_is_known_to_staff PASSED  [ 89%]
+test_self_service.py::test_registration_needs_login PASSED               [ 90%]
+test_self_service.py::test_any_logged_in_user_can_read_any_customer PASSED [ 91%]
+test_self_service.py::test_unknown_customer_is_not_found PASSED          [ 92%]
+test_self_service.py::test_incomplete_registration_is_a_bad_gateway PASSED [ 92%]
+test_self_service.py::test_registration_accepts_a_future_birthday PASSED [ 93%]
+test_self_service.py::test_registering_again_links_the_login_to_a_new_customer PASSED [ 94%]
+test_self_service.py::test_change_address PASSED                         [ 95%]
+test_self_service.py::test_moves_are_remembered_in_order PASSED          [ 96%]
+test_self_service.py::test_address_change_needs_login PASSED             [ 96%]
+test_self_service.py::test_empty_address_change_clears_the_address PASSED [ 97%]
+test_self_service.py::test_cities_for_postal_code[8640-cities0] PASSED   [ 98%]
+test_self_service.py::test_cities_for_postal_code[0000-cities1] PASSED   [ 99%]
+test_self_service.py::test_cities_for_postal_code[abc-cities2] PASSED    [100%]
+
+================== 127 passed, 1 skipped in 74.82s (0:01:14) ===================
+
+===== Run 2: no reset (dirty state)
+127 passed, 1 skipped in 59.55s
+
+===== Run 3: no reset (dirty state)
+127 passed, 1 skipped in 59.65s
+
+===== Run 4: no reset (dirty state)
+127 passed, 1 skipped in 59.95s
+
+===== Run 5: no reset, reversed order
+127 passed, 1 skipped in 96.21s (0:01:36)
+
+===== Run 6: after second reset
+127 passed, 1 skipped in 74.46s (0:01:14)
+
+===== Run 7: through run_suite.sh (sanitized output)
+run MS118-20261217T070022Z
+system MS118: 127 passed, 0 failed, 1 skipped
+T0f17d68c  skipped
+
+===== Run 8: after reset, destructive only
+1 passed, 127 deselected in 14.28s
+
+===== Run 9: after reset
+127 passed, 1 skipped in 74.61s (0:01:14)
+
+===== Run 10: no reset, reversed order
+127 passed, 1 skipped in 76.17s (0:01:16)
