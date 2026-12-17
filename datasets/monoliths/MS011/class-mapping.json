@@ -1,0 +1,7 @@
+{
+  "com.microservices.mono.MonolithApplication": "shared",
+  "com.microservices.mono.City": "city-service",
+  "com.microservices.mono.CityController": "city-service",
+  "com.microservices.mono.Point": "route-service",
+  "com.microservices.mono.RouteController": "route-service"
+}
