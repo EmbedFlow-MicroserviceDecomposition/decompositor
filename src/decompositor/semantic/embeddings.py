@@ -1,4 +1,5 @@
 import os
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
@@ -19,11 +20,13 @@ def encode_local(extraction: dict, config: dict, root: Path, device: str, batch_
         import torch
         from llm2vec import LLM2Vec
         from peft import PeftModel
+        from transformers import AutoTokenizer
     except ImportError as exc:
         raise ValueError("Local inference requires the optional LLM2Vec runtime. See the README.") from exc
 
     if device.startswith("cuda") and not torch.cuda.is_available():
         raise ValueError("CUDA is unavailable in this Python environment")
+    dtype = torch.float32 if device == "cpu" else torch.float16
 
     def encode(entries: list[dict], spec: dict) -> tuple[dict[str, list[float]], int]:
         model = _local_directory(spec["model"], root)
@@ -31,15 +34,34 @@ def encode_local(extraction: dict, config: dict, root: Path, device: str, batch_
         max_length = spec.get("maxLength", 512)
         if type(max_length) is not int or max_length < 8:
             raise ValueError("maxLength must be an integer of at least 8")
+        doc_max_length = spec.get("docMaxLength", min(400, max_length))
+        if type(doc_max_length) is not int or not 1 <= doc_max_length <= max_length:
+            raise ValueError("docMaxLength must be a positive integer no larger than maxLength")
         encoder = LLM2Vec.from_pretrained(
             str(model), local_files_only=True, max_length=max_length,
-            doc_max_length=max_length, pooling_mode="mean",
-            torch_dtype=torch.float32 if device == "cpu" else torch.float16,
+            doc_max_length=doc_max_length, pooling_mode="mean",
+            torch_dtype=dtype, device_map={"": device}, attn_implementation="eager",
         )
-        for adapter in adapters:
-            encoder.model = PeftModel.from_pretrained(
+        if spec.get("tokenizer"):
+            tokenizer = AutoTokenizer.from_pretrained(
+                str(_local_directory(spec["tokenizer"], root)), local_files_only=True,
+            )
+            tokenizer.pad_token = tokenizer.eos_token
+            tokenizer.padding_side = "left"
+            encoder.tokenizer = tokenizer
+        for index, adapter in enumerate(adapters):
+            adapted = PeftModel.from_pretrained(
                 encoder.model, str(adapter), local_files_only=True,
-            ).merge_and_unload(safe_merge=True)
+            )
+            # Merge the MNTP adapter before loading MonoEmbed's contrastive adapter.
+            # Keep the latter active, as the original inference script does.
+            if len(adapters) > 1 and index == len(adapters) - 1:
+                encoder.model = adapted
+            else:
+                encoder.model = adapted.merge_and_unload(safe_merge=True)
+        if spec.get("modelId"):
+            # LLM2Vec chooses its chat formatting by the original model identifier.
+            encoder.model.config._name_or_path = spec["modelId"]
         encoder.eval()
         with torch.inference_mode():
             if entries:
@@ -51,6 +73,8 @@ def encode_local(extraction: dict, config: dict, root: Path, device: str, batch_
                     texts,
                     batch_size=batch_size, device=device, convert_to_numpy=True, show_progress_bar=False,
                 )
+                if not np.isfinite(vectors).all():
+                    raise ValueError("The semantic encoder returned nonfinite vectors")
                 return dict(zip((entry["id"] for entry in entries), vectors.tolist(), strict=True)), vectors.shape[1]
         return {}, encoder.model.config.hidden_size
 
@@ -68,11 +92,18 @@ def encode_local(extraction: dict, config: dict, root: Path, device: str, batch_
         "methodVectors": method_vectors,
         "methodDimension": method_dimension,
         "encoding": {
-            "device": device, "batchSize": batch_size, "poolingMode": "mean",
+            "device": device, "dtype": str(dtype), "batchSize": batch_size, "poolingMode": "mean",
+            "runtime": {
+                package: version(package) for package in ("torch", "transformers", "peft", "llm2vec")
+            },
             "views": {
                 view: {
                     "maxLength": config[view].get("maxLength", 512),
+                    "docMaxLength": config[view].get(
+                        "docMaxLength", min(400, config[view].get("maxLength", 512)),
+                    ),
                     "instruction": config[view].get("instruction", ""),
+                    "modelId": config[view].get("modelId"),
                 }
                 for view in ("classes", "methods")
             },

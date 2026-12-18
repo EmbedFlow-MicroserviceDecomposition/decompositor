@@ -5,9 +5,11 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
+from decompositor.basic import decompose
 from decompositor.clustering.agglomerative import candidate_cuts
 from decompositor.evaluation.metrics import make_scorer
 from decompositor.fusion.concatenation import fuse
@@ -59,9 +61,64 @@ class BasicTests(unittest.TestCase):
         self.assertTrue(np.any(first[:-1]))
         self.assertEqual([len(set(cut.values())) for cut in candidate_cuts(classes, first)], [3, 2])
 
+    def test_exclude_trivial_cdq_cut(self):
+        source = {
+            "classes": [{"id": item, "methods": []} for item in "ABCD"],
+            "edges": [{"source": "A", "target": "B", "kind": "CALL"}],
+        }
+        vectors = {
+            "schemaVersion": 1, "models": {"classes": "fixture", "methods": "fixture"},
+            "classVectors": {item: [1, 0] for item in "ABCD"},
+            "methodVectors": {}, "methodDimension": 2,
+        }
+        cuts = [{"A": 1, "B": 2, "C": 3, "D": 3}, {"A": 1, "B": 1, "C": 2, "D": 2}]
+        with patch("decompositor.basic.candidate_cuts", return_value=iter(cuts)):
+            report = decompose(source, vectors, seed=42, dimensions=8, min_size=1, max_size=47)
+        self.assertEqual(report["assignments"], cuts[0])
+        self.assertEqual([cut["eligible"] for cut in report["candidateCuts"]], [True, False])
+        self.assertGreater(report["candidateCuts"][1]["cdq"], report["cdq"])
+
+        with patch("decompositor.basic.candidate_cuts", return_value=iter(cuts[1:])):
+            with self.assertRaisesRegex(ValueError, "No eligible cut"):
+                decompose(source, vectors, seed=42, dimensions=8, min_size=1, max_size=47)
+
 
 @unittest.skipUnless(os.environ.get("DECOMPOSITOR_EXTRACTOR_JAR"), "Set DECOMPOSITOR_EXTRACTOR_JAR to run Java integration")
 class BasicIntegrationTests(unittest.TestCase):
+    def test_extract_with_dependency_jar(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            library = root / "Token.java"
+            library.write_text("package external; public class Token {}", encoding="utf-8")
+            classes = root / "library"
+            classes.mkdir()
+            subprocess.run(["javac", "-d", str(classes), str(library)], check=True)
+            jar = root / "library.jar"
+            subprocess.run(["jar", "cf", str(jar), "-C", str(classes), "."], check=True)
+            classpath = root / "classpath.txt"
+            classpath.write_text(str(jar), encoding="utf-8")
+
+            source = root / "src"
+            (source / "example").mkdir(parents=True)
+            (source / "example" / "Example.java").write_text("""
+                package example;
+                import external.Token;
+                class Store { void call(Token token) {} }
+                class User { void run() { new Store().call(new Token()); } }
+            """, encoding="utf-8")
+            output = root / "extraction.json"
+            subprocess.run([
+                "java", "-jar", os.environ["DECOMPOSITOR_EXTRACTOR_JAR"],
+                str(output), "--classpath-file", str(classpath), str(source),
+            ], check=True)
+            extraction = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(extraction["unresolved"], {})
+            self.assertIn({
+                "source": "example.User", "target": "example.Store", "kind": "CALL",
+                "targetMethod": "example.Store.call(external.Token)",
+            }, extraction["edges"])
+            self.assertTrue(all(entry["text"].startswith("package example;") for entry in extraction["classes"]))
+
     def test_extract_and_report_with_local_vectors(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -122,7 +179,7 @@ class BasicIntegrationTests(unittest.TestCase):
             report = json.loads(output.read_text(encoding="utf-8"))
             self.assertEqual(set(report["assignments"]), set(vectors["classVectors"]))
             self.assertEqual(report["sourceRevision"], "fixture-revision")
-            self.assertEqual(report["cdq"], max(cut["cdq"] for cut in report["candidateCuts"]))
+            self.assertEqual(report["cdq"], max(cut["cdq"] for cut in report["candidateCuts"] if cut["eligible"]))
             self.assertEqual(report["metrics"]["callPairCount"], 2)
 
             vectors["extractionSha256"] = "stale"

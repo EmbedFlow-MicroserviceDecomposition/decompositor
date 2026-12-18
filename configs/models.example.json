@@ -1,15 +1,21 @@
 {
   "classes": {
+    "modelId": "meta-llama/Meta-Llama-3-8B-Instruct",
     "model": "../checkpoints/Meta-Llama-3-8B-Instruct",
+    "tokenizer": "../checkpoints/LLM2Vec-MNTP",
     "adapters": ["../checkpoints/LLM2Vec-MNTP", "../checkpoints/ME-llm2vec-340K"],
     "instruction": "Given the source code, retrieve the bounded contexts; ",
     "maxLength": 512,
+    "docMaxLength": 400,
     "revision": "REPLACE_WITH_BACKBONE_AND_BOTH_ADAPTER_REVISIONS"
   },
   "methods": {
+    "modelId": "meta-llama/Meta-Llama-3-8B-Instruct",
     "model": "../checkpoints/Meta-Llama-3-8B-Instruct",
+    "tokenizer": "../checkpoints/LLM2Vec-MNTP",
     "adapters": ["../checkpoints/LLM2Vec-MNTP"],
     "maxLength": 512,
+    "docMaxLength": 400,
     "revision": "REPLACE_WITH_BACKBONE_AND_MNTP_ADAPTER_REVISIONS"
   }
 }

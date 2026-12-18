@@ -13,11 +13,13 @@ import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.type.ClassOrInterfaceType;
 import com.github.javaparser.symbolsolver.JavaSymbolSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
+import com.github.javaparser.symbolsolver.resolution.typesolvers.JarTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.JavaParserTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeSolver;
 import com.google.gson.GsonBuilder;
 
 import java.io.IOException;
+import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -29,6 +31,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 public final class Extractor {
     private record Method(String id, String text, String name, String domainText, List<String> parameterTypes,
@@ -44,13 +47,31 @@ public final class Extractor {
 
     public static void main(String[] args) {
         if (args.length < 2) {
-            System.err.println("Usage: java -jar extractor.jar OUTPUT.json SOURCE_ROOT [SOURCE_ROOT ...]");
+            System.err.println("Usage: java -jar extractor.jar OUTPUT.json [--classpath-file FILE] SOURCE_ROOT [SOURCE_ROOT ...]");
             System.exit(2);
         }
         try {
-            List<Path> roots = java.util.Arrays.stream(args).skip(1).map(Path::of)
-                    .map(path -> path.toAbsolutePath().normalize()).distinct().toList();
-            Extraction extraction = new Extractor().extract(roots);
+            List<Path> roots = new ArrayList<>();
+            List<Path> jars = new ArrayList<>();
+            for (int i = 1; i < args.length; i++) {
+                if (args[i].equals("--classpath-file")) {
+                    if (++i == args.length) {
+                        throw new IllegalArgumentException("--classpath-file requires a path");
+                    }
+                    String classpath = Files.readString(Path.of(args[i])).strip();
+                    if (!classpath.isEmpty()) {
+                        for (String jar : classpath.split(Pattern.quote(File.pathSeparator))) {
+                            jars.add(Path.of(jar));
+                        }
+                    }
+                } else {
+                    roots.add(Path.of(args[i]).toAbsolutePath().normalize());
+                }
+            }
+            if (roots.isEmpty()) {
+                throw new IllegalArgumentException("At least one source root is required");
+            }
+            Extraction extraction = new Extractor().extract(roots.stream().distinct().toList(), jars);
             String json = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(extraction);
             Files.writeString(Path.of(args[0]), json + System.lineSeparator());
         } catch (IOException | IllegalArgumentException exception) {
@@ -59,7 +80,7 @@ public final class Extractor {
         }
     }
 
-    private Extraction extract(List<Path> roots) throws IOException {
+    private Extraction extract(List<Path> roots, List<Path> jars) throws IOException {
         var solver = new CombinedTypeSolver(new ReflectionTypeSolver());
         var files = new TreeSet<Path>();
         for (Path root : roots) {
@@ -72,6 +93,12 @@ public final class Extractor {
                         .filter(path -> path.toString().endsWith(".java"))
                         .forEach(files::add);
             }
+        }
+        for (Path jar : jars) {
+            if (!Files.isRegularFile(jar) || !jar.toString().endsWith(".jar")) {
+                throw new IllegalArgumentException("Classpath entry must be a JAR file: " + jar);
+            }
+            solver.add(new JarTypeSolver(jar));
         }
         var parser = new JavaParser(new ParserConfiguration()
                 .setLanguageLevel(ParserConfiguration.LanguageLevel.BLEEDING_EDGE)
@@ -137,7 +164,11 @@ public final class Extractor {
                         target.getQualifiedSignature()));
             }
         }
-        return new JavaClass(id, header.toString(), methods);
+        String packageContext = type.findCompilationUnit()
+                .flatMap(unit -> unit.getPackageDeclaration())
+                .map(declaration -> declaration.toString() + System.lineSeparator())
+                .orElse("");
+        return new JavaClass(id, packageContext + header, methods);
     }
 
     private static TypeDeclaration<?> declaringType(Node node) {

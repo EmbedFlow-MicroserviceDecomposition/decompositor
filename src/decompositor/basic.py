@@ -34,7 +34,11 @@ def decompose(extraction: dict, vectors: dict, *, seed: int, dimensions: int, mi
     for assignments in candidate_cuts(class_ids, fuse(structural, semantic, methods)):
         metrics = score(assignments, min_size, max_size)
         sizes = Counter(assignments.values())
-        candidates.append({"serviceCount": len(sizes), **metrics})
+        raw = metrics["metrics"]
+        eligible = not (raw["ifn"] == raw["icp"] == 0 and raw["chd"] == 1.0)
+        candidates.append({"serviceCount": len(sizes), **metrics, "eligible": eligible})
+        if not eligible:
+            continue
         if best is None or (metrics["cdq"], -len(sizes)) > (best["cdq"], -best["serviceCount"]):
             best = {
                 **metrics,
@@ -45,6 +49,9 @@ def decompose(extraction: dict, vectors: dict, *, seed: int, dimensions: int, mi
                     edge for edge in extraction["edges"] if assignments[edge["source"]] != assignments[edge["target"]]
                 ],
             }
+
+    if best is None:
+        raise ValueError("No eligible cut: every candidate has zero IFN and ICP with default CHD of 1")
 
     return {
         "schemaVersion": 1,

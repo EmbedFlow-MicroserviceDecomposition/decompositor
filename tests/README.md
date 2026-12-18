@@ -9,3 +9,9 @@ mvn -f extractor/pom.xml verify
 DECOMPOSITOR_EXTRACTOR_JAR=extractor/target/extractor-0.1.0.jar \
   uv run --locked python -m unittest discover -s tests -v
 ```
+
+The optional semantic runtime test creates a tiny random Llama checkpoint and two LoRA adapters locally. With the [embedding environment](../configs/README.md#local-semantic-embeddings) installed, run it on a CUDA GPU without downloading weights.
+
+```sh
+DECOMPOSITOR_TEST_DEVICE=cuda:0 runs/embedding-env/bin/python -m unittest discover -s tests -p 'test_semantic_runtime.py' -v
+```
