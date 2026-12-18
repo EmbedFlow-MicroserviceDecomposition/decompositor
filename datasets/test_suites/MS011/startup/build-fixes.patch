@@ -1,0 +1,102 @@
+diff --git a/city-service/pom.xml b/city-service/pom.xml
+index d2cf902..99b1e99 100644
+--- a/city-service/pom.xml
++++ b/city-service/pom.xml
+@@ -10,8 +10,8 @@
+ 	<name>city-service</name>
+ 
+ 	<parent>
+-		<groupId>com.microservices</groupId>
+-		<artifactId>city</artifactId>
++		<groupId>com.mgr</groupId>
++		<artifactId>microsrevices</artifactId>
+ 		<version>1.0-SNAPSHOT</version>
+ 	</parent>
+ 
+diff --git a/config/pom.xml b/config/pom.xml
+index f49b977..998b1e4 100644
+--- a/config/pom.xml
++++ b/config/pom.xml
+@@ -11,8 +11,8 @@
+ 	<description>Configuration Server</description>
+ 
+ 	<parent>
+-		<groupId>com.microservices</groupId>
+-		<artifactId>config</artifactId>
++		<groupId>com.mgr</groupId>
++		<artifactId>microsrevices</artifactId>
+ 		<version>1.0-SNAPSHOT</version>
+ 	</parent>
+ 
+diff --git a/gateway/pom.xml b/gateway/pom.xml
+index 6214bdf..5af282c 100644
+--- a/gateway/pom.xml
++++ b/gateway/pom.xml
+@@ -10,8 +10,8 @@
+ 	<name>gateway</name>
+ 
+ 	<parent>
+-		<groupId>com.microservices</groupId>
+-		<artifactId>gateway</artifactId>
++		<groupId>com.mgr</groupId>
++		<artifactId>microsrevices</artifactId>
+ 		<version>1.0-SNAPSHOT</version>
+ 	</parent>
+ 
+diff --git a/pom.xml b/pom.xml
+index ce21abb..aaa8329 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -11,7 +11,7 @@
+ 	<parent>
+ 		<groupId>org.springframework.boot</groupId>
+ 		<artifactId>spring-boot-starter-parent</artifactId>
+-		<version>2.3.0.RELEASE</version>
++		<version>2.1.8.RELEASE</version>
+ 		<relativePath/> <!-- lookup parent from repository -->
+ 	</parent>
+ 
+diff --git a/registry/pom.xml b/registry/pom.xml
+index 2d04ea7..5189039 100644
+--- a/registry/pom.xml
++++ b/registry/pom.xml
+@@ -10,8 +10,8 @@
+ 	<name>registry</name>
+ 
+ 	<parent>
+-		<groupId>com.microservices</groupId>
+-		<artifactId>registry</artifactId>
++		<groupId>com.mgr</groupId>
++		<artifactId>microsrevices</artifactId>
+ 		<version>1.0-SNAPSHOT</version>
+ 	</parent>
+ 
+diff --git a/route-service/pom.xml b/route-service/pom.xml
+index 6b967a1..cf9cbff 100644
+--- a/route-service/pom.xml
++++ b/route-service/pom.xml
+@@ -10,8 +10,8 @@
+ 	<name>route-service</name>
+ 
+ 	<parent>
+-		<groupId>com.microservices</groupId>
+-		<artifactId>route</artifactId>
++		<groupId>com.mgr</groupId>
++		<artifactId>microsrevices</artifactId>
+ 		<version>1.0-SNAPSHOT</version>
+ 	</parent>
+ 
+diff --git a/route-service/src/main/java/com/microservices/route/RouteApplication.java b/route-service/src/main/java/com/microservices/route/RouteApplication.java
+index 9a37c14..392da8f 100644
+--- a/route-service/src/main/java/com/microservices/route/RouteApplication.java
++++ b/route-service/src/main/java/com/microservices/route/RouteApplication.java
+@@ -13,8 +13,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
+ public class RouteApplication {
+ 
+ 	public static void main(String[] args) {
+-		SpringApplication.run(Route
+-	Application.class, args);
++		SpringApplication.run(RouteApplication.class, args);
+ 	}
+ 
+ }

@@ -1,0 +1,196 @@
+MS011 baseline, commit 78df47d5de2c31cb84be862390911680391fea5e (with startup/build-fixes.patch)
+
+### Run 1: BASE_URL=http://127.0.0.1:19000 (gateway)
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-8.3.4, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS011\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS011
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 52 items
+
+test_city.py::test_known_city[Gdynia-Pomerania-1234] PASSED              [  1%]
+test_city.py::test_known_city[Gdansk-Pomerania-12345] PASSED             [  3%]
+test_city.py::test_known_city[Sopot-Pomerania-123] PASSED                [  5%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Gdynia-Pomerania-1234] PASSED [  7%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Gdansk-Pomerania-12345] PASSED [  9%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Sopot-Pomerania-123] PASSED [ 11%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Gdynia-Pomerania-1234] PASSED [ 13%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Gdansk-Pomerania-12345] PASSED [ 15%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Sopot-Pomerania-123] PASSED [ 17%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Gdynia-Pomerania-1234] PASSED [ 19%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Gdansk-Pomerania-12345] PASSED [ 21%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Sopot-Pomerania-123] PASSED [ 23%]
+test_city.py::test_unmatched_name[unknown] PASSED                        [ 25%]
+test_city.py::test_unmatched_name[empty] PASSED                          [ 26%]
+test_city.py::test_unmatched_name[space] PASSED                          [ 28%]
+test_city.py::test_unmatched_name[leading-space] PASSED                  [ 30%]
+test_city.py::test_unmatched_name[trailing-space] PASSED                 [ 32%]
+test_city.py::test_unmatched_name[prefix] PASSED                         [ 34%]
+test_city.py::test_unmatched_name[extra-letter] PASSED                   [ 36%]
+test_city.py::test_unmatched_name[diacritic] PASSED                      [ 38%]
+test_city.py::test_unmatched_name[quote-injection] PASSED                [ 40%]
+test_city.py::test_unmatched_name[markup] PASSED                         [ 42%]
+test_city.py::test_unmatched_name[path-like] PASSED                      [ 44%]
+test_city.py::test_unmatched_name[digits] PASSED                         [ 46%]
+test_city.py::test_unmatched_name[2000-chars] PASSED                     [ 48%]
+test_city.py::test_missing_name_is_rejected PASSED                       [ 50%]
+test_city.py::test_parameter_name_is_exact[Name] PASSED                  [ 51%]
+test_city.py::test_parameter_name_is_exact[NAME] PASSED                  [ 53%]
+test_city.py::test_parameter_name_is_exact[city] PASSED                  [ 55%]
+test_city.py::test_extra_parameters_are_ignored PASSED                   [ 57%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[POST] PASSED [ 59%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[PUT] PASSED [ 61%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[PATCH] PASSED [ 63%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[DELETE] PASSED [ 65%]
+test_city.py::test_repeated_reads_are_identical PASSED                   [ 67%]
+test_city.py::test_unknown_path_is_404 PASSED                            [ 69%]
+test_cross_service.py::test_city_lookups_unaffected_by_route_computation PASSED [ 71%]
+test_cross_service.py::test_city_answers_while_routes_are_computing PASSED [ 73%]
+test_cross_service.py::test_city_names_are_not_route_stops PASSED        [ 75%]
+test_route.py::test_route_visits_every_point_exactly_once PASSED         [ 76%]
+test_route.py::test_route_is_randomised_between_calls PASSED             [ 78%]
+test_route.py::test_query_parameters_are_ignored[count] PASSED           [ 80%]
+test_route.py::test_query_parameters_are_ignored[negative-count] PASSED  [ 82%]
+test_route.py::test_query_parameters_are_ignored[start] PASSED           [ 84%]
+test_route.py::test_query_parameters_are_ignored[name] PASSED            [ 86%]
+test_route.py::test_query_parameters_are_ignored[non-numeric] PASSED     [ 88%]
+test_route.py::test_write_methods_are_rejected[POST] PASSED              [ 90%]
+test_route.py::test_write_methods_are_rejected[PUT] PASSED               [ 92%]
+test_route.py::test_write_methods_are_rejected[PATCH] PASSED             [ 94%]
+test_route.py::test_write_methods_are_rejected[DELETE] PASSED            [ 96%]
+test_route.py::test_concurrent_requests PASSED                           [ 98%]
+test_route.py::test_unknown_path_is_404 PASSED                           [100%]
+
+============================= 52 passed in 4.13s ==============================
+exit 0
+
+### Run 2: BASE_URL=http://127.0.0.1:19000 (gateway)
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-8.3.4, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS011\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS011
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 52 items
+
+test_city.py::test_known_city[Gdynia-Pomerania-1234] PASSED              [  1%]
+test_city.py::test_known_city[Gdansk-Pomerania-12345] PASSED             [  3%]
+test_city.py::test_known_city[Sopot-Pomerania-123] PASSED                [  5%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Gdynia-Pomerania-1234] PASSED [  7%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Gdansk-Pomerania-12345] PASSED [  9%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Sopot-Pomerania-123] PASSED [ 11%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Gdynia-Pomerania-1234] PASSED [ 13%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Gdansk-Pomerania-12345] PASSED [ 15%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Sopot-Pomerania-123] PASSED [ 17%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Gdynia-Pomerania-1234] PASSED [ 19%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Gdansk-Pomerania-12345] PASSED [ 21%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Sopot-Pomerania-123] PASSED [ 23%]
+test_city.py::test_unmatched_name[unknown] PASSED                        [ 25%]
+test_city.py::test_unmatched_name[empty] PASSED                          [ 26%]
+test_city.py::test_unmatched_name[space] PASSED                          [ 28%]
+test_city.py::test_unmatched_name[leading-space] PASSED                  [ 30%]
+test_city.py::test_unmatched_name[trailing-space] PASSED                 [ 32%]
+test_city.py::test_unmatched_name[prefix] PASSED                         [ 34%]
+test_city.py::test_unmatched_name[extra-letter] PASSED                   [ 36%]
+test_city.py::test_unmatched_name[diacritic] PASSED                      [ 38%]
+test_city.py::test_unmatched_name[quote-injection] PASSED                [ 40%]
+test_city.py::test_unmatched_name[markup] PASSED                         [ 42%]
+test_city.py::test_unmatched_name[path-like] PASSED                      [ 44%]
+test_city.py::test_unmatched_name[digits] PASSED                         [ 46%]
+test_city.py::test_unmatched_name[2000-chars] PASSED                     [ 48%]
+test_city.py::test_missing_name_is_rejected PASSED                       [ 50%]
+test_city.py::test_parameter_name_is_exact[Name] PASSED                  [ 51%]
+test_city.py::test_parameter_name_is_exact[NAME] PASSED                  [ 53%]
+test_city.py::test_parameter_name_is_exact[city] PASSED                  [ 55%]
+test_city.py::test_extra_parameters_are_ignored PASSED                   [ 57%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[POST] PASSED [ 59%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[PUT] PASSED [ 61%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[PATCH] PASSED [ 63%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[DELETE] PASSED [ 65%]
+test_city.py::test_repeated_reads_are_identical PASSED                   [ 67%]
+test_city.py::test_unknown_path_is_404 PASSED                            [ 69%]
+test_cross_service.py::test_city_lookups_unaffected_by_route_computation PASSED [ 71%]
+test_cross_service.py::test_city_answers_while_routes_are_computing PASSED [ 73%]
+test_cross_service.py::test_city_names_are_not_route_stops PASSED        [ 75%]
+test_route.py::test_route_visits_every_point_exactly_once PASSED         [ 76%]
+test_route.py::test_route_is_randomised_between_calls PASSED             [ 78%]
+test_route.py::test_query_parameters_are_ignored[count] PASSED           [ 80%]
+test_route.py::test_query_parameters_are_ignored[negative-count] PASSED  [ 82%]
+test_route.py::test_query_parameters_are_ignored[start] PASSED           [ 84%]
+test_route.py::test_query_parameters_are_ignored[name] PASSED            [ 86%]
+test_route.py::test_query_parameters_are_ignored[non-numeric] PASSED     [ 88%]
+test_route.py::test_write_methods_are_rejected[POST] PASSED              [ 90%]
+test_route.py::test_write_methods_are_rejected[PUT] PASSED               [ 92%]
+test_route.py::test_write_methods_are_rejected[PATCH] PASSED             [ 94%]
+test_route.py::test_write_methods_are_rejected[DELETE] PASSED            [ 96%]
+test_route.py::test_concurrent_requests PASSED                           [ 98%]
+test_route.py::test_unknown_path_is_404 PASSED                           [100%]
+
+============================= 52 passed in 2.84s ==============================
+exit 0
+
+### Run 3: CITY_BASE_URL=http://127.0.0.1:19100 ROUTE_BASE_URL=http://127.0.0.1:19101 (direct)
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-8.3.4, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS011\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS011
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 52 items
+
+test_city.py::test_known_city[Gdynia-Pomerania-1234] PASSED              [  1%]
+test_city.py::test_known_city[Gdansk-Pomerania-12345] PASSED             [  3%]
+test_city.py::test_known_city[Sopot-Pomerania-123] PASSED                [  5%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Gdynia-Pomerania-1234] PASSED [  7%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Gdansk-Pomerania-12345] PASSED [  9%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[lower-Sopot-Pomerania-123] PASSED [ 11%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Gdynia-Pomerania-1234] PASSED [ 13%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Gdansk-Pomerania-12345] PASSED [ 15%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[upper-Sopot-Pomerania-123] PASSED [ 17%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Gdynia-Pomerania-1234] PASSED [ 19%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Gdansk-Pomerania-12345] PASSED [ 21%]
+test_city.py::test_lookup_ignores_case_and_returns_canonical_name[swapcase-Sopot-Pomerania-123] PASSED [ 23%]
+test_city.py::test_unmatched_name[unknown] PASSED                        [ 25%]
+test_city.py::test_unmatched_name[empty] PASSED                          [ 26%]
+test_city.py::test_unmatched_name[space] PASSED                          [ 28%]
+test_city.py::test_unmatched_name[leading-space] PASSED                  [ 30%]
+test_city.py::test_unmatched_name[trailing-space] PASSED                 [ 32%]
+test_city.py::test_unmatched_name[prefix] PASSED                         [ 34%]
+test_city.py::test_unmatched_name[extra-letter] PASSED                   [ 36%]
+test_city.py::test_unmatched_name[diacritic] PASSED                      [ 38%]
+test_city.py::test_unmatched_name[quote-injection] PASSED                [ 40%]
+test_city.py::test_unmatched_name[markup] PASSED                         [ 42%]
+test_city.py::test_unmatched_name[path-like] PASSED                      [ 44%]
+test_city.py::test_unmatched_name[digits] PASSED                         [ 46%]
+test_city.py::test_unmatched_name[2000-chars] PASSED                     [ 48%]
+test_city.py::test_missing_name_is_rejected PASSED                       [ 50%]
+test_city.py::test_parameter_name_is_exact[Name] PASSED                  [ 51%]
+test_city.py::test_parameter_name_is_exact[NAME] PASSED                  [ 53%]
+test_city.py::test_parameter_name_is_exact[city] PASSED                  [ 55%]
+test_city.py::test_extra_parameters_are_ignored PASSED                   [ 57%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[POST] PASSED [ 59%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[PUT] PASSED [ 61%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[PATCH] PASSED [ 63%]
+test_city.py::test_write_methods_are_rejected_and_data_unchanged[DELETE] PASSED [ 65%]
+test_city.py::test_repeated_reads_are_identical PASSED                   [ 67%]
+test_city.py::test_unknown_path_is_404 PASSED                            [ 69%]
+test_cross_service.py::test_city_lookups_unaffected_by_route_computation PASSED [ 71%]
+test_cross_service.py::test_city_answers_while_routes_are_computing PASSED [ 73%]
+test_cross_service.py::test_city_names_are_not_route_stops PASSED        [ 75%]
+test_route.py::test_route_visits_every_point_exactly_once PASSED         [ 76%]
+test_route.py::test_route_is_randomised_between_calls PASSED             [ 78%]
+test_route.py::test_query_parameters_are_ignored[count] PASSED           [ 80%]
+test_route.py::test_query_parameters_are_ignored[negative-count] PASSED  [ 82%]
+test_route.py::test_query_parameters_are_ignored[start] PASSED           [ 84%]
+test_route.py::test_query_parameters_are_ignored[name] PASSED            [ 86%]
+test_route.py::test_query_parameters_are_ignored[non-numeric] PASSED     [ 88%]
+test_route.py::test_write_methods_are_rejected[POST] PASSED              [ 90%]
+test_route.py::test_write_methods_are_rejected[PUT] PASSED               [ 92%]
+test_route.py::test_write_methods_are_rejected[PATCH] PASSED             [ 94%]
+test_route.py::test_write_methods_are_rejected[DELETE] PASSED            [ 96%]
+test_route.py::test_concurrent_requests PASSED                           [ 98%]
+test_route.py::test_unknown_path_is_404 PASSED                           [100%]
+
+============================= 52 passed in 2.75s ==============================
+exit 0

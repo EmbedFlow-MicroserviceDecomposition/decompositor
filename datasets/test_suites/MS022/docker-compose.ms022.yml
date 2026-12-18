@@ -1,0 +1,127 @@
+name: ms022
+
+# Set MS022_SRC to the cloned and built source (see README.md).
+
+x-app: &app
+  image: maven:3.9-eclipse-temurin-17
+  restart: on-failure
+  volumes:
+    - ${MS022_SRC}:/src:ro
+  depends_on:
+    nacos-config:
+      condition: service_completed_successfully
+
+x-env: &env
+  TZ: Asia/Shanghai
+  SPRING_PROFILES_ACTIVE: prod
+  JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m -Xss512k -XX:+UseSerialGC -XX:ReservedCodeCacheSize=96m"
+
+services:
+  db:
+    image: mysql:5.7
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --performance-schema=OFF --innodb-buffer-pool-size=128M
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mall
+    volumes:
+      - ${MS022_SRC}/document/sql/mall.sql:/docker-entrypoint-initdb.d/1-mall.sql:ro
+      - ./mysql-users.sql:/docker-entrypoint-initdb.d/2-users.sql:ro
+    healthcheck:
+      test: ["CMD", "mysql", "-h127.0.0.1", "-uroot", "-proot", "-e", "select 1 from mall.ums_admin limit 1"]
+      interval: 5s
+      retries: 60
+
+  redis:
+    image: redis:7-alpine
+
+  mongo:
+    image: mongo:4.4
+    command: mongod --wiredTigerCacheSizeGB 0.25
+
+  rabbit:
+    image: rabbitmq:3.9.11-management
+    hostname: rabbit
+    environment:
+      RABBITMQ_DEFAULT_USER: mall
+      RABBITMQ_DEFAULT_PASS: mall
+      RABBITMQ_DEFAULT_VHOST: /mall
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      retries: 30
+
+  es:
+    build: ./es
+    image: ms022-elasticsearch:8.18.8
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms384m -Xmx384m"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9200/_cluster/health"]
+      interval: 10s
+      retries: 30
+
+  minio:
+    # minio/minio is no longer published on Docker Hub or Quay.
+    image: cgr.dev/chainguard/minio@sha256:28f164c066f5ed71e8735361910308da83c38782dd239e9a1218f515063a4f9c
+    command: server /tmp/data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+
+  nacos-registry:
+    image: nacos/nacos-server:v2.1.0
+    environment:
+      MODE: standalone
+      JVM_XMS: 256m
+      JVM_XMX: 256m
+      JVM_XMN: 128m
+
+  nacos-config:
+    image: curlimages/curl:8.11.1
+    entrypoint: ["sh", "/nacos-publish.sh"]
+    volumes:
+      - ./nacos-publish.sh:/nacos-publish.sh:ro
+      - ${MS022_SRC}/config:/config:ro
+    depends_on:
+      - nacos-registry
+
+  mall-admin:
+    <<: *app
+    command: java -jar /src/mall-admin/target/mall-admin-1.0-SNAPSHOT.jar
+    environment:
+      <<: *env
+      MINIO_ENDPOINT: http://minio:9000
+    ports: ["127.0.0.1:22001:8080"]
+
+  mall-portal:
+    <<: *app
+    command: java -jar /src/mall-portal/target/mall-portal-1.0-SNAPSHOT.jar
+    environment: *env
+    ports: ["127.0.0.1:22002:8085"]
+
+  mall-search:
+    <<: *app
+    command: java -jar /src/mall-search/target/mall-search-1.0-SNAPSHOT.jar
+    environment: *env
+    ports: ["127.0.0.1:22003:8081"]
+
+  mall-auth:
+    <<: *app
+    command: java -jar /src/mall-auth/target/mall-auth-1.0-SNAPSHOT.jar
+    environment: *env
+    ports: ["127.0.0.1:22004:8401"]
+
+  mall-demo:
+    <<: *app
+    command: java -jar /src/mall-demo/target/mall-demo-1.0-SNAPSHOT.jar
+    environment: *env
+    ports: ["127.0.0.1:22005:8082"]
+
+  mall-gateway:
+    <<: *app
+    command: java -jar /src/mall-gateway/target/mall-gateway-1.0-SNAPSHOT.jar
+    environment: *env
+    ports: ["127.0.0.1:22000:8201"]
