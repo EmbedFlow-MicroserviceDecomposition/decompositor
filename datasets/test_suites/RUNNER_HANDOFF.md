@@ -18,7 +18,7 @@ The suite author and implementer work independently. One person or AI session mu
 
 ### 1. Pin the source system (both roles)
 
-Record the system ID, repository URL, commit, and startup configuration. Both roles use the same revision.
+Record the system ID, upstream repository URL, pinned source submodule commit, and startup configuration. Both roles use the same revision and any documented build patches.
 
 ### 2. Build the baseline suite (suite author)
 
@@ -27,7 +27,7 @@ Record the system ID, repository URL, commit, and startup configuration. Both ro
 3. Take the application address from configuration, such as a `BASE_URL` variable, so the same suite can target either system.
 4. Reset to the same initial data before each run.
 5. Avoid assertions on values that change between runs or depend on the architecture, such as generated IDs, timestamps, or internal service names.
-6. Run until all required tests pass repeatedly.
+6. Define the required cases and any exclusions before implementation. Use per-service base URLs for overlapping routes and fresh state for destructive cases. Run until all required tests pass repeatedly.
 
 ### 3. Hand off to the runner (suite author)
 
@@ -50,7 +50,7 @@ Inspect the microservices, build the monolith, start it, and submit its API endp
 
 ### 6. Fix and resubmit (implementer)
 
-Repeat steps 4 to 6 until all required tests pass.
+Repeat steps 4 and 5 until all required tests pass. Record the feedback scope and any disclosure of expected behavior.
 
 ### 7. Accept the pair
 
@@ -69,8 +69,10 @@ This format is a suggestion; agree on it before the first run.
 
 ## Isolation checklist
 
-- [ ] The suite is outside the implementer's repository and checkout.
-- [ ] The implementer has no read access or shared mount to the runner environment.
+Public suites are permitted. Use independent sessions and instruct the implementer to avoid test source, fixtures, assertions and expected outputs. When access restrictions are available, use them to enforce the separation. Record the isolation method and any deviations in the pair manifest.
+
+- [ ] The implementer avoids the suite checkout and runner environment.
+- [ ] The isolation method is recorded (instruction-based or access-controlled).
 - [ ] Only a test invocation interface and sanitized results are exposed.
 - [ ] Private files and reports are absent from the implementer's prompts and logs.
 - [ ] Final evaluation systems and their derivatives are kept out of training and development.
