@@ -1,0 +1,21 @@
+{
+  "com.ftgo.monolith.MonolithApplication": "shared",
+  "com.ftgo.monolith.Money": "shared",
+  "com.ftgo.monolith.JsonConfig": "shared",
+  "com.ftgo.monolith.Address": "shared",
+  "com.ftgo.monolith.PersonName": "shared",
+  "com.ftgo.monolith.MessageBus": "shared",
+  "com.ftgo.monolith.ConsumerService": "consumer",
+  "com.ftgo.monolith.ConsumerController": "consumer",
+  "com.ftgo.monolith.AccountingService": "accounting",
+  "com.ftgo.monolith.AccountsController": "accounting",
+  "com.ftgo.monolith.RestaurantService": "restaurant",
+  "com.ftgo.monolith.RestaurantController": "restaurant",
+  "com.ftgo.monolith.KitchenService": "kitchen",
+  "com.ftgo.monolith.KitchenController": "kitchen",
+  "com.ftgo.monolith.DeliveryService": "delivery",
+  "com.ftgo.monolith.DeliveryController": "delivery",
+  "com.ftgo.monolith.OrderHistoryService": "order-history",
+  "com.ftgo.monolith.OrderService": "order",
+  "com.ftgo.monolith.OrderController": "order (also hosts api-gateway GET /orders/{id} and order-history GET /orders)"
+}

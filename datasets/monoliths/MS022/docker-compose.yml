@@ -1,0 +1,56 @@
+name: ms022m
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: ms022m-mysql
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --innodb-buffer-pool-size=128M --performance-schema=OFF
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mall
+    ports: ["127.0.0.1:27306:3306"]
+    volumes:
+      - ./db/mall.sql:/docker-entrypoint-initdb.d/mall.sql:ro
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -uroot -proot -e 'select count(*) from mall.ums_admin' || exit 1"]
+      interval: 5s
+      retries: 60
+  redis:
+    image: redis:7-alpine
+    container_name: ms022m-redis
+    command: redis-server --maxmemory 128mb
+    ports: ["127.0.0.1:27379:6379"]
+    mem_limit: 192m
+  mongo:
+    image: mongo:4.4
+    container_name: ms022m-mongo
+    command: mongod --wiredTigerCacheSizeGB 0.25
+    ports: ["127.0.0.1:27017:27017"]
+    mem_limit: 512m
+  rabbitmq:
+    image: rabbitmq:3.9.11-management
+    container_name: ms022m-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: mall
+      RABBITMQ_DEFAULT_PASS: mall
+      RABBITMQ_DEFAULT_VHOST: /mall
+    ports: ["127.0.0.1:27672:5672", "127.0.0.1:27673:15672"]
+    mem_limit: 512m
+  elasticsearch:
+    image: ms022-elasticsearch:8.18.8   # elasticsearch:8.18.8 + analysis-ik 8.18.8 (see README)
+    container_name: ms022m-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports: ["127.0.0.1:27200:9200"]
+    mem_limit: 1100m
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: ms022m-minio
+    command: ["server", "/data", "--address", ":9000", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports: ["127.0.0.1:27000:9000", "127.0.0.1:27001:9001"]
+    mem_limit: 256m

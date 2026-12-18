@@ -1,0 +1,30 @@
+{
+  "system_id": "MS011",
+  "split": "unassigned",
+  "source": {
+    "repository": "monolith-vs-microservices (local copy under metric anayasis/codebases/microservices/MS011_monolith-vs-microservices)",
+    "commit": "78df47d5de2c31cb84be862390911680391fea5e",
+    "services_in_scope": ["city-service", "route-service"]
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS011",
+    "generated_by": "low-effort implementer agent working in a separate clone of eshin/monolith that contained no tests",
+    "build": "mvn -q -DskipTests package",
+    "start": "java -jar target/monolith.jar (serves on 127.0.0.1:25080; routes /city/** and /route/**; Spring Boot 2.7.18, JDK 21)"
+  },
+  "suite": {
+    "location": "private (not in this branch); suite revision on branch eshin/test_suite, folder datasets/test_suites/MS011",
+    "tests": 52
+  },
+  "evidence": {
+    "original_system": "52 passed, three runs (baseline-report.txt on eshin/test_suite)",
+    "monolith": ["round 1: 52 passed"],
+    "monolith_run_report": "datasets/monoliths/MS011/monolith-run-report.txt"
+  },
+  "class_mapping": "datasets/monoliths/MS011/class-mapping.json",
+  "caveats": [
+    "The suite runs against only two business endpoints and the two services do not call each other, so passing is weak evidence of equivalence.",
+    "The suite was reviewed by the runner session earlier, but the implementer worked in a separate clone without tests; the folder was not access-restricted, so isolation relied on instructions. The implementer reported one directory listing of a sibling monolith folder, no test files.",
+    "Tests were run by a separate tester agent via a sanitizing runner; the implementer received no failure feedback because none occurred."
+  ]
+}

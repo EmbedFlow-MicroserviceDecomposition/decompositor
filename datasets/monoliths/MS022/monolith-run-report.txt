@@ -1,0 +1,10 @@
+Runner output (sanitizing runner run_suite.py), BASE_URL=http://127.0.0.1:27080 (210 tests)
+Round 1: RESULT: 3 failed, 207 passed
+  1x status code mismatch: GET /mall-admin/brand/listAll (monolith returned: 200)
+  1x response body mismatch: POST /mall-admin/orderSetting/update/{n} (monolith returned: 200)
+  1x status code mismatch: GET /mall-admin/product/list (monolith returned: 200)
+Round 2 (after application-name fix; two runs): RESULT: 1 failed, 209 passed
+  1x response body mismatch: POST /mall-admin/orderSetting/update/{n} (monolith returned: 200)
+Round 3 (after global Jackson null fix; two runs): RESULT: 1 failed, 209 passed (same failure)
+Round 4 (after error-body path fix): RESULT: 1 failed, 209 passed (same failure)
+Status: NOT ACCEPTED. One required test still fails after 4 rounds.

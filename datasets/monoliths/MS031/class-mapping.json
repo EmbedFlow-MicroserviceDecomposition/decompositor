@@ -1,0 +1,15 @@
+{
+  "mono.MonolithApplication": "shared",
+  "mono.employee.Employee": "employee-service",
+  "mono.employee.EmployeeRepository": "employee-service",
+  "mono.employee.EmployeeController": "employee-service",
+  "mono.department.Department": "department-service",
+  "mono.department.DeptEmployee": "department-service",
+  "mono.department.DepartmentRepository": "department-service",
+  "mono.department.DepartmentController": "department-service",
+  "mono.organization.Organization": "organization-service",
+  "mono.organization.OrgDepartment": "organization-service",
+  "mono.organization.OrgEmployee": "organization-service",
+  "mono.organization.OrganizationRepository": "organization-service",
+  "mono.organization.OrganizationController": "organization-service"
+}

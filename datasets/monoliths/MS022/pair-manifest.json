@@ -1,0 +1,35 @@
+{
+  "system_id": "MS022",
+  "split": "unassigned",
+  "status": "not accepted: 209 of 210 tests pass, 1 required test failing",
+  "source": {
+    "repository": "mall-swarm (local copy under metric anayasis/codebases/microservices/MS022_mall-swarm)",
+    "commit": "04c442fe318356bae4445a109dde7af297ce1e84",
+    "services_in_scope": ["mall-admin", "mall-portal", "mall-search", "mall-auth", "mall-demo", "gateway"]
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS022",
+    "generated_by": "low-effort implementer agent in a separate clone of eshin/monolith without tests",
+    "build": "mvn -DskipTests package (see README for infrastructure containers: docker compose -p ms022m up -d ...)",
+    "start": "java -Xms128m -Xmx384m -jar target/mall-monolith.jar (127.0.0.1:27080; gateway prefixes /mall-admin, /mall-portal, /mall-search, /mall-auth, /mall-demo)",
+    "notes": "Business code is copied from the original and the service boundaries are replaced by in-process calls; the gateway is a servlet filter. Needs MySQL, Redis, MongoDB, RabbitMQ, Elasticsearch and MinIO in Docker."
+  },
+  "suite": {
+    "location": "private (suite folder on branch eshin/test_suite: datasets/test_suites/MS022)",
+    "tests": 210
+  },
+  "evidence": {
+    "original_system": "210 passed, two runs (baseline-report.txt on eshin/test_suite)",
+    "monolith": "round 1: 207 passed, 3 failed; rounds 2-4: 209 passed, 1 failed (POST /mall-admin/orderSetting/update/{id}, response body mismatch)",
+    "monolith_run_report": "datasets/monoliths/MS022/monolith-run-report.txt"
+  },
+  "class_mapping": "datasets/monoliths/MS022/class-mapping.json",
+  "caveats": [
+    "NOT ACCEPTED: one required test fails after 4 rounds of sanitized feedback; the cause is not found.",
+    "Rounds used hints beyond route and category: round 2 named permission-role differences, round 4 named the gateway rejection bodies; they narrowed the cause.",
+    "Elasticsearch 8.18.8 with the IK plugin replaces 7.17.3 (a locally available image); Nacos, monitor, actuator and swagger are dropped.",
+    "Gateway-generated 404/500 bodies and Sa-Token 401/403 bodies follow Spring Boot / Sa-Token defaults and were not compared with a running original.",
+    "Most business code is copied from the original Apache-licensed project; check the upstream licence before redistributing.",
+    "Isolation relied on instructions; the implementer's access to the private suite was not technically blocked. The runner session reviewed the suite before this pair was generated."
+  ]
+}
