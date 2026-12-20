@@ -1,0 +1,44 @@
+# Images built from the pinned source. MS021_SRC must point at that checkout, after `mvn package`.
+name: ms021
+
+x-service: &service
+  image: ms021-webui
+  environment: &env
+    REGISTRY_HOST: registry
+    TOMCAT_HEAP_MEM_PERCENTAGE: "60"
+  mem_limit: 448m
+
+services:
+  db:
+    build: ${MS021_SRC:?set MS021_SRC}/utilities/tools.descartes.teastore.database
+    image: ms021-db
+    mem_limit: 512m
+  registry:
+    <<: *service
+    image: ms021-registry
+    mem_limit: 320m
+  persistence:
+    <<: *service
+    image: ms021-persistence
+    environment: {<<: *env, HOST_NAME: persistence, DB_HOST: db, DB_PORT: "3306"}
+    depends_on: [registry, db]
+  auth:
+    <<: *service
+    image: ms021-auth
+    environment: {<<: *env, HOST_NAME: auth}
+    depends_on: [registry]
+  image:
+    <<: *service
+    image: ms021-image
+    environment: {<<: *env, HOST_NAME: image}
+    depends_on: [registry]
+  recommender:
+    <<: *service
+    image: ms021-recommender
+    environment: {<<: *env, HOST_NAME: recommender}
+    depends_on: [registry]
+  webui:
+    <<: *service
+    environment: {<<: *env, HOST_NAME: webui}
+    ports: ["127.0.0.1:21080:8080"]
+    depends_on: [registry]
