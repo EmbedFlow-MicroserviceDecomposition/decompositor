@@ -1,0 +1,8 @@
+name: ms033m
+services:
+  app:
+    build: .
+    image: ms033m-app
+    ports:
+      - "127.0.0.1:23090:8080"
+    mem_limit: 512m

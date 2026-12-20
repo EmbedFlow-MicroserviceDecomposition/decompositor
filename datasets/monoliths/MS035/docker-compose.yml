@@ -1,0 +1,8 @@
+name: ms035m
+services:
+  monolith:
+    build: .
+    image: ms035m-monolith:latest
+    ports:
+      - "127.0.0.1:25090:9000"
+    mem_limit: 640m

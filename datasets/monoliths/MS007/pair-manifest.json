@@ -1,0 +1,43 @@
+{
+  "system_id": "MS007",
+  "split": "unassigned",
+  "status": "accepted: 50 of 50 tests pass in the first round",
+  "source": {
+    "repository": "https://github.com/jbossdemocentral/coolstore-microservice",
+    "commit": "8f56c52ede2fa235792f3f7fdc921f46fe068ec7",
+    "services_in_scope": [
+      "coolstore-gw",
+      "catalog-service",
+      "inventory-service",
+      "cart-service",
+      "rating-service",
+      "review-service"
+    ],
+    "submodule": "datasets/microservices/MS007"
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS007",
+    "generated_by": "low-effort implementer agent in a separate single-branch clone without test suites",
+    "build": "docker compose up -d --build",
+    "start": "serves 127.0.0.1:22090/api (Java 8, Spring Boot 1.4.1, in-memory stores)"
+  },
+  "suite": {
+    "path": "datasets/test_suites/MS007",
+    "commit": "5b42e93",
+    "tests": 50,
+    "baseline_report": "datasets/test_suites/MS007/baseline-report.txt"
+  },
+  "evidence": {
+    "original_system": "50 passed in four runs: after reset, dirty state, reverse order, after second reset",
+    "monolith": "50 passed: first round, after a restart, and in reverse order",
+    "monolith_run_report": "datasets/monoliths/MS007/monolith-run-report.txt"
+  },
+  "class_mapping": "datasets/monoliths/MS007/class-mapping.json",
+  "caveats": [
+    "Much of the original Apache-2.0 code, including the gateway, is reused; see LICENSE and NOTICE.",
+    "The suite does not compare catalogue ratings with stored ratings (circuit-breaker timing makes them vary) and does not exercise gateway fallbacks.",
+    "The original ran on a compose stack with WildFly and H2 for inventory, not the OpenShift deployment with EAP and PostgreSQL.",
+    "Isolation relied on instructions, not access control. The implementer reported that one command reaching outside its allowed folders was blocked by the permission mode and nothing from it ran."
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
+}

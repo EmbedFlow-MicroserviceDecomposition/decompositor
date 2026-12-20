@@ -1,0 +1,8 @@
+name: ms034m
+services:
+  monolith:
+    build: .
+    ports:
+      - "127.0.0.1:26090:8080"
+    mem_limit: 320m
+    restart: unless-stopped

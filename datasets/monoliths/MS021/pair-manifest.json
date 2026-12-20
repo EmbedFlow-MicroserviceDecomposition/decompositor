@@ -1,0 +1,43 @@
+{
+  "system_id": "MS021",
+  "split": "unassigned",
+  "status": "accepted: 60 of 60 tests pass in the first round",
+  "source": {
+    "repository": "https://github.com/DescartesResearch/TeaStore",
+    "commit": "34b37f7e7be433ce72d5f9455e66922a13116749",
+    "services_in_scope": [
+      "webui",
+      "auth",
+      "persistence",
+      "image",
+      "recommender",
+      "registry"
+    ],
+    "submodule": "datasets/microservices/MS021"
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS021",
+    "generated_by": "low-effort implementer agent in a separate single-branch clone without test suites",
+    "build": "docker compose up -d --build",
+    "start": "serves 127.0.0.1:21090/tools.descartes.teastore.webui (Tomcat 10.0.27, JDK 11, MariaDB 10.4.12)"
+  },
+  "suite": {
+    "path": "datasets/test_suites/MS021",
+    "commit": "0d0150a",
+    "tests": 60,
+    "baseline_report": "datasets/test_suites/MS021/baseline-report.txt"
+  },
+  "evidence": {
+    "original_system": "60 passed in four runs: after reset, dirty state, reverse order, after second reset",
+    "monolith": "60 passed: first round twice, after a fresh reset, and in reverse order",
+    "monolith_run_report": "datasets/monoliths/MS021/monolith-run-report.txt"
+  },
+  "class_mapping": "datasets/monoliths/MS021/class-mapping.json",
+  "caveats": [
+    "Much of the original Apache-2.0 code and all JSPs are reused; see LICENSE and NOTICE. Passing is therefore less discriminating than for a rewrite.",
+    "The suite covers the web UI only; it does not assert images, recommendation choices, the session cookie format or database regeneration.",
+    "Isolation relied on instructions, not access control. The implementer reported that one command reaching outside its allowed folders was blocked by the permission mode and not retried.",
+    "The implementer reported that error pages show different stack trace frames and that recommendations differ, as they also do between two seedings."
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
+}

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.redhat.coolstore</groupId>
+  <artifactId>coolstore-monolith</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <spring-boot.version>1.4.1.RELEASE</spring-boot.version>
+  </properties>
+
+  <!-- same bill of materials as the original gateway -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>io.fabric8</groupId>
+        <artifactId>fabric8-project-bom-camel-spring-boot</artifactId>
+        <version>2.2.192</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency><groupId>org.apache.camel</groupId><artifactId>camel-spring-boot-starter</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
+    <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-actuator</artifactId></dependency>
+    <dependency><groupId>org.apache.camel</groupId><artifactId>camel-servlet-starter</artifactId></dependency>
+    <dependency><groupId>org.apache.camel</groupId><artifactId>camel-hystrix-starter</artifactId></dependency>
+    <dependency><groupId>org.apache.camel</groupId><artifactId>camel-http4-starter</artifactId></dependency>
+    <dependency><groupId>org.apache.camel</groupId><artifactId>camel-jackson-starter</artifactId></dependency>
+    <dependency><groupId>org.apache.camel</groupId><artifactId>camel-swagger-java-starter</artifactId></dependency>
+  </dependencies>
+
+  <build>
+    <finalName>coolstore-monolith</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+        <executions>
+          <execution><goals><goal>repackage</goal></goals></execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

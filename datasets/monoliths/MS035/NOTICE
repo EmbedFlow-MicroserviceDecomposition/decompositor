@@ -1,0 +1,15 @@
+This is a modified version of "micro-company" by Ivan Dugalic (idugalic),
+https://github.com/idugalic/micro-company, licensed under the Apache License 2.0 (see LICENSE).
+
+Changes made to turn the microservice system into one deployable application:
+- api-gateway, authserver, command-side-blog-service, command-side-project-service,
+  query-side-blog-service, query-side-project-service and their libraries are built as one Maven module
+  and run in one JVM on one port.
+- Zuul routing replaced by a request filter (package com.idugalic.monolith); the token server is a second
+  web context (/uaa) of the same Tomcat.
+- RabbitMQ replaced by the in-process Axon event bus; the two JPA event stores by one in-memory store.
+- Eureka, config server, admin server, circuit breaker dashboard, Hystrix and Cloud Foundry
+  configuration removed; settings formerly served by the config server moved into the application.
+- Changed source files: AuthserverApplication (startup as a web context, UTF-8 error page), both
+  RestResponseEntityExceptionHandler classes (scoped to their controller), BlogPostAggregate and
+  ProjectAggregate (explicit repository).

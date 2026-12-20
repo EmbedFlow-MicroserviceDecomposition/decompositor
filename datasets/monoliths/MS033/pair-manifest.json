@@ -1,0 +1,37 @@
+{
+  "system_id": "MS033",
+  "split": "unassigned",
+  "status": "accepted",
+  "source": {
+    "repository": "https://github.com/harish71/java-microservice",
+    "commit": "2880ffb60cf0cd0afd8455cbeb1789a51ffbb62f",
+    "services_in_scope": [
+      "api-gateway",
+      "oauth-server",
+      "user-service",
+      "remainder-service"
+    ],
+    "submodule": "datasets/microservices/MS033"
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS033",
+    "generated_by": "separate AI subagent without access to the suite",
+    "build": "docker compose -p ms033m up -d --build",
+    "start": "docker compose -p ms033m up -d"
+  },
+  "suite": {
+    "path": "datasets/test_suites/MS033",
+    "commit": "b4c5114",
+    "tests": 38,
+    "baseline_report": "datasets/test_suites/MS033/baseline-report.txt"
+  },
+  "evidence": "datasets/monoliths/MS033/monolith-run-report.txt",
+  "class_mapping": "datasets/monoliths/MS033/class-mapping.json",
+  "caveats": [
+    "mail-service, Eureka, config server, admin, JMX monitoring, proxy and Kafka are not in the monolith",
+    "original classes without a counterpart are absent from the class mapping",
+    "the implementer reused much of the original code",
+    "the implementer's probes changed data in the running original after the baseline was taken"
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
+}

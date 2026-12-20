@@ -1,0 +1,40 @@
+{
+  "system_id": "MS035",
+  "split": "unassigned",
+  "status": "accepted",
+  "source": {
+    "repository": "https://github.com/idugalic/micro-company",
+    "commit": "9102aa0",
+    "configuration": "https://github.com/idugalic/micro-company-config@1456d35",
+    "services_in_scope": [
+      "api-gateway",
+      "authserver",
+      "command-side-blog-service",
+      "command-side-project-service",
+      "query-side-blog-service",
+      "query-side-project-service"
+    ],
+    "submodule": "datasets/microservices/MS035"
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS035",
+    "generated_by": "separate AI subagent without access to the suite",
+    "build": "docker compose -p ms035m up -d --build",
+    "start": "docker compose -p ms035m up -d"
+  },
+  "suite": {
+    "path": "datasets/test_suites/MS035",
+    "commit": "8b2d8d6",
+    "tests": 36,
+    "baseline_report": "datasets/test_suites/MS035/baseline-report.txt"
+  },
+  "evidence": "datasets/monoliths/MS035/monolith-run-report.txt",
+  "class_mapping": "datasets/monoliths/MS035/class-mapping.json",
+  "caveats": [
+    "the upstream repository contains its own monolithic/ module; it was removed from the implementer's source copy, but the public project is well known and may be in model training data",
+    "the original was not reset before the implementer started, so it saw leftover records created by baseline runs (titles and project names, no assertions)",
+    "the implementer reused the original classes and package names",
+    "built and run on Java 8 because the Java 11 build of the original does not start"
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
+}

@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: authserver
+  profiles:
+    active: docker
+  jmx:
+    enabled: false
+  freemarker:
+    template-loader-path: classpath:/uaa-templates/
+  resources:
+    static-locations: classpath:/uaa-static/
+# only used in the X-Application-Context header, the listener is the monolith's
+server:
+  port: 9999

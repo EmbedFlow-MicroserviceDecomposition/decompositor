@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context containerSciFilter="WsSci">
+    <JarScanner scanClassPath="false" />
+    <Loader delegate="true"/>
+    <Environment name="databaseHost" value="db" type="java.lang.String" override="false"/>
+    <Environment name="databasePort" value="3306" type="java.lang.String" override="false"/>
+    <Environment name="recommenderAlgorithm" value="SlopeOne" type="java.lang.String" override="false"/>
+    <Manager pathname="" />
+</Context>

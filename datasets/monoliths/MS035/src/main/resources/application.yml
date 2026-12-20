@@ -1,0 +1,19 @@
+spring:
+  freemarker:
+    check-template-location: false
+    enabled: false
+  application:
+    name: api-gateway
+  profiles:
+    active: docker
+  jmx:
+    enabled: false
+server:
+  port: 9000
+management:
+  security:
+    enabled: false
+info:
+  app:
+    name: API Gateway
+    description: Microservice

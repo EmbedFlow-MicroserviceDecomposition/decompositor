@@ -1,0 +1,36 @@
+TeaStore Monolith
+
+Derived from Descartes TeaStore (https://github.com/DescartesResearch/TeaStore),
+commit 34b37f7e7be433ce72d5f9455e66922a13116749, Apache License 2.0.
+
+Changes made:
+
+Structure
+- webui, auth, persistence, image, recommender and registry are packaged as one WAR,
+  deployed at /tools.descartes.teastore.webui. Original package names are kept.
+
+Added
+- AppStartup (module start order), PersistenceStartup (from InitialDataGenerationDaemon).
+- registryclient: in-process versions of RegistryClient and of the LoadBalanced*Operations
+  classes, LoadBalancedPersistenceOperations, Wire (copying, URL encoding and request size
+  behaviour of the removed HTTP calls), Server.
+- Dockerfile, docker-compose.yml, docker/context.xml.
+
+Modified
+- AuthCartRest, AuthUserActionsRest, persistence *Endpoint, AbstractCRUDEndpoint:
+  JAX-RS annotations removed; creation no longer builds a location URI.
+- CategoryServlet, StatusServlet, DataBaseActionServlet: REST lambdas replaced by
+  in-process calls.
+- DataGenerator, CacheManager, DatabaseGenerationEndpoint: calls to other persistence
+  instances removed.
+- TrainingSynchronizer, SetupController: persistence accessed in process; no exchange of
+  training timestamps between recommender instances.
+- Registry: reduced to an in-memory map without heartbeats.
+- web.xml: TrackingFilter and registry settings removed.
+- server.xml: AJP connector removed.
+
+Removed
+- Service REST APIs other than webui's /rest/ready/isready, index servlets of the other
+  services, registry REST and web UI, client-side load balancing, Kieker monitoring,
+  Jaeger/OpenTracing, HTTPS set-up, RetrainDaemon (disabled by default originally),
+  unit tests.
