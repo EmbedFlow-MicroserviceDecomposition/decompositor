@@ -1,0 +1,56 @@
+# Runs the artifacts built from the pinned source. MS007_SRC must point at that checkout.
+name: ms007
+
+x-java: &java
+  image: eclipse-temurin:8-jre
+  mem_limit: 384m
+
+services:
+  mongo:
+    image: mongo:3.6
+    command: mongod --wiredTigerCacheSizeGB 0.25
+    mem_limit: 384m
+  catalog:
+    image: tomcat:8.5-jdk8-temurin
+    mem_limit: 384m
+    environment: {DB_SERVER: mongo, DB_NAME: catalogdb, CATALINA_OPTS: -Xmx192m}
+    volumes: ["${MS007_SRC:?set MS007_SRC}/catalog-service/target/ROOT.war:/usr/local/tomcat/webapps/ROOT.war:ro"]
+    depends_on: [mongo]
+  inventory:
+    image: jboss/wildfly:10.1.0.Final
+    mem_limit: 512m
+    environment: {JAVA_OPTS: "-Xmx256m -Djava.net.preferIPv4Stack=true"}
+    volumes:
+      - ${MS007_SRC}/inventory-service/target/ROOT.war:/opt/jboss/wildfly/standalone/deployments/ROOT.war:ro
+      - ./runtime/inventory-ds.xml:/opt/jboss/wildfly/standalone/deployments/inventory-ds.xml:ro
+  cart:
+    <<: *java
+    environment: {CATALOG_ENDPOINT: "http://catalog:8080", JAVA_TOOL_OPTIONS: -Xmx192m}
+    volumes: ["${MS007_SRC}/cart-service/target:/app:ro"]
+    command: ["java", "-jar", "/app/cart-1.0.0-SNAPSHOT.jar"]
+  rating:
+    <<: *java
+    environment: {JAVA_TOOL_OPTIONS: -Xmx128m}
+    volumes:
+      - ${MS007_SRC}/rating-service/target:/app:ro
+      - ./runtime/rating.json:/conf/rating.json:ro
+    command: ["java", "-jar", "/app/rating-service-1.0.0-SNAPSHOT.jar", "-conf", "/conf/rating.json"]
+    depends_on: [mongo]
+  review:
+    <<: *java
+    mem_limit: 512m
+    environment: {JAVA_TOOL_OPTIONS: -Xmx256m}
+    volumes: ["${MS007_SRC}/review-service/target:/app:ro"]
+    command: ["java", "-jar", "/app/review-service-1.0.0-SNAPSHOT-swarm.jar"]
+  gateway:
+    <<: *java
+    environment:
+      CATALOG_ENDPOINT: catalog:8080
+      INVENTORY_ENDPOINT: inventory:8080
+      CART_ENDPOINT: cart:8080
+      RATING_ENDPOINT: rating:8080
+      REVIEW_ENDPOINT: review:8080
+      JAVA_TOOL_OPTIONS: -Xmx192m
+    volumes: ["${MS007_SRC}/coolstore-gw/target:/app:ro"]
+    command: ["java", "-jar", "/app/coolstore-gw.jar"]
+    ports: ["127.0.0.1:22080:8080"]
