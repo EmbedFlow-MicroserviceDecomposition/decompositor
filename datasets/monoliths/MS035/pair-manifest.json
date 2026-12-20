@@ -13,7 +13,8 @@
       "command-side-project-service",
       "query-side-blog-service",
       "query-side-project-service"
-    ]
+    ],
+    "submodule": "datasets/microservices/MS035"
   },
   "monolith": {
     "path": "datasets/monoliths/MS035",
@@ -34,5 +35,6 @@
     "the original was not reset before the implementer started, so it saw leftover records created by baseline runs (titles and project names, no assertions)",
     "the implementer reused the original classes and package names",
     "built and run on Java 8 because the Java 11 build of the original does not start"
-  ]
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
 }

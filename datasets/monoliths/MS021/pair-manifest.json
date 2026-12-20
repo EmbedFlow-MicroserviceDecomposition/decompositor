@@ -5,7 +5,15 @@
   "source": {
     "repository": "https://github.com/DescartesResearch/TeaStore",
     "commit": "34b37f7e7be433ce72d5f9455e66922a13116749",
-    "services_in_scope": ["webui", "auth", "persistence", "image", "recommender", "registry"]
+    "services_in_scope": [
+      "webui",
+      "auth",
+      "persistence",
+      "image",
+      "recommender",
+      "registry"
+    ],
+    "submodule": "datasets/microservices/MS021"
   },
   "monolith": {
     "path": "datasets/monoliths/MS021",
@@ -30,5 +38,6 @@
     "The suite covers the web UI only; it does not assert images, recommendation choices, the session cookie format or database regeneration.",
     "Isolation relied on instructions, not access control. The implementer reported that one command reaching outside its allowed folders was blocked by the permission mode and not retried.",
     "The implementer reported that error pages show different stack trace frames and that recommendations differ, as they also do between two seedings."
-  ]
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
 }

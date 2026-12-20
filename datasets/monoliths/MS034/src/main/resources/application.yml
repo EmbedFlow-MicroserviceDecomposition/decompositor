@@ -1,0 +1,3 @@
+spring.application.name: api-gateway
+info.component: API-Gateway
+server.port: 8080

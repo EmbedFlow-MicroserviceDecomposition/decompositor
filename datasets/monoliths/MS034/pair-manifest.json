@@ -1,0 +1,36 @@
+{
+  "system_id": "MS034",
+  "split": "unassigned",
+  "status": "accepted",
+  "source": {
+    "repository": "https://github.com/vmudigal/microservices-sample",
+    "commit": "68d004f",
+    "services_in_scope": [
+      "api-gateway",
+      "service-one",
+      "service-two"
+    ],
+    "submodule": "datasets/microservices/MS034"
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS034",
+    "generated_by": "separate AI subagent without access to the suite",
+    "build": "docker compose -p ms034m up -d --build",
+    "start": "docker compose -p ms034m up -d"
+  },
+  "suite": {
+    "path": "datasets/test_suites/MS034",
+    "commit": "6238637",
+    "tests": 35,
+    "baseline_report": "datasets/test_suites/MS034/baseline-report.txt"
+  },
+  "evidence": "datasets/monoliths/MS034/monolith-run-report.txt",
+  "class_mapping": "datasets/monoliths/MS034/class-mapping.json",
+  "caveats": [
+    "small system with three read endpoints: a weak benchmark case",
+    "some documentation and error responses are static copies recorded from the running original",
+    "the baseline raises the gateway timeout from 1 s to avoid random 504 responses",
+    "the upstream source has no license file"
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
+}

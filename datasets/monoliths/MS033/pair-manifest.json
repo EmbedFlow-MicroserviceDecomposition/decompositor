@@ -10,7 +10,8 @@
       "oauth-server",
       "user-service",
       "remainder-service"
-    ]
+    ],
+    "submodule": "datasets/microservices/MS033"
   },
   "monolith": {
     "path": "datasets/monoliths/MS033",
@@ -31,5 +32,6 @@
     "original classes without a counterpart are absent from the class mapping",
     "the implementer reused much of the original code",
     "the implementer's probes changed data in the running original after the baseline was taken"
-  ]
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
 }

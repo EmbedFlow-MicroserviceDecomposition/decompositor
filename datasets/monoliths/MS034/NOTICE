@@ -1,0 +1,18 @@
+This is a derivative of "microservices-sample" by Vijayendra Mudigal, Mudigal Technologies LLP
+(https://github.com/mudigal-technologies/microservices-sample).
+
+The upstream source used here contains no LICENSE or NOTICE file, so none is reproduced and no
+licence is granted by this directory for upstream material. (The upstream API descriptions name
+"Apache License 2.0" / "Apache 2.0", but no licence text ships with the source.)
+
+Changes:
+- api-gateway, service-one and service-two merged into one Spring Boot 2.3 application on Java 8.
+- Zuul proxying and Consul discovery replaced by in-process routing.
+- RabbitMQ replaced by an in-process publish/subscribe component.
+- MongoDB and MySQL replaced by in-memory state.
+- service-one (WebFlux) and service-two (MVC) HTTP behaviour re-implemented as handlers.
+- service-two's OpenAPI documents, Swagger UI initializer and the servlet container's 400 page
+  are stored as static files recorded from the running original (src/main/resources/replay).
+- Logstash, ELK, Weave Scope and the Angular web application removed.
+
+Swagger UI 4.11.1 (Apache License 2.0) is included as a WebJar dependency.

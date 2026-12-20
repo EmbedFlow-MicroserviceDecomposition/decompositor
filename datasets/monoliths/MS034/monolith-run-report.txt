@@ -1,0 +1,5 @@
+MS034 monolith against suite 6238637 (35 tests), http://127.0.0.1:26090
+Run 1, fresh container: 35 passed
+Run 2, same instance: 35 passed
+Run 3, same instance, reverse order: 35 passed
+Feedback rounds given to the implementer: 0

@@ -5,7 +5,15 @@
   "source": {
     "repository": "https://github.com/jbossdemocentral/coolstore-microservice",
     "commit": "8f56c52ede2fa235792f3f7fdc921f46fe068ec7",
-    "services_in_scope": ["coolstore-gw", "catalog-service", "inventory-service", "cart-service", "rating-service", "review-service"]
+    "services_in_scope": [
+      "coolstore-gw",
+      "catalog-service",
+      "inventory-service",
+      "cart-service",
+      "rating-service",
+      "review-service"
+    ],
+    "submodule": "datasets/microservices/MS007"
   },
   "monolith": {
     "path": "datasets/monoliths/MS007",
@@ -30,5 +38,6 @@
     "The suite does not compare catalogue ratings with stored ratings (circuit-breaker timing makes them vary) and does not exercise gateway fallbacks.",
     "The original ran on a compose stack with WildFly and H2 for inventory, not the OpenShift deployment with EAP and PostgreSQL.",
     "Isolation relied on instructions, not access control. The implementer reported that one command reaching outside its allowed folders was blocked by the permission mode and nothing from it ran."
-  ]
+  ],
+  "isolation": "instruction-based; not enforced by access controls"
 }

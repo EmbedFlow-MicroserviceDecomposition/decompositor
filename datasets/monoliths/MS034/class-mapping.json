@@ -1,0 +1,14 @@
+{
+  "com.mudigal.monolith.MonolithApplication": "shared",
+  "com.mudigal.monolith.gateway.ApiGatewayMainController": "api-gateway",
+  "com.mudigal.monolith.gateway.CorsConfig": "api-gateway",
+  "com.mudigal.monolith.gateway.RouteConfig": "api-gateway",
+  "com.mudigal.monolith.serviceone.NameValueStore": "service-one",
+  "com.mudigal.monolith.serviceone.ServiceOneEndpoints": "service-one",
+  "com.mudigal.monolith.servicetwo.NameValueTable": "service-two",
+  "com.mudigal.monolith.servicetwo.ServiceTwoEndpoints": "service-two",
+  "com.mudigal.monolith.servicetwo.SwaggerFiles": "service-two",
+  "com.mudigal.monolith.shared.DownstreamRequest": "shared",
+  "com.mudigal.monolith.shared.MessageExchange": "shared",
+  "com.mudigal.monolith.shared.Timestamps": "shared"
+}
