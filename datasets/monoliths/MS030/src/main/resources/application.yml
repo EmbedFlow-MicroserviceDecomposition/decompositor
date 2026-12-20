@@ -1,0 +1,13 @@
+server:
+  port: 23080
+  address: 127.0.0.1
+  error:
+    include-message: always
+    include-exception: true
+spring:
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher

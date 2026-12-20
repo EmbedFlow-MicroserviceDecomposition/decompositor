@@ -1,0 +1,40 @@
+{
+  "system_id": "MS030",
+  "split": "unassigned",
+  "source": {
+    "repository": "https://github.com/piomin/sample-spring-microservices",
+    "commit": "b3f6ea40869cff403039e70b25f049193b8946a0",
+    "services_in_scope": [
+      "account-service",
+      "customer-service"
+    ],
+    "submodule": "datasets/microservices/MS030"
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS030",
+    "generated_by": "low-effort implementer agent, blind to the suite",
+    "build": "mvn -q -DskipTests package",
+    "start": "java -jar target/ms030-monolith.jar (serves on 127.0.0.1:23080; routes /api/accounts/** and /api/customers/**)"
+  },
+  "suite": {
+    "tests": 109,
+    "baseline_report": "datasets/test_suites/MS030/baseline-report.txt",
+    "path": "datasets/test_suites/MS030",
+    "commit": "a05079d3f8d445a54b20456106cfe3ceae57ec88"
+  },
+  "evidence": {
+    "original_system": "109 passed, three runs (baseline-report.txt)",
+    "monolith": [
+      "round 1: 107 passed, 2 failed (two path-variable routes, sanitized feedback only)",
+      "round 2: 109 passed",
+      "round 2 repeat on dirty state: 109 passed"
+    ],
+    "note": "Run with BASE_URL=http://127.0.0.1:23080; passing runs stored in monolith-run-report.txt.",
+    "monolith_run_report": "datasets/monoliths/MS030/monolith-run-report.txt"
+  },
+  "class_mapping": "datasets/monoliths/MS030/class-mapping.json",
+  "caveats": [
+    "The suite was reviewed by the runner before the monolith was built; the implementer agent was instructed not to read it but this was not technically enforced.",
+    "Two feedback rounds were needed; the failures were caused by Spring Boot 1.4 vs 2.7 path-matching differences."
+  ]
+}

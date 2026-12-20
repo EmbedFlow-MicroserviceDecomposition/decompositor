@@ -1,0 +1,131 @@
+server:
+  port: 27080
+  address: 127.0.0.1
+spring:
+  application:
+    name: mall-admin
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    url: jdbc:mysql://127.0.0.1:27306/mall?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    druid:
+      initial-size: 5
+      min-idle: 10
+      max-active: 20
+      web-stat-filter:
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+      stat-view-servlet:
+        login-username: druid
+        login-password: druid
+  data:
+    redis:
+      host: 127.0.0.1
+      database: 0
+      port: 27379
+      password:
+      timeout: 3000ms
+    mongodb:
+      host: 127.0.0.1
+      port: 27017
+      database: mall-port
+    elasticsearch:
+      repositories:
+        enabled: true
+  elasticsearch:
+    uris: 127.0.0.1:27200
+  rabbitmq:
+    host: 127.0.0.1
+    port: 27672
+    virtual-host: /mall
+    username: mall
+    password: mall
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+mybatis:
+  mapper-locations:
+    - classpath:dao/*.xml
+    - classpath*:com/**/mapper/*.xml
+redis:
+  database: mall-swarm
+  key:
+    admin: 'ums:admin'
+    authCode: 'ums:authCode'
+    orderId: 'oms:orderId'
+    member: 'ums:member'
+  expire:
+    authCode: 90
+    common: 86400
+rabbitmq:
+  queue:
+    name:
+      cancelOrder: cancelOrderQueue
+aliyun:
+  oss:
+    endpoint: oss-cn-shenzhen.aliyuncs.com
+    accessKeyId: test
+    accessKeySecret: test
+    bucketName: macro-oss
+    policy:
+      expire: 300
+    maxSize: 10
+    callback: http://39.98.190.128:8080/aliyun/oss/callback
+    dir:
+      prefix: mall/images/
+minio:
+  endpoint: http://127.0.0.1:27000
+  bucketName: mall
+  accessKey: minioadmin
+  secretKey: minioadmin
+alipay:
+  gatewayUrl: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  appId: your appId
+  alipayPublicKey: your alipayPublicKey
+  appPrivateKey: your appPrivateKey
+  returnUrl: http://localhost:8060/#/pages/money/paySuccess
+  notifyUrl:
+sa-token:
+  token-name: Authorization
+  timeout: 604800
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+  is-read-cookie: false
+  is-read-header: true
+  token-prefix: Bearer
+  jwt-secret-key: sa-secret-key123
+  is-print: false
+secure:
+  ignore:
+    urls:
+      - "/doc.html"
+      - "/v3/api-docs/swagger-config"
+      - "/*/v3/api-docs/default"
+      - "/*/v3/api-docs"
+      - "/*/swagger-ui/**"
+      - "/webjars/**"
+      - "/favicon.ico"
+      - "/webjars/**"
+      - "/actuator/**"
+      - "/mall-auth/**"
+      - "/mall-search/**"
+      - "/mall-portal/sso/login"
+      - "/mall-portal/sso/register"
+      - "/mall-portal/sso/getAuthCode"
+      - "/mall-portal/home/**"
+      - "/mall-portal/product/**"
+      - "/mall-portal/brand/**"
+      - "/mall-portal/alipay/**"
+      - "/mall-admin/admin/login"
+      - "/mall-admin/admin/register"
+      - "/mall-admin/minio/upload"
+logging:
+  level:
+    root: info
+    com.macro.mall: debug

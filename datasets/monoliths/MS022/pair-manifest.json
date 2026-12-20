@@ -1,0 +1,46 @@
+{
+  "system_id": "MS022",
+  "split": "unassigned",
+  "status": "not accepted: 209 of 210 tests pass, 1 required test failing",
+  "source": {
+    "repository": "https://github.com/macrozheng/mall-swarm",
+    "commit": "04c442fe318356bae4445a109dde7af297ce1e84",
+    "services_in_scope": [
+      "mall-admin",
+      "mall-portal",
+      "mall-search",
+      "mall-auth",
+      "mall-demo",
+      "gateway"
+    ],
+    "submodule": "datasets/microservices/MS022"
+  },
+  "monolith": {
+    "path": "datasets/monoliths/MS022",
+    "generated_by": "low-effort implementer agent in a separate clone of eshin/monolith without tests",
+    "build": "mvn -DskipTests package (see README for infrastructure containers: docker compose -p ms022m up -d ...)",
+    "start": "java -Xms128m -Xmx384m -jar target/mall-monolith.jar (127.0.0.1:27080; gateway prefixes /mall-admin, /mall-portal, /mall-search, /mall-auth, /mall-demo)",
+    "notes": "Business code is copied from the original and the service boundaries are replaced by in-process calls; the gateway is a servlet filter. Needs MySQL, Redis, MongoDB, RabbitMQ, Elasticsearch and MinIO in Docker."
+  },
+  "suite": {
+    "tests": 210,
+    "path": "datasets/test_suites/MS022",
+    "commit": "a05079d3f8d445a54b20456106cfe3ceae57ec88",
+    "baseline_report": "datasets/test_suites/MS022/baseline-report.txt"
+  },
+  "evidence": {
+    "original_system": "210 passed, two runs (baseline-report.txt on eshin/test_suite)",
+    "monolith": "round 1: 207 passed, 3 failed; rounds 2-4: 209 passed, 1 failed (POST /mall-admin/orderSetting/update/{id}, response body mismatch); round 5 (fresh infrastructure): same single failure",
+    "monolith_run_report": "datasets/monoliths/MS022/monolith-run-report.txt",
+    "diagnosis": "The same test also fails, with the same category and status, when /mall-admin is served by the original mall-gateway and mall-admin (other routes by the monolith). Original and monolith returned identical status and body for 220 variations of this route."
+  },
+  "class_mapping": "datasets/monoliths/MS022/class-mapping.json",
+  "caveats": [
+    "NOT ACCEPTED: one required test fails. It also fails through the original gateway and mall-admin, so the cause may lie in the test environment or state rather than the monolith; this is not confirmed.",
+    "Rounds used hints beyond route and category: round 2 named permission-role differences, round 4 named the gateway rejection bodies; they narrowed the cause.",
+    "Elasticsearch 8.18.8 with the IK plugin replaces 7.17.3 (a locally available image); Nacos, monitor, actuator and swagger are dropped.",
+    "Gateway-generated 404/500 bodies and Sa-Token 401/403 bodies follow Spring Boot / Sa-Token defaults and were not compared with a running original.",
+    "Isolation relied on instructions; the implementer's access to the private suite was not technically blocked. The runner session reviewed the suite before this pair was generated.",
+    "Most business code is copied from mall-swarm under Apache-2.0; see LICENSE and NOTICE."
+  ]
+}

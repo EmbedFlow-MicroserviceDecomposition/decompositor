@@ -1,0 +1,14 @@
+Runner output, final accepted runs (fresh state, then dirty state), BASE_URL=http://127.0.0.1:24080
+
+........................................................................ [ 65%]
+...................................sss                                   [100%]
+107 passed, 3 skipped in 1.34s
+
+........................................................................ [ 65%]
+...................................sss                                   [100%]
+107 passed, 3 skipped in 1.08s
+
+Destructive tests (RUN_DESTRUCTIVE=1, -m destructive)
+Each alone on a fresh instance: RESULT: 1 passed, 109 deselected (3 runs)
+All three on a fresh instance:  RESULT: 3 passed, 107 deselected
+Main run afterwards on a fresh instance, twice: RESULT: 107 passed, 3 skipped

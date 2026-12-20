@@ -1,0 +1,19 @@
+Runner output (sanitizing runner run_suite.py), BASE_URL=http://127.0.0.1:26080
+Round 1: RESULT: suite startup check failed, no tests ran: startup check request POST /orders returned 500
+Round 2 (all tests): RESULT: 11 failed, 85 passed
+  10 failures are split-view tests (same path served by different services in the original, one address cannot satisfy both)
+  1 failure: status code mismatch POST /restaurants (monolith returned 400)
+Rounds 2-5, tests tagged split_view excluded (12 deselected):
+RESULT: 1 failed, 83 passed, 12 deselected
+  1x status code mismatch: POST /restaurants (monolith returned: 400)
+Status (after round 5): not accepted, one test failing.
+
+Round 6 (after the runner revealed the cause of the last failure; pair is no longer blind):
+RESULT: 84 passed, 12 deselected (split_view excluded)
+All 96 tests: RESULT: 10 failed, 86 passed (all 10 failures are split_view: GET /orders/{n}, GET /orders/not-a-number, GET /restaurants/{n})
+Status (after round 6): non-split tests pass, not blind.
+
+Round 7 (split_view cases routed to the /order-service, /kitchen-service and /order-history prefixes):
+First run: RESULT: 11 failed, 85 passed (all 11: POST /kitchen-service/tickets/{id}/accept returned 404)
+After adding that route, three fresh-start runs: RESULT: 96 passed
+Status: ACCEPTED on all 96 tests, not blind.
