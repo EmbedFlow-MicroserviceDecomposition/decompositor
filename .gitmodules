@@ -1,0 +1,15 @@
+[submodule "datasets/microservices/MS004"]
+	path = datasets/microservices/MS004
+	url = https://github.com/microservices-patterns/ftgo-application.git
+[submodule "datasets/microservices/MS011"]
+	path = datasets/microservices/MS011
+	url = https://github.com/annaojdowska/monolith-vs-microservices.git
+[submodule "datasets/microservices/MS022"]
+	path = datasets/microservices/MS022
+	url = https://github.com/macrozheng/mall-swarm.git
+[submodule "datasets/microservices/MS030"]
+	path = datasets/microservices/MS030
+	url = https://github.com/piomin/sample-spring-microservices.git
+[submodule "datasets/microservices/MS031"]
+	path = datasets/microservices/MS031
+	url = https://github.com/piomin/sample-spring-microservices-new.git

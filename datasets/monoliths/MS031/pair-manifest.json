@@ -8,7 +8,8 @@
       "employee-service",
       "department-service",
       "organization-service"
-    ]
+    ],
+    "submodule": "datasets/microservices/MS031"
   },
   "monolith": {
     "path": "datasets/monoliths/MS031",

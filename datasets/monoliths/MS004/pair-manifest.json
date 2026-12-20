@@ -14,7 +14,8 @@
       "delivery",
       "order-history",
       "api-gateway"
-    ]
+    ],
+    "submodule": "datasets/microservices/MS004"
   },
   "monolith": {
     "path": "datasets/monoliths/MS004",

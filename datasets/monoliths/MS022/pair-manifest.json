@@ -12,7 +12,8 @@
       "mall-auth",
       "mall-demo",
       "gateway"
-    ]
+    ],
+    "submodule": "datasets/microservices/MS022"
   },
   "monolith": {
     "path": "datasets/monoliths/MS022",

@@ -7,7 +7,8 @@
     "services_in_scope": [
       "account-service",
       "customer-service"
-    ]
+    ],
+    "submodule": "datasets/microservices/MS030"
   },
   "monolith": {
     "path": "datasets/monoliths/MS030",

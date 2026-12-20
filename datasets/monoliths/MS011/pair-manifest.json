@@ -7,7 +7,8 @@
     "services_in_scope": [
       "city-service",
       "route-service"
-    ]
+    ],
+    "submodule": "datasets/microservices/MS011"
   },
   "monolith": {
     "path": "datasets/monoliths/MS011",
