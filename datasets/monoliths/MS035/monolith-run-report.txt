@@ -1,0 +1,5 @@
+MS035 monolith against suite 8b2d8d6 (36 tests), http://127.0.0.1:25090
+Run 1, fresh container: 36 passed
+Run 2, same instance: 36 passed
+Run 3, same instance, reverse order: 36 passed
+Feedback rounds given to the implementer: 0
