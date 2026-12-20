@@ -1,0 +1,70 @@
+# Runs the jars built from the pinned source with the pinned external configuration (config/).
+# MS035_SRC must point at the source checkout. Eureka, config server, admin and circuit-breaker
+# dashboard are not run; the gateway routes to fixed addresses.
+name: ms035
+
+x-java: &java
+  image: eclipse-temurin:8-jre
+  mem_limit: 420m
+  depends_on: [my-rabbit]
+  restart: on-failure
+
+x-env: &env
+  JAVA_TOOL_OPTIONS: -Xmx192m
+  SPRING_PROFILES_ACTIVE: docker
+  SPRING_CLOUD_CONFIG_ENABLED: "false"
+  SPRING_CLOUD_CONFIG_FAIL_FAST: "false"
+  EUREKA_CLIENT_ENABLED: "false"
+  SPRING_BOOT_ADMIN_CLIENT_ENABLED: "false"
+  SPRING_CONFIG_LOCATION: classpath:/,file:/config/application.yml,file:/config/app.yml
+
+services:
+  my-rabbit:
+    image: rabbitmq:3-management
+    hostname: rabbitmq
+    mem_limit: 400m
+    environment:
+      RABBITMQ_DEFAULT_USER: test
+      RABBITMQ_DEFAULT_PASS: password
+  authserver:
+    <<: *java
+    environment: {<<: *env, SERVER_PORT: "9999", SERVER_CONTEXT_PATH: /uaa}
+    volumes: ["${MS035_SRC:?set MS035_SRC}/authserver/target:/app:ro"]
+    command: ["java", "-jar", "/app/authserver-0.0.1-SNAPSHOT.jar"]
+    ports: ["127.0.0.1:25999:9999"]
+  command-side-blog:
+    <<: *java
+    environment: {<<: *env, SPRING_APPLICATION_NAME: command-side-blog}
+    volumes: ["${MS035_SRC}/command-side-blog-service/target:/app:ro", "./config/application.yml:/config/application.yml:ro", "./config/command-side-blog.yml:/config/app.yml:ro"]
+    command: ["java", "-jar", "/app/command-side-blog-service-0.0.1-SNAPSHOT.jar"]
+  command-side-project:
+    <<: *java
+    environment: {<<: *env, SPRING_APPLICATION_NAME: command-side-project}
+    volumes: ["${MS035_SRC}/command-side-project-service/target:/app:ro", "./config/application.yml:/config/application.yml:ro", "./config/command-side-project.yml:/config/app.yml:ro"]
+    command: ["java", "-jar", "/app/command-side-project-service-0.0.1-SNAPSHOT.jar"]
+  query-side-blog:
+    <<: *java
+    environment: {<<: *env, SPRING_APPLICATION_NAME: query-side-blog}
+    volumes: ["${MS035_SRC}/query-side-blog-service/target:/app:ro", "./config/application.yml:/config/application.yml:ro", "./config/query-side-blog.yml:/config/app.yml:ro"]
+    command: ["java", "-jar", "/app/query-side-blog-service-0.0.1-SNAPSHOT.jar"]
+  query-side-project:
+    <<: *java
+    environment: {<<: *env, SPRING_APPLICATION_NAME: query-side-project}
+    volumes: ["${MS035_SRC}/query-side-project-service/target:/app:ro", "./config/application.yml:/config/application.yml:ro", "./config/query-side-project.yml:/config/app.yml:ro"]
+    command: ["java", "-jar", "/app/query-side-project-service-0.0.1-SNAPSHOT.jar"]
+  gateway:
+    mem_limit: 500m
+    <<: *java
+    environment:
+      <<: *env
+      SPRING_APPLICATION_NAME: api-gateway
+      SPRING_APPLICATION_JSON: >-
+        {"ribbon.eureka.enabled": false,
+         "zuul.routes.command-side-blog.url": "http://command-side-blog:8080",
+         "zuul.routes.command-side-project.url": "http://command-side-project:8082",
+         "zuul.routes.query-side-blog.url": "http://query-side-blog:8081",
+         "zuul.routes.query-side-project.url": "http://query-side-project:8083",
+         "zuul.host.socket-timeout-millis": 20000}
+    volumes: ["${MS035_SRC}/api-gateway/target:/app:ro", "./config/application.yml:/config/application.yml:ro", "./config/api-gateway.yml:/config/app.yml:ro"]
+    command: ["java", "-jar", "/app/api-gateway-0.0.1-SNAPSHOT.jar"]
+    ports: ["127.0.0.1:25000:9000"]

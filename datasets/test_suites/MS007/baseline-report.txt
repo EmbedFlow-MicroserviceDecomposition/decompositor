@@ -1,0 +1,250 @@
+MS007 baseline against the original services at 8f56c52ede2fa235792f3f7fdc921f46fe068ec7
+BASE_URL=http://127.0.0.1:22080
+
+===== Run 1: after reset
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS007
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 50 items
+
+test_cart.py::test_new_cart_is_empty PASSED                              [  2%]
+test_cart.py::test_pricing_and_shipping[329199-1] PASSED                 [  4%]
+test_cart.py::test_pricing_and_shipping[329199-3] PASSED                 [  6%]
+test_cart.py::test_pricing_and_shipping[165614-1] PASSED                 [  8%]
+test_cart.py::test_pricing_and_shipping[444436-1] PASSED                 [ 10%]
+test_cart.py::test_pricing_and_shipping[165954-9] PASSED                 [ 12%]
+test_cart.py::test_pricing_and_shipping[444435-1] PASSED                 [ 14%]
+test_cart.py::test_pricing_and_shipping[329299-1] PASSED                 [ 16%]
+test_cart.py::test_pricing_and_shipping[329299-2] PASSED                 [ 18%]
+test_cart.py::test_pricing_and_shipping[329299-3] PASSED                 [ 20%]
+test_cart.py::test_several_items PASSED                                  [ 22%]
+test_cart.py::test_same_item_is_merged PASSED                            [ 24%]
+test_cart.py::test_promotion_on_line PASSED                              [ 26%]
+test_cart.py::test_add_response_shows_list_price_on_line PASSED          [ 28%]
+test_cart.py::test_remove_some PASSED                                    [ 30%]
+test_cart.py::test_remove_line[2] PASSED                                 [ 32%]
+test_cart.py::test_remove_line[99] PASSED                                [ 34%]
+test_cart.py::test_remove_absent_item PASSED                             [ 36%]
+test_cart.py::test_unknown_product_is_ignored PASSED                     [ 38%]
+test_cart.py::test_zero_quantity_line_is_charged_shipping PASSED         [ 40%]
+test_cart.py::test_negative_quantity PASSED                              [ 42%]
+test_cart.py::test_non_numeric_quantity_returns_empty_cart PASSED        [ 44%]
+test_cart.py::test_checkout_empties_cart PASSED                          [ 46%]
+test_cart.py::test_transfer_temporary_cart PASSED                        [ 48%]
+test_cart.py::test_carts_are_separate PASSED                             [ 50%]
+test_products.py::test_catalogue PASSED                                  [ 52%]
+test_products.py::test_trailing_slash PASSED                             [ 54%]
+test_products.py::test_availability[165613] PASSED                       [ 56%]
+test_products.py::test_availability[165954] PASSED                       [ 58%]
+test_products.py::test_availability[329199] PASSED                       [ 60%]
+test_products.py::test_availability[329299] PASSED                       [ 62%]
+test_products.py::test_availability[444434] PASSED                       [ 64%]
+test_products.py::test_availability[444435] PASSED                       [ 66%]
+test_products.py::test_availability[444436] PASSED                       [ 68%]
+test_products.py::test_item_without_stock_record PASSED                  [ 70%]
+test_products.py::test_every_product_has_a_rating PASSED                 [ 72%]
+test_products.py::test_new_rating PASSED                                 [ 74%]
+test_products.py::test_ratings_are_averaged PASSED                       [ 76%]
+test_products.py::test_rating_is_not_range_checked PASSED                [ 78%]
+test_products.py::test_non_numeric_rating_returns_empty_rating PASSED    [ 80%]
+test_products.py::test_reviews PASSED                                    [ 82%]
+test_products.py::test_single_review[165613-Susan Ellington] PASSED      [ 84%]
+test_products.py::test_single_review[444435-Tony Stark] PASSED           [ 86%]
+test_products.py::test_no_reviews PASSED                                 [ 88%]
+test_products.py::test_unknown_route[GET-/cart/] PASSED                  [ 90%]
+test_products.py::test_unknown_route[GET-/nope] PASSED                   [ 92%]
+test_products.py::test_unknown_route[PUT-/products] PASSED               [ 94%]
+test_products.py::test_unknown_route[GET-/rating/329299] PASSED          [ 96%]
+test_products.py::test_cors_headers PASSED                               [ 98%]
+test_products.py::test_preflight PASSED                                  [100%]
+
+============================= 50 passed in 47.61s =============================
+
+===== Run 2: dirty state
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS007
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 50 items
+
+test_cart.py::test_new_cart_is_empty PASSED                              [  2%]
+test_cart.py::test_pricing_and_shipping[329199-1] PASSED                 [  4%]
+test_cart.py::test_pricing_and_shipping[329199-3] PASSED                 [  6%]
+test_cart.py::test_pricing_and_shipping[165614-1] PASSED                 [  8%]
+test_cart.py::test_pricing_and_shipping[444436-1] PASSED                 [ 10%]
+test_cart.py::test_pricing_and_shipping[165954-9] PASSED                 [ 12%]
+test_cart.py::test_pricing_and_shipping[444435-1] PASSED                 [ 14%]
+test_cart.py::test_pricing_and_shipping[329299-1] PASSED                 [ 16%]
+test_cart.py::test_pricing_and_shipping[329299-2] PASSED                 [ 18%]
+test_cart.py::test_pricing_and_shipping[329299-3] PASSED                 [ 20%]
+test_cart.py::test_several_items PASSED                                  [ 22%]
+test_cart.py::test_same_item_is_merged PASSED                            [ 24%]
+test_cart.py::test_promotion_on_line PASSED                              [ 26%]
+test_cart.py::test_add_response_shows_list_price_on_line PASSED          [ 28%]
+test_cart.py::test_remove_some PASSED                                    [ 30%]
+test_cart.py::test_remove_line[2] PASSED                                 [ 32%]
+test_cart.py::test_remove_line[99] PASSED                                [ 34%]
+test_cart.py::test_remove_absent_item PASSED                             [ 36%]
+test_cart.py::test_unknown_product_is_ignored PASSED                     [ 38%]
+test_cart.py::test_zero_quantity_line_is_charged_shipping PASSED         [ 40%]
+test_cart.py::test_negative_quantity PASSED                              [ 42%]
+test_cart.py::test_non_numeric_quantity_returns_empty_cart PASSED        [ 44%]
+test_cart.py::test_checkout_empties_cart PASSED                          [ 46%]
+test_cart.py::test_transfer_temporary_cart PASSED                        [ 48%]
+test_cart.py::test_carts_are_separate PASSED                             [ 50%]
+test_products.py::test_catalogue PASSED                                  [ 52%]
+test_products.py::test_trailing_slash PASSED                             [ 54%]
+test_products.py::test_availability[165613] PASSED                       [ 56%]
+test_products.py::test_availability[165954] PASSED                       [ 58%]
+test_products.py::test_availability[329199] PASSED                       [ 60%]
+test_products.py::test_availability[329299] PASSED                       [ 62%]
+test_products.py::test_availability[444434] PASSED                       [ 64%]
+test_products.py::test_availability[444435] PASSED                       [ 66%]
+test_products.py::test_availability[444436] PASSED                       [ 68%]
+test_products.py::test_item_without_stock_record PASSED                  [ 70%]
+test_products.py::test_every_product_has_a_rating PASSED                 [ 72%]
+test_products.py::test_new_rating PASSED                                 [ 74%]
+test_products.py::test_ratings_are_averaged PASSED                       [ 76%]
+test_products.py::test_rating_is_not_range_checked PASSED                [ 78%]
+test_products.py::test_non_numeric_rating_returns_empty_rating PASSED    [ 80%]
+test_products.py::test_reviews PASSED                                    [ 82%]
+test_products.py::test_single_review[165613-Susan Ellington] PASSED      [ 84%]
+test_products.py::test_single_review[444435-Tony Stark] PASSED           [ 86%]
+test_products.py::test_no_reviews PASSED                                 [ 88%]
+test_products.py::test_unknown_route[GET-/cart/] PASSED                  [ 90%]
+test_products.py::test_unknown_route[GET-/nope] PASSED                   [ 92%]
+test_products.py::test_unknown_route[PUT-/products] PASSED               [ 94%]
+test_products.py::test_unknown_route[GET-/rating/329299] PASSED          [ 96%]
+test_products.py::test_cors_headers PASSED                               [ 98%]
+test_products.py::test_preflight PASSED                                  [100%]
+
+============================= 50 passed in 0.96s ==============================
+
+===== Run 3: dirty state, reverse order
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS007
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 50 items
+
+test_products.py::test_preflight PASSED                                  [  2%]
+test_products.py::test_cors_headers PASSED                               [  4%]
+test_products.py::test_unknown_route[GET-/rating/329299] PASSED          [  6%]
+test_products.py::test_unknown_route[PUT-/products] PASSED               [  8%]
+test_products.py::test_unknown_route[GET-/nope] PASSED                   [ 10%]
+test_products.py::test_unknown_route[GET-/cart/] PASSED                  [ 12%]
+test_products.py::test_no_reviews PASSED                                 [ 14%]
+test_products.py::test_single_review[444435-Tony Stark] PASSED           [ 16%]
+test_products.py::test_single_review[165613-Susan Ellington] PASSED      [ 18%]
+test_products.py::test_reviews PASSED                                    [ 20%]
+test_products.py::test_non_numeric_rating_returns_empty_rating PASSED    [ 22%]
+test_products.py::test_rating_is_not_range_checked PASSED                [ 24%]
+test_products.py::test_ratings_are_averaged PASSED                       [ 26%]
+test_products.py::test_new_rating PASSED                                 [ 28%]
+test_products.py::test_every_product_has_a_rating PASSED                 [ 30%]
+test_products.py::test_item_without_stock_record PASSED                  [ 32%]
+test_products.py::test_availability[444436] PASSED                       [ 34%]
+test_products.py::test_availability[444435] PASSED                       [ 36%]
+test_products.py::test_availability[444434] PASSED                       [ 38%]
+test_products.py::test_availability[329299] PASSED                       [ 40%]
+test_products.py::test_availability[329199] PASSED                       [ 42%]
+test_products.py::test_availability[165954] PASSED                       [ 44%]
+test_products.py::test_availability[165613] PASSED                       [ 46%]
+test_products.py::test_trailing_slash PASSED                             [ 48%]
+test_products.py::test_catalogue PASSED                                  [ 50%]
+test_cart.py::test_carts_are_separate PASSED                             [ 52%]
+test_cart.py::test_transfer_temporary_cart PASSED                        [ 54%]
+test_cart.py::test_checkout_empties_cart PASSED                          [ 56%]
+test_cart.py::test_non_numeric_quantity_returns_empty_cart PASSED        [ 58%]
+test_cart.py::test_negative_quantity PASSED                              [ 60%]
+test_cart.py::test_zero_quantity_line_is_charged_shipping PASSED         [ 62%]
+test_cart.py::test_unknown_product_is_ignored PASSED                     [ 64%]
+test_cart.py::test_remove_absent_item PASSED                             [ 66%]
+test_cart.py::test_remove_line[99] PASSED                                [ 68%]
+test_cart.py::test_remove_line[2] PASSED                                 [ 70%]
+test_cart.py::test_remove_some PASSED                                    [ 72%]
+test_cart.py::test_add_response_shows_list_price_on_line PASSED          [ 74%]
+test_cart.py::test_promotion_on_line PASSED                              [ 76%]
+test_cart.py::test_same_item_is_merged PASSED                            [ 78%]
+test_cart.py::test_several_items PASSED                                  [ 80%]
+test_cart.py::test_pricing_and_shipping[329299-3] PASSED                 [ 82%]
+test_cart.py::test_pricing_and_shipping[329299-2] PASSED                 [ 84%]
+test_cart.py::test_pricing_and_shipping[329299-1] PASSED                 [ 86%]
+test_cart.py::test_pricing_and_shipping[444435-1] PASSED                 [ 88%]
+test_cart.py::test_pricing_and_shipping[165954-9] PASSED                 [ 90%]
+test_cart.py::test_pricing_and_shipping[444436-1] PASSED                 [ 92%]
+test_cart.py::test_pricing_and_shipping[165614-1] PASSED                 [ 94%]
+test_cart.py::test_pricing_and_shipping[329199-3] PASSED                 [ 96%]
+test_cart.py::test_pricing_and_shipping[329199-1] PASSED                 [ 98%]
+test_cart.py::test_new_cart_is_empty PASSED                              [100%]
+
+============================= 50 passed in 0.82s ==============================
+
+===== Run 4: after second reset
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS007
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 50 items
+
+test_cart.py::test_new_cart_is_empty PASSED                              [  2%]
+test_cart.py::test_pricing_and_shipping[329199-1] PASSED                 [  4%]
+test_cart.py::test_pricing_and_shipping[329199-3] PASSED                 [  6%]
+test_cart.py::test_pricing_and_shipping[165614-1] PASSED                 [  8%]
+test_cart.py::test_pricing_and_shipping[444436-1] PASSED                 [ 10%]
+test_cart.py::test_pricing_and_shipping[165954-9] PASSED                 [ 12%]
+test_cart.py::test_pricing_and_shipping[444435-1] PASSED                 [ 14%]
+test_cart.py::test_pricing_and_shipping[329299-1] PASSED                 [ 16%]
+test_cart.py::test_pricing_and_shipping[329299-2] PASSED                 [ 18%]
+test_cart.py::test_pricing_and_shipping[329299-3] PASSED                 [ 20%]
+test_cart.py::test_several_items PASSED                                  [ 22%]
+test_cart.py::test_same_item_is_merged PASSED                            [ 24%]
+test_cart.py::test_promotion_on_line PASSED                              [ 26%]
+test_cart.py::test_add_response_shows_list_price_on_line PASSED          [ 28%]
+test_cart.py::test_remove_some PASSED                                    [ 30%]
+test_cart.py::test_remove_line[2] PASSED                                 [ 32%]
+test_cart.py::test_remove_line[99] PASSED                                [ 34%]
+test_cart.py::test_remove_absent_item PASSED                             [ 36%]
+test_cart.py::test_unknown_product_is_ignored PASSED                     [ 38%]
+test_cart.py::test_zero_quantity_line_is_charged_shipping PASSED         [ 40%]
+test_cart.py::test_negative_quantity PASSED                              [ 42%]
+test_cart.py::test_non_numeric_quantity_returns_empty_cart PASSED        [ 44%]
+test_cart.py::test_checkout_empties_cart PASSED                          [ 46%]
+test_cart.py::test_transfer_temporary_cart PASSED                        [ 48%]
+test_cart.py::test_carts_are_separate PASSED                             [ 50%]
+test_products.py::test_catalogue PASSED                                  [ 52%]
+test_products.py::test_trailing_slash PASSED                             [ 54%]
+test_products.py::test_availability[165613] PASSED                       [ 56%]
+test_products.py::test_availability[165954] PASSED                       [ 58%]
+test_products.py::test_availability[329199] PASSED                       [ 60%]
+test_products.py::test_availability[329299] PASSED                       [ 62%]
+test_products.py::test_availability[444434] PASSED                       [ 64%]
+test_products.py::test_availability[444435] PASSED                       [ 66%]
+test_products.py::test_availability[444436] PASSED                       [ 68%]
+test_products.py::test_item_without_stock_record PASSED                  [ 70%]
+test_products.py::test_every_product_has_a_rating PASSED                 [ 72%]
+test_products.py::test_new_rating PASSED                                 [ 74%]
+test_products.py::test_ratings_are_averaged PASSED                       [ 76%]
+test_products.py::test_rating_is_not_range_checked PASSED                [ 78%]
+test_products.py::test_non_numeric_rating_returns_empty_rating PASSED    [ 80%]
+test_products.py::test_reviews PASSED                                    [ 82%]
+test_products.py::test_single_review[165613-Susan Ellington] PASSED      [ 84%]
+test_products.py::test_single_review[444435-Tony Stark] PASSED           [ 86%]
+test_products.py::test_no_reviews PASSED                                 [ 88%]
+test_products.py::test_unknown_route[GET-/cart/] PASSED                  [ 90%]
+test_products.py::test_unknown_route[GET-/nope] PASSED                   [ 92%]
+test_products.py::test_unknown_route[PUT-/products] PASSED               [ 94%]
+test_products.py::test_unknown_route[GET-/rating/329299] PASSED          [ 96%]
+test_products.py::test_cors_headers PASSED                               [ 98%]
+test_products.py::test_preflight PASSED                                  [100%]
+
+============================= 50 passed in 47.61s =============================

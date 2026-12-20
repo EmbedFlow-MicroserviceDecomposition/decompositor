@@ -1,0 +1,190 @@
+MS034 baseline against the original services at 68d004f
+gateway http://127.0.0.1:26080
+
+===== Run 1: after reset
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS034
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 35 items
+
+test_api.py::test_gateway_root PASSED                                    [  2%]
+test_api.py::test_service_view[/service-one/-service-one-service-two] PASSED [  5%]
+test_api.py::test_service_view[/service-two/-service-two-service-one] PASSED [  8%]
+test_api.py::test_without_trailing_slash[/service-one] PASSED            [ 11%]
+test_api.py::test_without_trailing_slash[/service-two] PASSED            [ 14%]
+test_api.py::test_values_are_exchanged PASSED                            [ 17%]
+test_api.py::test_service_one_value_rotates_and_is_propagated PASSED     [ 20%]
+test_api.py::test_service_two_value_does_not_rotate PASSED               [ 22%]
+test_api.py::test_method_not_allowed[/-POST] PASSED                      [ 25%]
+test_api.py::test_method_not_allowed[/-PUT] PASSED                       [ 28%]
+test_api.py::test_method_not_allowed[/-DELETE] PASSED                    [ 31%]
+test_api.py::test_method_not_allowed[/service-one/-POST] PASSED          [ 34%]
+test_api.py::test_method_not_allowed[/service-one/-PUT] PASSED           [ 37%]
+test_api.py::test_method_not_allowed[/service-one/-DELETE] PASSED        [ 40%]
+test_api.py::test_method_not_allowed[/service-two/-POST] PASSED          [ 42%]
+test_api.py::test_method_not_allowed[/service-two/-PUT] PASSED           [ 45%]
+test_api.py::test_method_not_allowed[/service-two/-DELETE] PASSED        [ 48%]
+test_api.py::test_not_found_format_differs_per_service[/nope-keys0] PASSED [ 51%]
+test_api.py::test_not_found_format_differs_per_service[/service-one/nope-keys1] PASSED [ 54%]
+test_api.py::test_not_found_format_differs_per_service[/service-two/nope-keys2] PASSED [ 57%]
+test_api.py::test_route_without_a_service PASSED                         [ 60%]
+test_api.py::test_health[/actuator/health] PASSED                        [ 62%]
+test_api.py::test_health[/service-one/actuator/health] PASSED            [ 65%]
+test_api.py::test_health[/service-two/actuator/health] PASSED            [ 68%]
+test_api.py::test_gateway_info PASSED                                    [ 71%]
+test_api.py::test_info_not_exposed[/info] PASSED                         [ 74%]
+test_api.py::test_info_not_exposed[/service-one/actuator/info] PASSED    [ 77%]
+test_api.py::test_info_not_exposed[/service-two/actuator/info] PASSED    [ 80%]
+test_api.py::test_cors_get[/] PASSED                                     [ 82%]
+test_api.py::test_cors_get[/service-one/] PASSED                         [ 85%]
+test_api.py::test_cors_get[/service-two/] PASSED                         [ 88%]
+test_api.py::test_cors_preflight[/service-one/] PASSED                   [ 91%]
+test_api.py::test_cors_preflight[/service-two/] PASSED                   [ 94%]
+test_api.py::test_json_only[/service-one/] PASSED                        [ 97%]
+test_api.py::test_json_only[/service-two/] PASSED                        [100%]
+
+======================= 35 passed in 215.38s (0:03:35) ========================
+
+===== Run 2: dirty state
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS034
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 35 items
+
+test_api.py::test_gateway_root PASSED                                    [  2%]
+test_api.py::test_service_view[/service-one/-service-one-service-two] PASSED [  5%]
+test_api.py::test_service_view[/service-two/-service-two-service-one] PASSED [  8%]
+test_api.py::test_without_trailing_slash[/service-one] PASSED            [ 11%]
+test_api.py::test_without_trailing_slash[/service-two] PASSED            [ 14%]
+test_api.py::test_values_are_exchanged PASSED                            [ 17%]
+test_api.py::test_service_one_value_rotates_and_is_propagated PASSED     [ 20%]
+test_api.py::test_service_two_value_does_not_rotate PASSED               [ 22%]
+test_api.py::test_method_not_allowed[/-POST] PASSED                      [ 25%]
+test_api.py::test_method_not_allowed[/-PUT] PASSED                       [ 28%]
+test_api.py::test_method_not_allowed[/-DELETE] PASSED                    [ 31%]
+test_api.py::test_method_not_allowed[/service-one/-POST] PASSED          [ 34%]
+test_api.py::test_method_not_allowed[/service-one/-PUT] PASSED           [ 37%]
+test_api.py::test_method_not_allowed[/service-one/-DELETE] PASSED        [ 40%]
+test_api.py::test_method_not_allowed[/service-two/-POST] PASSED          [ 42%]
+test_api.py::test_method_not_allowed[/service-two/-PUT] PASSED           [ 45%]
+test_api.py::test_method_not_allowed[/service-two/-DELETE] PASSED        [ 48%]
+test_api.py::test_not_found_format_differs_per_service[/nope-keys0] PASSED [ 51%]
+test_api.py::test_not_found_format_differs_per_service[/service-one/nope-keys1] PASSED [ 54%]
+test_api.py::test_not_found_format_differs_per_service[/service-two/nope-keys2] PASSED [ 57%]
+test_api.py::test_route_without_a_service PASSED                         [ 60%]
+test_api.py::test_health[/actuator/health] PASSED                        [ 62%]
+test_api.py::test_health[/service-one/actuator/health] PASSED            [ 65%]
+test_api.py::test_health[/service-two/actuator/health] PASSED            [ 68%]
+test_api.py::test_gateway_info PASSED                                    [ 71%]
+test_api.py::test_info_not_exposed[/info] PASSED                         [ 74%]
+test_api.py::test_info_not_exposed[/service-one/actuator/info] PASSED    [ 77%]
+test_api.py::test_info_not_exposed[/service-two/actuator/info] PASSED    [ 80%]
+test_api.py::test_cors_get[/] PASSED                                     [ 82%]
+test_api.py::test_cors_get[/service-one/] PASSED                         [ 85%]
+test_api.py::test_cors_get[/service-two/] PASSED                         [ 88%]
+test_api.py::test_cors_preflight[/service-one/] PASSED                   [ 91%]
+test_api.py::test_cors_preflight[/service-two/] PASSED                   [ 94%]
+test_api.py::test_json_only[/service-one/] PASSED                        [ 97%]
+test_api.py::test_json_only[/service-two/] PASSED                        [100%]
+
+======================= 35 passed in 120.01s (0:02:00) ========================
+
+===== Run 3: dirty state, reverse order
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS034
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 35 items
+
+test_api.py::test_json_only[/service-two/] PASSED                        [  2%]
+test_api.py::test_json_only[/service-one/] PASSED                        [  5%]
+test_api.py::test_cors_preflight[/service-two/] PASSED                   [  8%]
+test_api.py::test_cors_preflight[/service-one/] PASSED                   [ 11%]
+test_api.py::test_cors_get[/service-two/] PASSED                         [ 14%]
+test_api.py::test_cors_get[/service-one/] PASSED                         [ 17%]
+test_api.py::test_cors_get[/] PASSED                                     [ 20%]
+test_api.py::test_info_not_exposed[/service-two/actuator/info] PASSED    [ 22%]
+test_api.py::test_info_not_exposed[/service-one/actuator/info] PASSED    [ 25%]
+test_api.py::test_info_not_exposed[/info] PASSED                         [ 28%]
+test_api.py::test_gateway_info PASSED                                    [ 31%]
+test_api.py::test_health[/service-two/actuator/health] PASSED            [ 34%]
+test_api.py::test_health[/service-one/actuator/health] PASSED            [ 37%]
+test_api.py::test_health[/actuator/health] PASSED                        [ 40%]
+test_api.py::test_route_without_a_service PASSED                         [ 42%]
+test_api.py::test_not_found_format_differs_per_service[/service-two/nope-keys2] PASSED [ 45%]
+test_api.py::test_not_found_format_differs_per_service[/service-one/nope-keys1] PASSED [ 48%]
+test_api.py::test_not_found_format_differs_per_service[/nope-keys0] PASSED [ 51%]
+test_api.py::test_method_not_allowed[/service-two/-DELETE] PASSED        [ 54%]
+test_api.py::test_method_not_allowed[/service-two/-PUT] PASSED           [ 57%]
+test_api.py::test_method_not_allowed[/service-two/-POST] PASSED          [ 60%]
+test_api.py::test_method_not_allowed[/service-one/-DELETE] PASSED        [ 62%]
+test_api.py::test_method_not_allowed[/service-one/-PUT] PASSED           [ 65%]
+test_api.py::test_method_not_allowed[/service-one/-POST] PASSED          [ 68%]
+test_api.py::test_method_not_allowed[/-DELETE] PASSED                    [ 71%]
+test_api.py::test_method_not_allowed[/-PUT] PASSED                       [ 74%]
+test_api.py::test_method_not_allowed[/-POST] PASSED                      [ 77%]
+test_api.py::test_service_two_value_does_not_rotate PASSED               [ 80%]
+test_api.py::test_service_one_value_rotates_and_is_propagated PASSED     [ 82%]
+test_api.py::test_values_are_exchanged PASSED                            [ 85%]
+test_api.py::test_without_trailing_slash[/service-two] PASSED            [ 88%]
+test_api.py::test_without_trailing_slash[/service-one] PASSED            [ 91%]
+test_api.py::test_service_view[/service-two/-service-two-service-one] PASSED [ 94%]
+test_api.py::test_service_view[/service-one/-service-one-service-two] PASSED [ 97%]
+test_api.py::test_gateway_root PASSED                                    [100%]
+
+======================= 35 passed in 101.87s (0:01:41) ========================
+
+===== Run 4: after second reset
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS034
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 35 items
+
+test_api.py::test_gateway_root PASSED                                    [  2%]
+test_api.py::test_service_view[/service-one/-service-one-service-two] PASSED [  5%]
+test_api.py::test_service_view[/service-two/-service-two-service-one] PASSED [  8%]
+test_api.py::test_without_trailing_slash[/service-one] PASSED            [ 11%]
+test_api.py::test_without_trailing_slash[/service-two] PASSED            [ 14%]
+test_api.py::test_values_are_exchanged PASSED                            [ 17%]
+test_api.py::test_service_one_value_rotates_and_is_propagated PASSED     [ 20%]
+test_api.py::test_service_two_value_does_not_rotate PASSED               [ 22%]
+test_api.py::test_method_not_allowed[/-POST] PASSED                      [ 25%]
+test_api.py::test_method_not_allowed[/-PUT] PASSED                       [ 28%]
+test_api.py::test_method_not_allowed[/-DELETE] PASSED                    [ 31%]
+test_api.py::test_method_not_allowed[/service-one/-POST] PASSED          [ 34%]
+test_api.py::test_method_not_allowed[/service-one/-PUT] PASSED           [ 37%]
+test_api.py::test_method_not_allowed[/service-one/-DELETE] PASSED        [ 40%]
+test_api.py::test_method_not_allowed[/service-two/-POST] PASSED          [ 42%]
+test_api.py::test_method_not_allowed[/service-two/-PUT] PASSED           [ 45%]
+test_api.py::test_method_not_allowed[/service-two/-DELETE] PASSED        [ 48%]
+test_api.py::test_not_found_format_differs_per_service[/nope-keys0] PASSED [ 51%]
+test_api.py::test_not_found_format_differs_per_service[/service-one/nope-keys1] PASSED [ 54%]
+test_api.py::test_not_found_format_differs_per_service[/service-two/nope-keys2] PASSED [ 57%]
+test_api.py::test_route_without_a_service PASSED                         [ 60%]
+test_api.py::test_health[/actuator/health] PASSED                        [ 62%]
+test_api.py::test_health[/service-one/actuator/health] PASSED            [ 65%]
+test_api.py::test_health[/service-two/actuator/health] PASSED            [ 68%]
+test_api.py::test_gateway_info PASSED                                    [ 71%]
+test_api.py::test_info_not_exposed[/info] PASSED                         [ 74%]
+test_api.py::test_info_not_exposed[/service-one/actuator/info] PASSED    [ 77%]
+test_api.py::test_info_not_exposed[/service-two/actuator/info] PASSED    [ 80%]
+test_api.py::test_cors_get[/] PASSED                                     [ 82%]
+test_api.py::test_cors_get[/service-one/] PASSED                         [ 85%]
+test_api.py::test_cors_get[/service-two/] PASSED                         [ 88%]
+test_api.py::test_cors_preflight[/service-one/] PASSED                   [ 91%]
+test_api.py::test_cors_preflight[/service-two/] PASSED                   [ 94%]
+test_api.py::test_json_only[/service-one/] PASSED                        [ 97%]
+test_api.py::test_json_only[/service-two/] PASSED                        [100%]
+
+======================= 35 passed in 215.91s (0:03:35) ========================

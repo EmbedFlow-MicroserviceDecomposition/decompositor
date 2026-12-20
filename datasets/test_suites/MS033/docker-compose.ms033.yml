@@ -1,0 +1,61 @@
+# Runs the jars built from the pinned source. MS033_SRC must point at that checkout.
+# Eureka, the config server, admin, mail and the proxy are not run; clients get fixed addresses.
+name: ms033
+
+x-java: &java
+  image: eclipse-temurin:8-jre
+  mem_limit: 420m
+
+x-env: &env
+  JAVA_TOOL_OPTIONS: -Xmx192m
+  SPRING_CLOUD_CONFIG_ENABLED: "false"
+  EUREKA_CLIENT_ENABLED: "false"
+  SPRING_BOOT_ADMIN_CLIENT_ENABLED: "false"
+  MANAGEMENT_SECURITY_ENABLED: "false"
+  LOGGING_FILE: /tmp/app.log
+
+services:
+  zookeeper:
+    image: wurstmeister/zookeeper
+    mem_limit: 192m
+  kafka:
+    image: wurstmeister/kafka:2.12-2.5.0
+    mem_limit: 512m
+    environment:
+      KAFKA_ADVERTISED_HOST_NAME: kafka
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_CREATE_TOPICS: "todo-mail:1:1"
+      KAFKA_HEAP_OPTS: -Xmx256m
+    depends_on: [zookeeper]
+  user:
+    <<: *java
+    environment: {<<: *env, SERVER_PORT: "8016", SPRING_APPLICATION_NAME: user}
+    volumes: ["${MS033_SRC:?set MS033_SRC}/user-service/target:/app:ro"]
+    command: ["java", "-jar", "/app/user-service-0.0.1-SNAPSHOT.jar"]
+  todo:
+    <<: *java
+    restart: on-failure
+    environment: {<<: *env, SERVER_PORT: "8015", SPRING_APPLICATION_NAME: todo, SPRING_APPLICATION_JSON: '{"spring.cloud.stream.kafka.binder.brokers": "kafka", "spring.cloud.stream.kafka.binder.zkNodes": "zookeeper", "spring.cloud.stream.bindings.output.destination": "todo-mail", "spring.cloud.stream.default.contentType": "application/json"}'}
+    volumes: ["${MS033_SRC}/remainder-service/target:/app:ro"]
+    command: ["java", "-jar", "/app/remainder-service-0.0.1-SNAPSHOT.jar"]
+    depends_on: [kafka]
+  oauth:
+    <<: *java
+    environment:
+      <<: *env
+      SERVER_PORT: "8017"
+      SPRING_APPLICATION_NAME: oauth
+      SPRING_APPLICATION_JSON: '{"ribbon.eureka.enabled": false, "user.ribbon.listOfServers": "user:8016"}'
+    volumes: ["${MS033_SRC}/oauth-server/target:/app:ro"]
+    command: ["java", "-jar", "/app/oauth2-server-0.0.1-SNAPSHOT.jar"]
+    ports: ["127.0.0.1:23017:8017"]
+  gateway:
+    <<: *java
+    environment:
+      <<: *env
+      SERVER_PORT: "8018"
+      SPRING_APPLICATION_NAME: api-gateway
+      SPRING_APPLICATION_JSON: '{"ribbon.eureka.enabled": false, "user.ribbon.listOfServers": "user:8016", "todo.ribbon.listOfServers": "todo:8015", "hystrix.command.default.execution.isolation.thread.timeoutInMilliseconds": 20000, "ribbon.ReadTimeout": 15000, "ribbon.ConnectTimeout": 5000}'
+    volumes: ["${MS033_SRC}/api-gateway/target:/app:ro"]
+    command: ["java", "-jar", "/app/api-gateway-0.0.1-SNAPSHOT.jar"]
+    ports: ["127.0.0.1:23018:8018"]

@@ -1,0 +1,52 @@
+# Runs the jars built from the pinned source with the docker profile. MS034_SRC must point at
+# that checkout. One Consul node; no ELK, Scope or Angular web application.
+name: ms034
+
+x-java: &java
+  image: eclipse-temurin:8-jre
+  mem_limit: 420m
+  restart: on-failure
+
+x-env: &env
+  JAVA_TOOL_OPTIONS: -Xmx192m
+  SPRING_PROFILES_ACTIVE: docker
+
+services:
+  consul:
+    image: consul:1.12.2
+    command: agent -server -bootstrap-expect=1 -client 0.0.0.0
+    mem_limit: 128m
+  rabbit:
+    image: rabbitmq:3.9.20-management-alpine
+    mem_limit: 300m
+    environment: {RABBITMQ_DEFAULT_USER: mudigal, RABBITMQ_DEFAULT_PASS: mudigal}
+  service-one-db:
+    image: mongo:4.4
+    command: mongod --wiredTigerCacheSizeGB 0.25
+    mem_limit: 400m
+  service-two-db:
+    image: mysql:8.0
+    command: --performance-schema=OFF --innodb-buffer-pool-size=64M
+    mem_limit: 400m
+    environment: {MYSQL_ROOT_PASSWORD: root123, MYSQL_DATABASE: service-two, MYSQL_USER: service-two, MYSQL_PASSWORD: service-two}
+  service-one:
+    <<: *java
+    environment: *env
+    volumes: ["${MS034_SRC:?set MS034_SRC}/service-one/target:/app:ro"]
+    command: ["java", "-jar", "/app/service-one.jar"]
+    depends_on: [consul, rabbit, service-one-db]
+  service-two:
+    <<: *java
+    environment: *env
+    volumes: ["${MS034_SRC}/service-two/target:/app:ro"]
+    command: ["java", "-jar", "/app/service-two.jar"]
+    depends_on: [consul, rabbit, service-two-db]
+  api-gateway:
+    <<: *java
+    environment:
+      <<: *env
+      SPRING_APPLICATION_JSON: '{"hystrix.command.default.execution.isolation.thread.timeoutInMilliseconds": 20000, "ribbon.ReadTimeout": 15000, "ribbon.ConnectTimeout": 5000}'
+    volumes: ["${MS034_SRC}/api-gateway/target:/app:ro"]
+    command: ["java", "-jar", "/app/api-gateway.jar"]
+    ports: ["127.0.0.1:26080:8080"]
+    depends_on: [consul]

@@ -1,0 +1,202 @@
+MS033 baseline against the original services at 2880ffb60cf0cd0afd8455cbeb1789a51ffbb62f
+gateway http://127.0.0.1:23018, token server http://127.0.0.1:23017
+
+===== Run 1: after reset
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS033
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 38 items
+
+test_api.py::test_accounts PASSED                                        [  2%]
+test_api.py::test_me[alex] PASSED                                        [  5%]
+test_api.py::test_me[gaelle] PASSED                                      [  7%]
+test_api.py::test_me[marcia] PASSED                                      [ 10%]
+test_api.py::test_create_todo PASSED                                     [ 13%]
+test_api.py::test_defaults PASSED                                        [ 15%]
+test_api.py::test_owner_comes_from_body PASSED                           [ 18%]
+test_api.py::test_invalid_todo[body0] PASSED                             [ 21%]
+test_api.py::test_invalid_todo[body1] PASSED                             [ 23%]
+test_api.py::test_invalid_todo[body2] PASSED                             [ 26%]
+test_api.py::test_invalid_todo[body3] PASSED                             [ 28%]
+test_api.py::test_invalid_todo[body4] PASSED                             [ 31%]
+test_api.py::test_priority_rule[extra0] PASSED                           [ 34%]
+test_api.py::test_priority_rule[extra1] PASSED                           [ 36%]
+test_api.py::test_create_with_existing_id_overwrites PASSED              [ 39%]
+test_api.py::test_todos_listing_has_user_shape PASSED                    [ 42%]
+test_api.py::test_seeded_todos_belong_to_other_addresses[marcia-marcia@gmail.com-Test caption 3] PASSED [ 44%]
+test_api.py::test_malformed_json PASSED                                  [ 47%]
+test_api.py::test_wrong_content_type PASSED                              [ 50%]
+test_api.py::test_routing_errors[GET-/nope-404] PASSED                   [ 52%]
+test_api.py::test_routing_errors[DELETE-/accounts-405] PASSED            [ 55%]
+test_api.py::test_routing_errors[PUT-/accounts/me/todos-405] PASSED      [ 57%]
+test_auth.py::test_password_grant[alex] PASSED                           [ 60%]
+test_auth.py::test_password_grant[gaelle] PASSED                         [ 63%]
+test_auth.py::test_password_grant[marcia] PASSED                         [ 65%]
+test_auth.py::test_refresh_grant PASSED                                  [ 68%]
+test_auth.py::test_wrong_password PASSED                                 [ 71%]
+test_auth.py::test_unknown_user PASSED                                   [ 73%]
+test_auth.py::test_wrong_client_secret PASSED                            [ 76%]
+test_auth.py::test_invalid_scope PASSED                                  [ 78%]
+test_auth.py::test_disallowed_grant PASSED                               [ 81%]
+test_auth.py::test_requires_token[/accounts] PASSED                      [ 84%]
+test_auth.py::test_requires_token[/accounts/me] PASSED                   [ 86%]
+test_auth.py::test_requires_token[/accounts/me/todos] PASSED             [ 89%]
+test_auth.py::test_requires_token[/todos] PASSED                         [ 92%]
+test_auth.py::test_requires_token[/nope] PASSED                          [ 94%]
+test_auth.py::test_garbage_token PASSED                                  [ 97%]
+test_auth.py::test_tampered_token PASSED                                 [100%]
+
+======================== 38 passed in 66.88s (0:01:06) ========================
+
+===== Run 2: dirty state
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS033
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 38 items
+
+test_api.py::test_accounts PASSED                                        [  2%]
+test_api.py::test_me[alex] PASSED                                        [  5%]
+test_api.py::test_me[gaelle] PASSED                                      [  7%]
+test_api.py::test_me[marcia] PASSED                                      [ 10%]
+test_api.py::test_create_todo PASSED                                     [ 13%]
+test_api.py::test_defaults PASSED                                        [ 15%]
+test_api.py::test_owner_comes_from_body PASSED                           [ 18%]
+test_api.py::test_invalid_todo[body0] PASSED                             [ 21%]
+test_api.py::test_invalid_todo[body1] PASSED                             [ 23%]
+test_api.py::test_invalid_todo[body2] PASSED                             [ 26%]
+test_api.py::test_invalid_todo[body3] PASSED                             [ 28%]
+test_api.py::test_invalid_todo[body4] PASSED                             [ 31%]
+test_api.py::test_priority_rule[extra0] PASSED                           [ 34%]
+test_api.py::test_priority_rule[extra1] PASSED                           [ 36%]
+test_api.py::test_create_with_existing_id_overwrites PASSED              [ 39%]
+test_api.py::test_todos_listing_has_user_shape PASSED                    [ 42%]
+test_api.py::test_seeded_todos_belong_to_other_addresses[marcia-marcia@gmail.com-Test caption 3] PASSED [ 44%]
+test_api.py::test_malformed_json PASSED                                  [ 47%]
+test_api.py::test_wrong_content_type PASSED                              [ 50%]
+test_api.py::test_routing_errors[GET-/nope-404] PASSED                   [ 52%]
+test_api.py::test_routing_errors[DELETE-/accounts-405] PASSED            [ 55%]
+test_api.py::test_routing_errors[PUT-/accounts/me/todos-405] PASSED      [ 57%]
+test_auth.py::test_password_grant[alex] PASSED                           [ 60%]
+test_auth.py::test_password_grant[gaelle] PASSED                         [ 63%]
+test_auth.py::test_password_grant[marcia] PASSED                         [ 65%]
+test_auth.py::test_refresh_grant PASSED                                  [ 68%]
+test_auth.py::test_wrong_password PASSED                                 [ 71%]
+test_auth.py::test_unknown_user PASSED                                   [ 73%]
+test_auth.py::test_wrong_client_secret PASSED                            [ 76%]
+test_auth.py::test_invalid_scope PASSED                                  [ 78%]
+test_auth.py::test_disallowed_grant PASSED                               [ 81%]
+test_auth.py::test_requires_token[/accounts] PASSED                      [ 84%]
+test_auth.py::test_requires_token[/accounts/me] PASSED                   [ 86%]
+test_auth.py::test_requires_token[/accounts/me/todos] PASSED             [ 89%]
+test_auth.py::test_requires_token[/todos] PASSED                         [ 92%]
+test_auth.py::test_requires_token[/nope] PASSED                          [ 94%]
+test_auth.py::test_garbage_token PASSED                                  [ 97%]
+test_auth.py::test_tampered_token PASSED                                 [100%]
+
+============================= 38 passed in 1.25s ==============================
+
+===== Run 3: dirty state, reverse order
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS033
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 38 items
+
+test_auth.py::test_tampered_token PASSED                                 [  2%]
+test_auth.py::test_garbage_token PASSED                                  [  5%]
+test_auth.py::test_requires_token[/nope] PASSED                          [  7%]
+test_auth.py::test_requires_token[/todos] PASSED                         [ 10%]
+test_auth.py::test_requires_token[/accounts/me/todos] PASSED             [ 13%]
+test_auth.py::test_requires_token[/accounts/me] PASSED                   [ 15%]
+test_auth.py::test_requires_token[/accounts] PASSED                      [ 18%]
+test_auth.py::test_disallowed_grant PASSED                               [ 21%]
+test_auth.py::test_invalid_scope PASSED                                  [ 23%]
+test_auth.py::test_wrong_client_secret PASSED                            [ 26%]
+test_auth.py::test_unknown_user PASSED                                   [ 28%]
+test_auth.py::test_wrong_password PASSED                                 [ 31%]
+test_auth.py::test_refresh_grant PASSED                                  [ 34%]
+test_auth.py::test_password_grant[marcia] PASSED                         [ 36%]
+test_auth.py::test_password_grant[gaelle] PASSED                         [ 39%]
+test_auth.py::test_password_grant[alex] PASSED                           [ 42%]
+test_api.py::test_routing_errors[PUT-/accounts/me/todos-405] PASSED      [ 44%]
+test_api.py::test_routing_errors[DELETE-/accounts-405] PASSED            [ 47%]
+test_api.py::test_routing_errors[GET-/nope-404] PASSED                   [ 50%]
+test_api.py::test_wrong_content_type PASSED                              [ 52%]
+test_api.py::test_malformed_json PASSED                                  [ 55%]
+test_api.py::test_seeded_todos_belong_to_other_addresses[marcia-marcia@gmail.com-Test caption 3] PASSED [ 57%]
+test_api.py::test_todos_listing_has_user_shape PASSED                    [ 60%]
+test_api.py::test_create_with_existing_id_overwrites PASSED              [ 63%]
+test_api.py::test_priority_rule[extra1] PASSED                           [ 65%]
+test_api.py::test_priority_rule[extra0] PASSED                           [ 68%]
+test_api.py::test_invalid_todo[body4] PASSED                             [ 71%]
+test_api.py::test_invalid_todo[body3] PASSED                             [ 73%]
+test_api.py::test_invalid_todo[body2] PASSED                             [ 76%]
+test_api.py::test_invalid_todo[body1] PASSED                             [ 78%]
+test_api.py::test_invalid_todo[body0] PASSED                             [ 81%]
+test_api.py::test_owner_comes_from_body PASSED                           [ 84%]
+test_api.py::test_defaults PASSED                                        [ 86%]
+test_api.py::test_create_todo PASSED                                     [ 89%]
+test_api.py::test_me[marcia] PASSED                                      [ 92%]
+test_api.py::test_me[gaelle] PASSED                                      [ 94%]
+test_api.py::test_me[alex] PASSED                                        [ 97%]
+test_api.py::test_accounts PASSED                                        [100%]
+
+============================= 38 passed in 1.12s ==============================
+
+===== Run 4: after second reset
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS033
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 38 items
+
+test_api.py::test_accounts PASSED                                        [  2%]
+test_api.py::test_me[alex] PASSED                                        [  5%]
+test_api.py::test_me[gaelle] PASSED                                      [  7%]
+test_api.py::test_me[marcia] PASSED                                      [ 10%]
+test_api.py::test_create_todo PASSED                                     [ 13%]
+test_api.py::test_defaults PASSED                                        [ 15%]
+test_api.py::test_owner_comes_from_body PASSED                           [ 18%]
+test_api.py::test_invalid_todo[body0] PASSED                             [ 21%]
+test_api.py::test_invalid_todo[body1] PASSED                             [ 23%]
+test_api.py::test_invalid_todo[body2] PASSED                             [ 26%]
+test_api.py::test_invalid_todo[body3] PASSED                             [ 28%]
+test_api.py::test_invalid_todo[body4] PASSED                             [ 31%]
+test_api.py::test_priority_rule[extra0] PASSED                           [ 34%]
+test_api.py::test_priority_rule[extra1] PASSED                           [ 36%]
+test_api.py::test_create_with_existing_id_overwrites PASSED              [ 39%]
+test_api.py::test_todos_listing_has_user_shape PASSED                    [ 42%]
+test_api.py::test_seeded_todos_belong_to_other_addresses[marcia-marcia@gmail.com-Test caption 3] PASSED [ 44%]
+test_api.py::test_malformed_json PASSED                                  [ 47%]
+test_api.py::test_wrong_content_type PASSED                              [ 50%]
+test_api.py::test_routing_errors[GET-/nope-404] PASSED                   [ 52%]
+test_api.py::test_routing_errors[DELETE-/accounts-405] PASSED            [ 55%]
+test_api.py::test_routing_errors[PUT-/accounts/me/todos-405] PASSED      [ 57%]
+test_auth.py::test_password_grant[alex] PASSED                           [ 60%]
+test_auth.py::test_password_grant[gaelle] PASSED                         [ 63%]
+test_auth.py::test_password_grant[marcia] PASSED                         [ 65%]
+test_auth.py::test_refresh_grant PASSED                                  [ 68%]
+test_auth.py::test_wrong_password PASSED                                 [ 71%]
+test_auth.py::test_unknown_user PASSED                                   [ 73%]
+test_auth.py::test_wrong_client_secret PASSED                            [ 76%]
+test_auth.py::test_invalid_scope PASSED                                  [ 78%]
+test_auth.py::test_disallowed_grant PASSED                               [ 81%]
+test_auth.py::test_requires_token[/accounts] PASSED                      [ 84%]
+test_auth.py::test_requires_token[/accounts/me] PASSED                   [ 86%]
+test_auth.py::test_requires_token[/accounts/me/todos] PASSED             [ 89%]
+test_auth.py::test_requires_token[/todos] PASSED                         [ 92%]
+test_auth.py::test_requires_token[/nope] PASSED                          [ 94%]
+test_auth.py::test_garbage_token PASSED                                  [ 97%]
+test_auth.py::test_tampered_token PASSED                                 [100%]
+
+======================== 38 passed in 68.82s (0:01:08) ========================
