@@ -1,0 +1,194 @@
+MS035 baseline against the original services at 9102aa0, configuration 1456d35
+gateway http://127.0.0.1:25000, token server http://127.0.0.1:25999
+
+===== Run 1: after reset
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS035
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+test_auth.py::test_password_grant[idugalic-ROLE_ADMIN] PASSED            [  2%]
+test_auth.py::test_password_grant[odugalic-ROLE_USER] PASSED             [  5%]
+test_auth.py::test_client_credentials PASSED                             [  8%]
+test_auth.py::test_bad_password PASSED                                   [ 11%]
+test_auth.py::test_bad_client PASSED                                     [ 13%]
+test_auth.py::test_token_key PASSED                                      [ 16%]
+test_auth.py::test_check_token PASSED                                    [ 19%]
+test_auth.py::test_gateway_rejects_valid_token PASSED                    [ 22%]
+test_auth.py::test_gateway_rejects_junk_token PASSED                     [ 25%]
+test_blog.py::test_create_and_read[ENGINEERING] PASSED                   [ 27%]
+test_blog.py::test_create_and_read[RELEASES] PASSED                      [ 30%]
+test_blog.py::test_create_and_read[NEWS_AND_EVENTS] PASSED               [ 33%]
+test_blog.py::test_create_response_is_empty PASSED                       [ 36%]
+test_blog.py::test_missing_field[title-Title is mandatory] PASSED        [ 38%]
+test_blog.py::test_missing_field[rawContent-mandatory] PASSED            [ 41%]
+test_blog.py::test_missing_field[publicSlug-PublicSlug is mandatory] PASSED [ 44%]
+test_blog.py::test_publish_date_must_be_future PASSED                    [ 47%]
+test_blog.py::test_unknown_category PASSED                               [ 50%]
+test_blog.py::test_wrong_content_type PASSED                             [ 52%]
+test_blog.py::test_command_is_post_only PASSED                           [ 55%]
+test_blog.py::test_publish PASSED                                        [ 58%]
+test_blog.py::test_publish_twice PASSED                                  [ 61%]
+test_blog.py::test_publish_unknown PASSED                                [ 63%]
+test_blog.py::test_read_unknown PASSED                                   [ 66%]
+test_blog.py::test_read_side_not_writable PASSED                         [ 69%]
+test_blog.py::test_search_index PASSED                                   [ 72%]
+test_blog.py::test_search_by_date PASSED                                 [ 75%]
+test_blog.py::test_drafts_search PASSED                                  [ 77%]
+test_blog.py::test_paging PASSED                                         [ 80%]
+test_project.py::test_create_and_read PASSED                             [ 83%]
+test_project.py::test_count_grows_by_one PASSED                          [ 86%]
+test_project.py::test_missing_name PASSED                                [ 88%]
+test_project.py::test_update_accepted_but_not_applied_to_read_side PASSED [ 91%]
+test_project.py::test_update_unknown PASSED                              [ 94%]
+test_project.py::test_read_unknown PASSED                                [ 97%]
+test_project.py::test_page_past_end PASSED                               [100%]
+
+======================= 36 passed in 132.32s (0:02:12) ========================
+
+===== Run 2: dirty state
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS035
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+test_auth.py::test_password_grant[idugalic-ROLE_ADMIN] PASSED            [  2%]
+test_auth.py::test_password_grant[odugalic-ROLE_USER] PASSED             [  5%]
+test_auth.py::test_client_credentials PASSED                             [  8%]
+test_auth.py::test_bad_password PASSED                                   [ 11%]
+test_auth.py::test_bad_client PASSED                                     [ 13%]
+test_auth.py::test_token_key PASSED                                      [ 16%]
+test_auth.py::test_check_token PASSED                                    [ 19%]
+test_auth.py::test_gateway_rejects_valid_token PASSED                    [ 22%]
+test_auth.py::test_gateway_rejects_junk_token PASSED                     [ 25%]
+test_blog.py::test_create_and_read[ENGINEERING] PASSED                   [ 27%]
+test_blog.py::test_create_and_read[RELEASES] PASSED                      [ 30%]
+test_blog.py::test_create_and_read[NEWS_AND_EVENTS] PASSED               [ 33%]
+test_blog.py::test_create_response_is_empty PASSED                       [ 36%]
+test_blog.py::test_missing_field[title-Title is mandatory] PASSED        [ 38%]
+test_blog.py::test_missing_field[rawContent-mandatory] PASSED            [ 41%]
+test_blog.py::test_missing_field[publicSlug-PublicSlug is mandatory] PASSED [ 44%]
+test_blog.py::test_publish_date_must_be_future PASSED                    [ 47%]
+test_blog.py::test_unknown_category PASSED                               [ 50%]
+test_blog.py::test_wrong_content_type PASSED                             [ 52%]
+test_blog.py::test_command_is_post_only PASSED                           [ 55%]
+test_blog.py::test_publish PASSED                                        [ 58%]
+test_blog.py::test_publish_twice PASSED                                  [ 61%]
+test_blog.py::test_publish_unknown PASSED                                [ 63%]
+test_blog.py::test_read_unknown PASSED                                   [ 66%]
+test_blog.py::test_read_side_not_writable PASSED                         [ 69%]
+test_blog.py::test_search_index PASSED                                   [ 72%]
+test_blog.py::test_search_by_date PASSED                                 [ 75%]
+test_blog.py::test_drafts_search PASSED                                  [ 77%]
+test_blog.py::test_paging PASSED                                         [ 80%]
+test_project.py::test_create_and_read PASSED                             [ 83%]
+test_project.py::test_count_grows_by_one PASSED                          [ 86%]
+test_project.py::test_missing_name PASSED                                [ 88%]
+test_project.py::test_update_accepted_but_not_applied_to_read_side PASSED [ 91%]
+test_project.py::test_update_unknown PASSED                              [ 94%]
+test_project.py::test_read_unknown PASSED                                [ 97%]
+test_project.py::test_page_past_end PASSED                               [100%]
+
+============================= 36 passed in 3.78s ==============================
+
+===== Run 3: dirty state, reverse order
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS035
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+test_project.py::test_page_past_end PASSED                               [  2%]
+test_project.py::test_read_unknown PASSED                                [  5%]
+test_project.py::test_update_unknown PASSED                              [  8%]
+test_project.py::test_update_accepted_but_not_applied_to_read_side PASSED [ 11%]
+test_project.py::test_missing_name PASSED                                [ 13%]
+test_project.py::test_count_grows_by_one PASSED                          [ 16%]
+test_project.py::test_create_and_read PASSED                             [ 19%]
+test_blog.py::test_paging PASSED                                         [ 22%]
+test_blog.py::test_drafts_search PASSED                                  [ 25%]
+test_blog.py::test_search_by_date PASSED                                 [ 27%]
+test_blog.py::test_search_index PASSED                                   [ 30%]
+test_blog.py::test_read_side_not_writable PASSED                         [ 33%]
+test_blog.py::test_read_unknown PASSED                                   [ 36%]
+test_blog.py::test_publish_unknown PASSED                                [ 38%]
+test_blog.py::test_publish_twice PASSED                                  [ 41%]
+test_blog.py::test_publish PASSED                                        [ 44%]
+test_blog.py::test_command_is_post_only PASSED                           [ 47%]
+test_blog.py::test_wrong_content_type PASSED                             [ 50%]
+test_blog.py::test_unknown_category PASSED                               [ 52%]
+test_blog.py::test_publish_date_must_be_future PASSED                    [ 55%]
+test_blog.py::test_missing_field[publicSlug-PublicSlug is mandatory] PASSED [ 58%]
+test_blog.py::test_missing_field[rawContent-mandatory] PASSED            [ 61%]
+test_blog.py::test_missing_field[title-Title is mandatory] PASSED        [ 63%]
+test_blog.py::test_create_response_is_empty PASSED                       [ 66%]
+test_blog.py::test_create_and_read[NEWS_AND_EVENTS] PASSED               [ 69%]
+test_blog.py::test_create_and_read[RELEASES] PASSED                      [ 72%]
+test_blog.py::test_create_and_read[ENGINEERING] PASSED                   [ 75%]
+test_auth.py::test_gateway_rejects_junk_token PASSED                     [ 77%]
+test_auth.py::test_gateway_rejects_valid_token PASSED                    [ 80%]
+test_auth.py::test_check_token PASSED                                    [ 83%]
+test_auth.py::test_token_key PASSED                                      [ 86%]
+test_auth.py::test_bad_client PASSED                                     [ 88%]
+test_auth.py::test_bad_password PASSED                                   [ 91%]
+test_auth.py::test_client_credentials PASSED                             [ 94%]
+test_auth.py::test_password_grant[odugalic-ROLE_USER] PASSED             [ 97%]
+test_auth.py::test_password_grant[idugalic-ROLE_ADMIN] PASSED            [100%]
+
+============================= 36 passed in 3.62s ==============================
+
+===== Run 4: after second reset
+============================= test session starts =============================
+platform win32 -- Python 3.11.3, pytest-9.2.0, pluggy-1.7.0 -- D:\Final Year Project\decompositor\datasets\microservices\local\MS021\venv\Scripts\python.exe
+rootdir: D:\Final Year Project\decompositor\datasets\test_suites\MS035
+configfile: pytest.ini
+testpaths: .
+plugins: anyio-4.16.0
+collecting ... collected 36 items
+
+test_auth.py::test_password_grant[idugalic-ROLE_ADMIN] PASSED            [  2%]
+test_auth.py::test_password_grant[odugalic-ROLE_USER] PASSED             [  5%]
+test_auth.py::test_client_credentials PASSED                             [  8%]
+test_auth.py::test_bad_password PASSED                                   [ 11%]
+test_auth.py::test_bad_client PASSED                                     [ 13%]
+test_auth.py::test_token_key PASSED                                      [ 16%]
+test_auth.py::test_check_token PASSED                                    [ 19%]
+test_auth.py::test_gateway_rejects_valid_token PASSED                    [ 22%]
+test_auth.py::test_gateway_rejects_junk_token PASSED                     [ 25%]
+test_blog.py::test_create_and_read[ENGINEERING] PASSED                   [ 27%]
+test_blog.py::test_create_and_read[RELEASES] PASSED                      [ 30%]
+test_blog.py::test_create_and_read[NEWS_AND_EVENTS] PASSED               [ 33%]
+test_blog.py::test_create_response_is_empty PASSED                       [ 36%]
+test_blog.py::test_missing_field[title-Title is mandatory] PASSED        [ 38%]
+test_blog.py::test_missing_field[rawContent-mandatory] PASSED            [ 41%]
+test_blog.py::test_missing_field[publicSlug-PublicSlug is mandatory] PASSED [ 44%]
+test_blog.py::test_publish_date_must_be_future PASSED                    [ 47%]
+test_blog.py::test_unknown_category PASSED                               [ 50%]
+test_blog.py::test_wrong_content_type PASSED                             [ 52%]
+test_blog.py::test_command_is_post_only PASSED                           [ 55%]
+test_blog.py::test_publish PASSED                                        [ 58%]
+test_blog.py::test_publish_twice PASSED                                  [ 61%]
+test_blog.py::test_publish_unknown PASSED                                [ 63%]
+test_blog.py::test_read_unknown PASSED                                   [ 66%]
+test_blog.py::test_read_side_not_writable PASSED                         [ 69%]
+test_blog.py::test_search_index PASSED                                   [ 72%]
+test_blog.py::test_search_by_date PASSED                                 [ 75%]
+test_blog.py::test_drafts_search PASSED                                  [ 77%]
+test_blog.py::test_paging PASSED                                         [ 80%]
+test_project.py::test_create_and_read PASSED                             [ 83%]
+test_project.py::test_count_grows_by_one PASSED                          [ 86%]
+test_project.py::test_missing_name PASSED                                [ 88%]
+test_project.py::test_update_accepted_but_not_applied_to_read_side PASSED [ 91%]
+test_project.py::test_update_unknown PASSED                              [ 94%]
+test_project.py::test_read_unknown PASSED                                [ 97%]
+test_project.py::test_page_past_end PASSED                               [100%]
+
+======================= 36 passed in 135.73s (0:02:15) ========================
