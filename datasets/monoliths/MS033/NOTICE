@@ -1,0 +1,15 @@
+This directory is a derivative of the "todo" microservices application by Alexsandro Souza
+(apssouza22), taken from the MS033 sources at commit 2880ffb60cf0cd0afd8455cbeb1789a51ffbb62f.
+It is distributed under the upstream MIT License, reproduced in LICENSE.
+jmx-monitoring's Monitored annotation, which carried an Apache 2.0 header, is not included.
+
+Changes:
+- api-gateway, oauth-server, user-service and remainder-service merged into one application.
+- Feign calls replaced by in-process calls (still wrapped in Hystrix commands, data still
+  crossing as JSON).
+- Eureka, config server, Spring Boot Admin, JMX monitoring, Kafka streaming, mail integration,
+  WebSocket notification, H2 consoles and the internal (non-gateway) REST controllers removed.
+- One H2 database instead of two; the reminder seed data is loaded twice, as observed originally.
+- Classes of oauth-server, user-service and remainder-service moved to sub-packages.
+- OAuth endpoints other than /oauth/token are moved to a random path.
+- New: build files, Dockerfile, compose file, class-mapping.json.
