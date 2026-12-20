@@ -64,3 +64,7 @@ Data is in memory; accounts cannot be created through the public API. Tests use 
 3. A create with an existing id overwrites that todo, including another user's.
 4. `/todos` returns todo ids in the shape of users.
 5. Invalid todos give 500, not 400, and a successful create gives 200 with an empty body.
+
+## Pinned source
+
+The source is registered as a submodule: `git submodule update --init datasets/microservices/MS033`. The start steps above work from that revision; build from a disposable copy under the ignored `datasets/microservices/local/MS033/src`.

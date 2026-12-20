@@ -1,0 +1,18 @@
+[submodule "datasets/microservices/MS007"]
+	path = datasets/microservices/MS007
+	url = https://github.com/jbossdemocentral/coolstore-microservice.git
+[submodule "datasets/microservices/MS033"]
+	path = datasets/microservices/MS033
+	url = https://github.com/harish71/java-microservice.git
+[submodule "datasets/microservices/MS034"]
+	path = datasets/microservices/MS034
+	url = https://github.com/vmudigal/microservices-sample.git
+[submodule "datasets/microservices/MS035"]
+	path = datasets/microservices/MS035
+	url = https://github.com/idugalic/micro-company.git
+[submodule "third_party/micro-company-config"]
+	path = third_party/micro-company-config
+	url = https://github.com/idugalic/micro-company-config.git
+[submodule "datasets/microservices/MS021"]
+	path = datasets/microservices/MS021
+	url = https://github.com/DescartesResearch/TeaStore.git

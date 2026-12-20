@@ -92,3 +92,7 @@ Tests marked `quirk` assert current behaviour that looks like a defect:
 4. A badly formatted expiry date gives 500.
 5. Confirming an order while signed out gives 404.
 6. Posting `/loginAction` without fields redirects home.
+
+## Pinned source
+
+The source is registered as a submodule: `git submodule update --init datasets/microservices/MS021`. The start steps above work from that revision; build from a disposable copy under the ignored `datasets/microservices/local/MS021/src`.

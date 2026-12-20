@@ -62,3 +62,9 @@ Read models are in memory. Tests use unique titles, names and years, so reruns n
 
 1. A project update returns 202 but the read side never changes.
 2. The gateway rejects every bearer token, including valid ones, because its key settings are under `spring.oauth2`; all gateway calls are therefore anonymous.
+
+## Pinned source
+
+The source is registered as a submodule: `git submodule update --init datasets/microservices/MS035`. The start steps above work from that revision; build from a disposable copy under the ignored `datasets/microservices/local/MS035/src`.
+
+The configuration is also registered at `third_party/micro-company-config`. The source submodule contains the upstream `monolithic/` module: remove it from any copy given to an implementer.

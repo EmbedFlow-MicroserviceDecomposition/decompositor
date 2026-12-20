@@ -41,3 +41,7 @@ Values are random and change over time, so tests check shape, agreement between 
 1. Each service answers 404 in a different error format.
 2. A route with no service behind it (`/service-three/`) gives 500.
 3. Service two's own value is set once at startup and never changes, because scheduling is not enabled.
+
+## Pinned source
+
+The source is registered as a submodule: `git submodule update --init datasets/microservices/MS034`. The start steps above work from that revision; build from a disposable copy under the ignored `datasets/microservices/local/MS034/src`.

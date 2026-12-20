@@ -81,3 +81,7 @@ Tests use unique cart and item ids, so reruns need no reset. Ratings are stored 
 2. A non-numeric rating or quantity returns an empty object with status 200.
 3. Zero and negative quantities are accepted; a zero-quantity line is charged shipping.
 4. The response to an add shows the list price on the line, while totals use the discounted price.
+
+## Pinned source
+
+The source is registered as a submodule: `git submodule update --init datasets/microservices/MS007`. The start steps above work from that revision; build from a disposable copy under the ignored `datasets/microservices/local/MS007/src`.
