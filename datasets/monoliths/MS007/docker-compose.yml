@@ -1,0 +1,8 @@
+name: ms007m
+services:
+  app:
+    build: .
+    image: ms007m-app
+    ports:
+      - "127.0.0.1:22090:8080"
+    mem_limit: 512m

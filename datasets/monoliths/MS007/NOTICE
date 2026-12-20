@@ -1,0 +1,14 @@
+CoolStore monolith (MS007)
+
+This application is a derivative of the CoolStore microservices demo by Red Hat, Inc.
+and its contributors, used under the Apache License, Version 2.0 (see LICENSE).
+Source revision: 8f56c52ede2fa235792f3f7fdc921f46fe068ec7.
+
+Modifications:
+- the gateway, catalog, inventory, cart, rating and review services are merged
+  into one Spring Boot application;
+- HTTP calls between services are replaced by in-process calls;
+- MongoDB, PostgreSQL/H2 and the data grid are replaced by in-memory stores;
+- SSO (Keycloak), the pricing (Drools) service and the web UI are removed.
+
+Original copyright headers are retained in the copied files.

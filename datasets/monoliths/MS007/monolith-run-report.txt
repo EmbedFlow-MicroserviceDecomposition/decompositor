@@ -1,0 +1,5 @@
+Runner output (sanitizing runner run_suite.py), BASE_URL=http://127.0.0.1:22090 (50 tests)
+Round 1, on the implementer's running instance: RESULT: 50 passed
+After a restart (fresh state): RESULT: 50 passed
+Reverse order, dirty state: RESULT: 50 passed
+Status: ACCEPTED. No feedback was sent to the implementer.
