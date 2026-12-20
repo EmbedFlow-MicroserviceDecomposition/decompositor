@@ -2,9 +2,12 @@
   "system_id": "MS011",
   "split": "unassigned",
   "source": {
-    "repository": "monolith-vs-microservices (local copy under metric anayasis/codebases/microservices/MS011_monolith-vs-microservices)",
+    "repository": "https://github.com/annaojdowska/monolith-vs-microservices",
     "commit": "78df47d5de2c31cb84be862390911680391fea5e",
-    "services_in_scope": ["city-service", "route-service"]
+    "services_in_scope": [
+      "city-service",
+      "route-service"
+    ]
   },
   "monolith": {
     "path": "datasets/monoliths/MS011",
@@ -13,12 +16,16 @@
     "start": "java -jar target/monolith.jar (serves on 127.0.0.1:25080; routes /city/** and /route/**; Spring Boot 2.7.18, JDK 21)"
   },
   "suite": {
-    "location": "private (not in this branch); suite revision on branch eshin/test_suite, folder datasets/test_suites/MS011",
-    "tests": 52
+    "tests": 52,
+    "path": "datasets/test_suites/MS011",
+    "commit": "a05079d3f8d445a54b20456106cfe3ceae57ec88",
+    "baseline_report": "datasets/test_suites/MS011/baseline-report.txt"
   },
   "evidence": {
     "original_system": "52 passed, three runs (baseline-report.txt on eshin/test_suite)",
-    "monolith": ["round 1: 52 passed"],
+    "monolith": [
+      "round 1: 52 passed"
+    ],
     "monolith_run_report": "datasets/monoliths/MS011/monolith-run-report.txt"
   },
   "class_mapping": "datasets/monoliths/MS011/class-mapping.json",

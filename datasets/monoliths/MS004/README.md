@@ -23,3 +23,8 @@ Base URL: `http://127.0.0.1:26080`
 - POST /couriers/{id}/availability, GET /deliveries/{id}
 - GET /actuator/health
 - Clash variants: /order-service/orders/{id}, /order-service/restaurants/{id}, /kitchen-service/restaurants/{id}, /order-history/orders/{id}
+- POST /kitchen-service/tickets/{id}/accept (alias of /tickets/{id}/accept)
+
+## Running the full suite
+Set `BASE_URL` to the base URL above, then `ORDER_BASE_URL`, `KITCHEN_BASE_URL` and `ORDER_HISTORY_BASE_URL`
+to that URL plus `/order-service`, `/kitchen-service` and `/order-history`.

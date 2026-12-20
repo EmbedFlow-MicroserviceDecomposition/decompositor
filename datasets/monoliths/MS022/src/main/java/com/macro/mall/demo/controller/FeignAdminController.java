@@ -1,3 +1,4 @@
+// Modified from mall-swarm (Apache-2.0) for the monolith; see NOTICE.
 package com.macro.mall.demo.controller;
 
 /**

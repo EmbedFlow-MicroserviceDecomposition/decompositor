@@ -11,7 +11,7 @@ public class KitchenController {
 
   public KitchenController(KitchenService service) { this.service = service; }
 
-  @PostMapping("/tickets/{ticketId}/accept")
+  @PostMapping({"/tickets/{ticketId}/accept", "/kitchen-service/tickets/{ticketId}/accept"})
   public void acceptTicket(@PathVariable long ticketId, @RequestBody TicketAcceptance body) {
     service.accept(ticketId, body.readyBy);
   }

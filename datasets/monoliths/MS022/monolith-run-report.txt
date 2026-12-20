@@ -7,4 +7,6 @@ Round 2 (after application-name fix; two runs): RESULT: 1 failed, 209 passed
   1x response body mismatch: POST /mall-admin/orderSetting/update/{n} (monolith returned: 200)
 Round 3 (after global Jackson null fix; two runs): RESULT: 1 failed, 209 passed (same failure)
 Round 4 (after error-body path fix): RESULT: 1 failed, 209 passed (same failure)
-Status: NOT ACCEPTED. One required test still fails after 4 rounds.
+Round 5 (fresh infrastructure, no code change): RESULT: 1 failed, 209 passed (same failure)
+Diagnostic run, /mall-admin served by the original gateway and mall-admin: RESULT: 1 failed, 209 passed (same failure)
+Status: NOT ACCEPTED. One required test still fails.

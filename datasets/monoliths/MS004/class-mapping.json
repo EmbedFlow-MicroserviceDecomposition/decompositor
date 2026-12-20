@@ -5,6 +5,7 @@
   "com.ftgo.monolith.Address": "shared",
   "com.ftgo.monolith.PersonName": "shared",
   "com.ftgo.monolith.MessageBus": "shared",
+  "com.ftgo.monolith.TomcatConfig": "shared",
   "com.ftgo.monolith.ConsumerService": "consumer",
   "com.ftgo.monolith.ConsumerController": "consumer",
   "com.ftgo.monolith.AccountingService": "accounting",

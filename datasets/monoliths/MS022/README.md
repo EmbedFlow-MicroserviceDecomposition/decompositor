@@ -20,4 +20,6 @@ Fresh seed state: `docker compose -p ms022m down` (no named volumes) then `up` a
     mvn -DskipTests package
     java -Xms128m -Xmx384m -jar target/mall-monolith.jar
 
+Derived from mall-swarm under Apache-2.0; see `LICENSE` and `NOTICE`.
+
 Admin login: admin / macro123; member: test / 123456.

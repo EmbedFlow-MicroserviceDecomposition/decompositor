@@ -2,7 +2,7 @@
   "system_id": "MS030",
   "split": "unassigned",
   "source": {
-    "repository": "sample-spring-microservices (local copy under metric anayasis/codebases/microservices/MS030_sample-spring-microservices)",
+    "repository": "https://github.com/piomin/sample-spring-microservices",
     "commit": "b3f6ea40869cff403039e70b25f049193b8946a0",
     "services_in_scope": [
       "account-service",
@@ -16,9 +16,10 @@
     "start": "java -jar target/ms030-monolith.jar (serves on 127.0.0.1:23080; routes /api/accounts/** and /api/customers/**)"
   },
   "suite": {
-    "path": "datasets/test_suites/MS030",
     "tests": 109,
-    "baseline_report": "datasets/test_suites/MS030/baseline-report.txt"
+    "baseline_report": "datasets/test_suites/MS030/baseline-report.txt",
+    "path": "datasets/test_suites/MS030",
+    "commit": "a05079d3f8d445a54b20456106cfe3ceae57ec88"
   },
   "evidence": {
     "original_system": "109 passed, three runs (baseline-report.txt)",

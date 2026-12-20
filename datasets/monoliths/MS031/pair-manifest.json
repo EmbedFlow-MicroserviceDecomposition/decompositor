@@ -2,9 +2,13 @@
   "system_id": "MS031",
   "split": "unassigned",
   "source": {
-    "repository": "sample-spring-microservices-new (local copy under metric anayasis/codebases/microservices/MS031_sample-spring-microservices-new)",
+    "repository": "https://github.com/piomin/sample-spring-microservices-new",
     "commit": "905529a715c30827e49bd6d58cfcf579b22bad2e",
-    "services_in_scope": ["employee-service", "department-service", "organization-service"]
+    "services_in_scope": [
+      "employee-service",
+      "department-service",
+      "organization-service"
+    ]
   },
   "monolith": {
     "path": "datasets/monoliths/MS031",
@@ -13,10 +17,11 @@
     "start": "java -jar target/ms031-monolith-1.0.jar (serves on 127.0.0.1:24080; routes /employee/**, /department/**, /organization/**; Spring Boot 4.1.1, JDK 21)"
   },
   "suite": {
-    "path": "datasets/test_suites/MS031",
     "tests": 110,
     "destructive_tests_skipped_by_default": 3,
-    "baseline_report": "datasets/test_suites/MS031/baseline-report.txt"
+    "baseline_report": "datasets/test_suites/MS031/baseline-report.txt",
+    "path": "datasets/test_suites/MS031",
+    "commit": "a05079d3f8d445a54b20456106cfe3ceae57ec88"
   },
   "evidence": {
     "original_system": "107 passed, 3 skipped (baseline-report.txt); destructive tests passed separately",
@@ -24,14 +29,14 @@
       "round 1: not ready (initial data missing); no test ran",
       "round 2: 105 passed, 2 failed",
       "round 3: 106 passed, 1 failed",
-      "round 4: 107 passed, 3 skipped; repeated on dirty state: 107 passed, 3 skipped"
+      "round 4: 107 passed, 3 skipped; repeated on dirty state: 107 passed, 3 skipped",
+      "destructive tests: 3 of 3 passed, each alone on a fresh instance, and again together on a fresh instance; main run repeated: 107 passed, 3 skipped"
     ],
     "monolith_run_report": "datasets/monoliths/MS031/monolith-run-report.txt"
   },
   "class_mapping": "datasets/monoliths/MS031/class-mapping.json",
   "caveats": [
     "The suite was reviewed by the runner before the monolith was built; the implementer agent was instructed not to read it but this was not technically enforced.",
-    "The implementer was given sanitized failing routes and broad reasons only, but those hints narrowed the cause; four rounds were needed.",
-    "The 3 destructive tests were not run against the monolith."
+    "The implementer was given sanitized failing routes and broad reasons only, but those hints narrowed the cause; four rounds were needed."
   ]
 }

@@ -11,4 +11,9 @@ Status (after round 5): not accepted, one test failing.
 Round 6 (after the runner revealed the cause of the last failure; pair is no longer blind):
 RESULT: 84 passed, 12 deselected (split_view excluded)
 All 96 tests: RESULT: 10 failed, 86 passed (all 10 failures are split_view: GET /orders/{n}, GET /orders/not-a-number, GET /restaurants/{n})
-Status: ACCEPTED on non-split tests, not blind.
+Status (after round 6): non-split tests pass, not blind.
+
+Round 7 (split_view cases routed to the /order-service, /kitchen-service and /order-history prefixes):
+First run: RESULT: 11 failed, 85 passed (all 11: POST /kitchen-service/tickets/{id}/accept returned 404)
+After adding that route, three fresh-start runs: RESULT: 96 passed
+Status: ACCEPTED on all 96 tests, not blind.

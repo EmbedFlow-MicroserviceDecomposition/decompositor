@@ -1,0 +1,18 @@
+MS022 monolith
+
+Derived from mall-swarm by macrozheng
+https://github.com/macrozheng/mall-swarm, commit 04c442fe318356bae4445a109dde7af297ce1e84
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Changes from the original:
+- Java sources and resources are copied from the service modules into one Spring Boot application.
+  db/mall.sql is the upstream seed script.
+- New files: the com.macro.mall.monolith package.
+- Modified files (marked in their first line):
+  - com/macro/mall/auth/controller/AuthController.java
+  - com/macro/mall/config/SaTokenConfig.java
+  - com/macro/mall/demo/controller/FeignAdminController.java
+  - com/macro/mall/demo/controller/FeignPortalController.java
+  - com/macro/mall/demo/controller/FeignSearchController.java
+- application.yml is rewritten for the single application.
+- Service application classes, per-service configuration, Feign clients and the reactive gateway are omitted.

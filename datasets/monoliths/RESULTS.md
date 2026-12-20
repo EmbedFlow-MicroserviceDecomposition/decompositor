@@ -5,9 +5,9 @@ Each folder holds one generated monolith with its own `README.md` (build and sta
 | ID | Original system | Monolith port | Result against the hidden suite | Status |
 | --- | --- | --- | --- | --- |
 | MS030 | sample-spring-microservices | 23080 | 109/109 | accepted, 2 rounds |
-| MS031 | sample-spring-microservices-new | 24080 | 107/107 (3 destructive tests not run) | accepted, 4 rounds |
+| MS031 | sample-spring-microservices-new | 24080 | 107/107 plus 3/3 destructive on fresh instances | accepted, 4 rounds |
 | MS011 | monolith-vs-microservices | 25080 | 52/52 | accepted, 1 round; weak benchmark (two independent endpoints) |
-| MS004 | ftgo-application | 26080 | 84/84 single-address tests (12 `split_view` tests excluded; 10 of those fail by design) | accepted, **not blind** (cause of last failure revealed by the runner) |
+| MS004 | ftgo-application | 26080 | 96/96 (`split_view` tests routed to per-service prefixes) | accepted, **not blind** (cause of an earlier failure revealed by the runner) |
 | MS022 | mall-swarm | 27080 | 209/210 | **not accepted**: `POST /mall-admin/orderSetting/update/{id}` body mismatch |
 
 ## How a monolith is run
@@ -17,7 +17,7 @@ Each folder holds one generated monolith with its own `README.md` (build and sta
 
 ## How a monolith is tested
 
-The functional suites are not on this branch. They are kept apart, run by a sanitizing runner that prints only counts, the method and route template of each failed request, a broad reason and the returned status, never test names, assertions or expected values. The runner is invoked as `run_suite.py <system-id> <base-url> [pytest args]`; it is not part of this repository. The suites for these systems are on branch `eshin/test_suite`.
+The functional suites are in `datasets/test_suites` on `main` (each manifest pins the commit). Runs used a copy kept apart, run by a sanitizing runner that prints only counts, the method and route template of each failed request, a broad reason and the returned status, never test names, assertions or expected values. The runner is invoked as `run_suite.py <system-id> <base-url> [pytest args]`; it is not part of this repository.
 
 ## Limits that apply to all results
 

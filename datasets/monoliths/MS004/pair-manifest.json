@@ -1,9 +1,9 @@
 {
   "system_id": "MS004",
   "split": "unassigned",
-  "status": "accepted on the 84 single-address tests; 12 split_view tests excluded; NOT blind (runner revealed the cause of the last failure)",
+  "status": "accepted: all 96 tests pass, split_view included; NOT blind (runner revealed the cause of one earlier failure)",
   "source": {
-    "repository": "ftgo-application (local copy under metric anayasis/codebases/microservices/MS004_ftgo-application)",
+    "repository": "https://github.com/microservices-patterns/ftgo-application",
     "commit": "558dfc53b11d30a5f1d995c0c6d58d5106c28189",
     "services_in_scope": [
       "consumer",
@@ -20,24 +20,27 @@
     "path": "datasets/monoliths/MS004",
     "generated_by": "low-effort implementer agent in a separate clone of eshin/monolith without tests",
     "build": "mvn -DskipTests package",
-    "start": "java -jar target/ftgo-monolith.jar (127.0.0.1:26080; in-memory state; in-process message bus replaces Kafka/Eventuate; Spring Boot 2.7.18, JDK 21)"
+    "start": "java -jar target/ftgo-monolith.jar (127.0.0.1:26080; in-memory state; in-process message bus replaces Kafka/Eventuate; Spring Boot 2.7.18, JDK 21); service-specific views under /order-service, /kitchen-service and /order-history"
   },
   "suite": {
-    "location": "private (suite folder on branch eshin/test_suite: datasets/test_suites/MS004)",
     "tests": 96,
-    "split_view_tests": 12
+    "split_view_tests": 12,
+    "path": "datasets/test_suites/MS004",
+    "commit": "a05079d3f8d445a54b20456106cfe3ceae57ec88",
+    "baseline_report": "datasets/test_suites/MS004/baseline-report.txt"
   },
   "evidence": {
     "original_system": "96 passed, three runs (baseline-report.txt on eshin/test_suite)",
-    "monolith": "round 6: 84 passed, 12 split_view deselected, 0 failed. With all 96 tests: 86 passed, 10 failed, all 10 split_view (GET /orders/{id}, GET /restaurants/{id}).",
+    "monolith": "round 7: 96 passed, three fresh-start runs, with ORDER_BASE_URL, KITCHEN_BASE_URL and ORDER_HISTORY_BASE_URL set to the matching prefixes. Earlier single-address rounds are in the run report.",
     "monolith_run_report": "datasets/monoliths/MS004/monolith-run-report.txt"
   },
   "class_mapping": "datasets/monoliths/MS004/class-mapping.json",
   "caveats": [
     "BLIND RULE BROKEN: after five blind rounds the runner session read the failing test and told the implementer the cause (non-numeric menu item price: original returns 500, monolith returned 400). Do not use this pair as a blind benchmark; the final fix was applied from that diagnosis.",
-    "split_view tests (12) need per-service URLs: GET /orders/{id} and GET /restaurants/{id} are served by several services with different bodies in the original; a single base URL cannot satisfy them. 10 of the 12 fail against the monolith's single address; they are not counted.",
+    "The original serves GET /orders/{id} and GET /restaurants/{id} with different bodies per service, so the 12 split_view tests need the monolith's per-service prefixes; one base URL cannot satisfy them.",
     "Several earlier fixes were guesses made without the failing request (255-char limits, numeric price leniency, null menu returns 500).",
     "The harness flagged the implementer's first report with a security warning and its transcript could not be audited; isolation relied on instructions.",
-    "Hints sent in rounds 4 and 5 named the HTTP/MVC layer, which narrowed the cause."
+    "Hints sent in rounds 4 and 5 named the HTTP/MVC layer, which narrowed the cause.",
+    "Round 7 added one route alias (POST /kitchen-service/tickets/{id}/accept), chosen from sanitized failing routes; it was made by the session that also ran the suite, which had read the suite's address settings."
   ]
 }
