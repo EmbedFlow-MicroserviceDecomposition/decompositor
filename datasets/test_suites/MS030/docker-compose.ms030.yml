@@ -1,0 +1,39 @@
+# Standalone compose file for the MS030 baseline. Build the jars first (see README.md).
+# MS030_SRC must point at a checkout of the pinned commit. Zipkin is not started.
+name: ms030
+
+x-java: &java
+  image: eclipse-temurin:8-jre
+
+services:
+  discovery:
+    <<: *java
+    command: ["java", "-Xmx256m", "-jar", "/app.jar"]
+    volumes: ["${MS030_SRC}/discovery-service/target/discovery-service.jar:/app.jar:ro"]
+    ports: ["127.0.0.1:18761:8761"]
+
+  account-service:
+    <<: *java
+    command: ["java", "-Xmx256m", "-jar", "/app.jar"]
+    volumes: ["${MS030_SRC}/account-service/target/account-service.jar:/app.jar:ro"]
+    environment: &env
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery:8761/eureka/
+      EUREKA_INSTANCE_PREFERIPADDRESS: "true"
+    ports: ["127.0.0.1:18222:2222"]
+    depends_on: [discovery]
+
+  customer-service:
+    <<: *java
+    command: ["java", "-Xmx256m", "-jar", "/app.jar"]
+    volumes: ["${MS030_SRC}/customer-service/target/customer-service.jar:/app.jar:ro"]
+    environment: *env
+    ports: ["127.0.0.1:18333:3333"]
+    depends_on: [discovery]
+
+  gateway:
+    <<: *java
+    command: ["java", "-Xmx256m", "-jar", "/app.jar"]
+    volumes: ["${MS030_SRC}/gateway-service/target/gateway-service.jar:/app.jar:ro"]
+    environment: *env
+    ports: ["127.0.0.1:18765:8765"]
+    depends_on: [discovery]

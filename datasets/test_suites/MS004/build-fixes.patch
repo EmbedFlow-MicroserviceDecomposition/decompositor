@@ -1,0 +1,11 @@
+diff --git a/dynamodblocal-init/Dockerfile b/dynamodblocal-init/Dockerfile
+index 0b242f5..91908b0 100644
+--- a/dynamodblocal-init/Dockerfile
++++ b/dynamodblocal-init/Dockerfile
+@@ -1,5 +1,5 @@
+ FROM python:2.7.16-alpine3.9
+-RUN pip install awscli --upgrade
++RUN pip install awscli==1.19.112 PyYAML==5.3.1
+ COPY create-dynamodb-tables.sh .
+ COPY ftgo-order-history.json .
+ COPY wait-for-dynamodblocal.sh .

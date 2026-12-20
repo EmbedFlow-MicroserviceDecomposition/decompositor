@@ -92,7 +92,9 @@ Full uses a pretrained TripleBound graph encoder, a contrastively adapted class 
 
 ## Benchmark data
 
-A benchmark pair consists of an original microservice system and a generated monolith. A test author develops and validates a functional suite against the running original system. The implementer independently reads the original source and builds the monolith. A black-box runner executes the same suite against the monolith and returns results while keeping suite source, fixtures, and expected outputs private. The pair is accepted after all required tests pass. The benchmark record links the versions of both systems, the suite, both run reports, and the original service membership of mapped classes. See the [dataset guide](datasets/).
+A benchmark pair consists of an original microservice system and a generated monolith. A test author develops and validates a functional suite against the running original system. The implementer independently reads the original source and builds the monolith. A black-box runner executes the same suite against the monolith and returns sanitized results. The implementer must avoid reading the suite, fixtures, assertions and expected outputs throughout generation and repair. Publicly available suites may be used with documented instruction-based isolation. The pair is accepted after all required tests pass. The benchmark record links the versions of both systems, the suite, both run reports, and the original service membership of mapped classes. See the [dataset guide](datasets/).
+
+Track external source repositories as pinned Git submodules under `datasets/microservices/`, `datasets/monoliths/` (for external native monoliths) and `third_party/`. Keep generated monolith source, authored test suites, class mappings and pair manifests in this repository. See the [dataset storage conventions](datasets/README.md#storage-and-revisions).
 
 Assign splits by original system so a generated monolith or derived triplet stays with its source. Keep reference pairs for final evaluation apart from training and development inputs.
 

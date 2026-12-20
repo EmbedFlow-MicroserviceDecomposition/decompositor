@@ -1,0 +1,42 @@
+# MS011 startup. All JVMs share the config container's network namespace
+# because the repository hardcodes localhost for config server and Eureka.
+# MS011_REPO = working copy (cloned, patched and built).
+x-java: &java
+  image: eclipse-temurin:8-jre
+  environment:
+    CONFIG_SERVICE_PASSWORD: ms011secret
+    JAVA_TOOL_OPTIONS: -Xmx384m
+  volumes:
+    - ${MS011_REPO:?set MS011_REPO}:/app:ro
+  restart: on-failure
+
+services:
+  config:
+    <<: *java
+    command: java -jar /app/config/target/config.jar
+    ports:
+      - "127.0.0.1:19100:8000" # city-service
+      - "127.0.0.1:19101:6000" # route-service
+      - "127.0.0.1:19000:4000" # gateway (profile "gateway")
+  city-service:
+    <<: *java
+    command: java -jar /app/city-service/target/city-service.jar
+    network_mode: service:config
+    depends_on: [config]
+  route-service:
+    <<: *java
+    command: java -jar /app/route-service/target/route-service.jar
+    network_mode: service:config
+    depends_on: [config]
+  registry:
+    <<: *java
+    profiles: [gateway]
+    command: java -jar /app/registry/target/registry.jar
+    network_mode: service:config
+    depends_on: [config]
+  gateway:
+    <<: *java
+    profiles: [gateway]
+    command: java -jar /app/gateway/target/gateway.jar
+    network_mode: service:config
+    depends_on: [config]

@@ -1,0 +1,69 @@
+# Runs the jars built from the pinned source. MS031_SRC must point at that checkout.
+name: ms031
+
+x-java: &java
+  image: eclipse-temurin:25-jre
+  environment:
+    SPRING_PROFILES_ACTIVE: docker
+    JAVA_TOOL_OPTIONS: -Xmx256m
+
+services:
+  config-service:
+    <<: *java
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx192m
+    volumes: ["${MS031_SRC:?set MS031_SRC}/config-service/target:/app:ro"]
+    command: ["sh", "-c", "exec java -jar /app/config-service-*.jar"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8088"]
+      interval: 5s
+      retries: 30
+
+  discovery-service:
+    <<: *java
+    volumes: ["${MS031_SRC}/discovery-service/target:/app:ro"]
+    command: ["sh", "-c", "exec java -jar /app/discovery-service-*.jar"]
+    depends_on:
+      config-service: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8061"]
+      interval: 5s
+      retries: 30
+
+  employee-service:
+    <<: *java
+    volumes: ["${MS031_SRC}/employee-service/target:/app:ro"]
+    command: ["sh", "-c", "exec java -jar /app/employee-service-*.jar"]
+    ports: ["127.0.0.1:20081:8080"]
+    depends_on:
+      discovery-service: {condition: service_healthy}
+
+  department-service:
+    <<: *java
+    volumes: ["${MS031_SRC}/department-service/target:/app:ro"]
+    command: ["sh", "-c", "exec java -jar /app/department-service-*.jar"]
+    ports: ["127.0.0.1:20082:8080"]
+    depends_on:
+      discovery-service: {condition: service_healthy}
+
+  organization-service:
+    <<: *java
+    volumes: ["${MS031_SRC}/organization-service/target:/app:ro"]
+    command: ["sh", "-c", "exec java -jar /app/organization-service-*.jar"]
+    ports: ["127.0.0.1:20083:8080"]
+    depends_on:
+      discovery-service: {condition: service_healthy}
+
+  gateway-service:
+    <<: *java
+    volumes: ["${MS031_SRC}/gateway-service/target:/app:ro"]
+    command: ["sh", "-c", "exec java -jar /app/gateway-service-*.jar"]
+    # The routes in the repository use the pre-2025 property prefix, which this
+    # Spring Cloud version ignores. Same routes, current prefix.
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      JAVA_TOOL_OPTIONS: -Xmx256m
+      SPRING_APPLICATION_JSON: '{"spring.cloud.gateway.server.webflux.routes": [{"id": "employee", "uri": "lb://employee-service", "predicates": ["Path=/employee/**"], "filters": ["RewritePath=/employee/(?<path>.*), /$$\\{path}"]}, {"id": "department", "uri": "lb://department-service", "predicates": ["Path=/department/**"], "filters": ["RewritePath=/department/(?<path>.*), /$$\\{path}"]}, {"id": "organization", "uri": "lb://organization-service", "predicates": ["Path=/organization/**"], "filters": ["RewritePath=/organization/(?<path>.*), /$$\\{path}"]}]}'
+    ports: ["127.0.0.1:20060:8060"]
+    depends_on:
+      discovery-service: {condition: service_healthy}
