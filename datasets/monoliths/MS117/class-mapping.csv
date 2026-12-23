@@ -1,0 +1,100 @@
+monolith_class,original_service,original_class,note
+io.quarkus.sample.superheroes.fight.Fight,rest-fights,io.quarkus.sample.superheroes.fight.Fight,copied unchanged
+io.quarkus.sample.superheroes.fight.FightImage,rest-fights,io.quarkus.sample.superheroes.fight.FightImage,copied unchanged
+io.quarkus.sample.superheroes.fight.FightLocation,rest-fights,io.quarkus.sample.superheroes.fight.FightLocation,copied unchanged
+io.quarkus.sample.superheroes.fight.FightRequest,rest-fights,io.quarkus.sample.superheroes.fight.FightRequest,copied unchanged
+io.quarkus.sample.superheroes.fight.Fighters,rest-fights,io.quarkus.sample.superheroes.fight.Fighters,copied unchanged
+io.quarkus.sample.superheroes.fight.ImageGenerationRequest,rest-fights,io.quarkus.sample.superheroes.fight.ImageGenerationRequest,copied unchanged
+io.quarkus.sample.superheroes.fight.api.model.Fight,rest-fights,io.quarkus.sample.superheroes.fight.api.model.Fight,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.FightImage,rest-fights,io.quarkus.sample.superheroes.fight.api.model.FightImage,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.FightLocation,rest-fights,io.quarkus.sample.superheroes.fight.api.model.FightLocation,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.FightRequest,rest-fights,io.quarkus.sample.superheroes.fight.api.model.FightRequest,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.FightToNarrate,rest-fights,io.quarkus.sample.superheroes.fight.api.model.FightToNarrate,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.FightToNarrateLocation,rest-fights,io.quarkus.sample.superheroes.fight.api.model.FightToNarrateLocation,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.Fighters,rest-fights,io.quarkus.sample.superheroes.fight.api.model.Fighters,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.Hero,rest-fights,io.quarkus.sample.superheroes.fight.api.model.Hero,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.ImageGenerationRequest,rest-fights,io.quarkus.sample.superheroes.fight.api.model.ImageGenerationRequest,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.model.Villain,rest-fights,io.quarkus.sample.superheroes.fight.api.model.Villain,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.resources.FightsResource,rest-fights,io.quarkus.sample.superheroes.fight.api.resources.FightsResource,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.api.resources.HelloResource,rest-fights,io.quarkus.sample.superheroes.fight.api.resources.HelloResource,generated from rest-fights openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.fight.client.FightToNarrate,rest-fights,io.quarkus.sample.superheroes.fight.client.FightToNarrate,copied unchanged
+io.quarkus.sample.superheroes.fight.client.Hero,rest-fights,io.quarkus.sample.superheroes.fight.client.Hero,copied unchanged
+io.quarkus.sample.superheroes.fight.client.HeroClient,rest-fights,io.quarkus.sample.superheroes.fight.client.HeroClient,modified: in-process call to HeroService/HelloHeroResource instead of the Hero REST client; fault tolerance kept; no hero (404) becomes null
+io.quarkus.sample.superheroes.fight.client.LocationClient,rest-fights,io.quarkus.sample.superheroes.fight.client.LocationClient,modified: in-process call to LocationGrpcService (on a worker thread) instead of the gRPC client; fault tolerance kept; NOT_FOUND becomes null
+io.quarkus.sample.superheroes.fight.client.NarrationClient,rest-fights,io.quarkus.sample.superheroes.fight.client.NarrationClient,modified: was a REST client interface; now an in-process bean calling NarrationResource/HelloNarrationResource with the same JSON conversion and validation
+io.quarkus.sample.superheroes.fight.client.NarrationImageGenerationRequest,rest-fights,io.quarkus.sample.superheroes.fight.client.NarrationImageGenerationRequest,copied unchanged
+io.quarkus.sample.superheroes.fight.client.Villain,rest-fights,io.quarkus.sample.superheroes.fight.client.Villain,copied unchanged
+io.quarkus.sample.superheroes.fight.client.VillainClient,rest-fights,io.quarkus.sample.superheroes.fight.client.VillainClient,modified: in-process call to VillainService/HelloVillainResource (on a worker thread) instead of the JAX-RS client; fault tolerance kept; no villain (404) becomes null
+io.quarkus.sample.superheroes.fight.config.FightConfig,rest-fights,io.quarkus.sample.superheroes.fight.config.FightConfig,modified: removed villain client base URL (no REST client any more)
+io.quarkus.sample.superheroes.fight.health.PingFightResourceHealthCheck,rest-fights,io.quarkus.sample.superheroes.fight.health.PingFightResourceHealthCheck,copied unchanged
+io.quarkus.sample.superheroes.fight.mapping.FightApiMapper,rest-fights,io.quarkus.sample.superheroes.fight.mapping.FightApiMapper,copied unchanged
+io.quarkus.sample.superheroes.fight.mapping.FightMapper,rest-fights,io.quarkus.sample.superheroes.fight.mapping.FightMapper,copied unchanged
+io.quarkus.sample.superheroes.fight.mapping.ImageGenerationRequestMapper,rest-fights,io.quarkus.sample.superheroes.fight.mapping.ImageGenerationRequestMapper,copied unchanged
+io.quarkus.sample.superheroes.fight.mapping.LocationMapper,rest-fights,io.quarkus.sample.superheroes.fight.mapping.LocationMapper,copied unchanged
+io.quarkus.sample.superheroes.fight.rest.FightResource,rest-fights,io.quarkus.sample.superheroes.fight.rest.FightResource,copied unchanged
+io.quarkus.sample.superheroes.fight.rest.HelloFightResource,rest-fights,io.quarkus.sample.superheroes.fight.rest.HelloFightResource,copied unchanged
+io.quarkus.sample.superheroes.fight.rest.NotFoundExceptionMapper,rest-fights,io.quarkus.sample.superheroes.fight.rest.NotFoundExceptionMapper,modified: restricted to /api/fights requests so other services keep their 404
+io.quarkus.sample.superheroes.fight.schema.Fight,shared,io.quarkus.sample.superheroes.fight.schema.Fight,replaces the Avro-generated fight event class shared by rest-fights and event-statistics; plain class with the schema fields; original: generated from fight.avsc in rest-fights and event-statistics
+io.quarkus.sample.superheroes.fight.service.FightService,rest-fights,io.quarkus.sample.superheroes.fight.service.FightService,modified: NarrationClient injected as an in-process bean (no @RestClient qualifier)
+io.quarkus.sample.superheroes.hero.Hero,rest-heroes,io.quarkus.sample.superheroes.hero.Hero,copied unchanged
+io.quarkus.sample.superheroes.hero.api.model.Hero,rest-heroes,io.quarkus.sample.superheroes.hero.api.model.Hero,generated from rest-heroes openapi.yml by quarkus-openapi-generator at build time; committed as source; added alphabetical JSON property order (as written by the reflection-free serializers rest-heroes enables)
+io.quarkus.sample.superheroes.hero.api.model.HeroPatch,rest-heroes,io.quarkus.sample.superheroes.hero.api.model.HeroPatch,generated from rest-heroes openapi.yml by quarkus-openapi-generator at build time; committed as source; added alphabetical JSON property order (as written by the reflection-free serializers rest-heroes enables)
+io.quarkus.sample.superheroes.hero.api.resources.HelloResource,rest-heroes,io.quarkus.sample.superheroes.hero.api.resources.HelloResource,generated from rest-heroes openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.hero.api.resources.HeroesResource,rest-heroes,io.quarkus.sample.superheroes.hero.api.resources.HeroesResource,generated from rest-heroes openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.hero.health.PingHeroResourceHealthCheck,rest-heroes,io.quarkus.sample.superheroes.hero.health.PingHeroResourceHealthCheck,copied unchanged
+io.quarkus.sample.superheroes.hero.mapping.HeroFullUpdateMapper,rest-heroes,io.quarkus.sample.superheroes.hero.mapping.HeroFullUpdateMapper,copied unchanged
+io.quarkus.sample.superheroes.hero.mapping.HeroMapper,rest-heroes,io.quarkus.sample.superheroes.hero.mapping.HeroMapper,copied unchanged
+io.quarkus.sample.superheroes.hero.mapping.HeroPartialUpdateMapper,rest-heroes,io.quarkus.sample.superheroes.hero.mapping.HeroPartialUpdateMapper,copied unchanged
+io.quarkus.sample.superheroes.hero.repository.HeroRepository,rest-heroes,io.quarkus.sample.superheroes.hero.repository.HeroRepository,copied unchanged
+io.quarkus.sample.superheroes.hero.rest.HelloHeroResource,rest-heroes,io.quarkus.sample.superheroes.hero.rest.HelloHeroResource,copied unchanged
+io.quarkus.sample.superheroes.hero.rest.HeroResource,rest-heroes,io.quarkus.sample.superheroes.hero.rest.HeroResource,copied unchanged
+io.quarkus.sample.superheroes.hero.rest.UIResource,rest-heroes,io.quarkus.sample.superheroes.hero.rest.UIResource,modified: HTML UI moved from / to /ui/heroes (template base path heroes/UIResource); not exposed through the original edge
+io.quarkus.sample.superheroes.hero.service.HeroService,rest-heroes,io.quarkus.sample.superheroes.hero.service.HeroService,copied unchanged
+io.quarkus.sample.superheroes.location.Location,grpc-locations,io.quarkus.sample.superheroes.location.Location,ported from Kotlin to Java (JPA entity); original: grpc-locations/src/main/kotlin/io/quarkus/sample/superheroes/location/Location.kt
+io.quarkus.sample.superheroes.location.LocationType,grpc-locations,io.quarkus.sample.superheroes.location.LocationType,ported from Kotlin to Java; protobuf enum conversions dropped (OTHER = unrecognized); original: grpc-locations/src/main/kotlin/io/quarkus/sample/superheroes/location/LocationType.kt
+io.quarkus.sample.superheroes.location.grpc.Location,shared,io.quarkus.sample.superheroes.location.grpc.Location,replaces the protobuf Location message shared by grpc-locations and rest-fights; record with the message fields; original: generated from locationservice-v1.proto in grpc-locations and rest-fights
+io.quarkus.sample.superheroes.location.grpc.LocationGrpcService,grpc-locations,io.quarkus.sample.superheroes.location.grpc.LocationGrpcService,ported from Kotlin to Java; gRPC service became an in-process facade with the same operations (NOT_FOUND = null); original: grpc-locations/src/main/kotlin/io/quarkus/sample/superheroes/location/grpc/LocationGrpcService.kt
+io.quarkus.sample.superheroes.location.mapping.LocationMapper,grpc-locations,io.quarkus.sample.superheroes.location.mapping.LocationMapper,ported from Kotlin to Java; maps to the in-process Location message instead of protobuf; original: grpc-locations/src/main/kotlin/io/quarkus/sample/superheroes/location/mapping/LocationMapper.kt
+io.quarkus.sample.superheroes.location.repository.LocationRepository,grpc-locations,io.quarkus.sample.superheroes.location.repository.LocationRepository,ported from Kotlin to Java (Panache repository); original: grpc-locations/src/main/kotlin/io/quarkus/sample/superheroes/location/repository/LocationRepository.kt
+io.quarkus.sample.superheroes.location.service.LocationService,grpc-locations,io.quarkus.sample.superheroes.location.service.LocationService,ported from Kotlin to Java; original: grpc-locations/src/main/kotlin/io/quarkus/sample/superheroes/location/service/LocationService.kt
+io.quarkus.sample.superheroes.monolith.FightsTopic,new,,in-process replacement of the Kafka fights topic: buffers every fight and delivers from the earliest once statistics consume
+io.quarkus.sample.superheroes.monolith.InProcessJson,new,,converts objects between services as the former JSON over HTTP did (same field inclusion and naming)
+io.quarkus.sample.superheroes.narration.Fight,rest-narration,io.quarkus.sample.superheroes.narration.Fight,copied unchanged
+io.quarkus.sample.superheroes.narration.FightImage,rest-narration,io.quarkus.sample.superheroes.narration.FightImage,copied unchanged
+io.quarkus.sample.superheroes.narration.ImageGenerationRequest,rest-narration,io.quarkus.sample.superheroes.narration.ImageGenerationRequest,copied unchanged
+io.quarkus.sample.superheroes.narration.api.model.Fight,rest-narration,io.quarkus.sample.superheroes.narration.api.model.Fight,generated from rest-narration openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.narration.api.model.FightImage,rest-narration,io.quarkus.sample.superheroes.narration.api.model.FightImage,generated from rest-narration openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.narration.api.model.FightLocation,rest-narration,io.quarkus.sample.superheroes.narration.api.model.FightLocation,generated from rest-narration openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.narration.api.model.ImageGenerationRequest,rest-narration,io.quarkus.sample.superheroes.narration.api.model.ImageGenerationRequest,generated from rest-narration openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.narration.api.resources.HelloResource,rest-narration,io.quarkus.sample.superheroes.narration.api.resources.HelloResource,generated from rest-narration openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.narration.api.resources.NarrationResource,rest-narration,io.quarkus.sample.superheroes.narration.api.resources.NarrationResource,generated from rest-narration openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.narration.mapping.NarrationMapper,rest-narration,io.quarkus.sample.superheroes.narration.mapping.NarrationMapper,copied unchanged
+io.quarkus.sample.superheroes.narration.rest.HelloNarrationResource,rest-narration,io.quarkus.sample.superheroes.narration.rest.HelloNarrationResource,copied unchanged
+io.quarkus.sample.superheroes.narration.rest.NarrationResource,rest-narration,io.quarkus.sample.superheroes.narration.rest.NarrationResource,copied unchanged
+io.quarkus.sample.superheroes.narration.service.ImageGenerationService,rest-narration,io.quarkus.sample.superheroes.narration.service.ImageGenerationService,copied unchanged
+io.quarkus.sample.superheroes.narration.service.NarrationService,rest-narration,io.quarkus.sample.superheroes.narration.service.NarrationService,copied unchanged
+io.quarkus.sample.superheroes.statistics.domain.Score,event-statistics,io.quarkus.sample.superheroes.statistics.domain.Score,copied unchanged
+io.quarkus.sample.superheroes.statistics.domain.TeamScore,event-statistics,io.quarkus.sample.superheroes.statistics.domain.TeamScore,copied unchanged
+io.quarkus.sample.superheroes.statistics.endpoint.EventStatsWebSocket,event-statistics,io.quarkus.sample.superheroes.statistics.endpoint.EventStatsWebSocket,copied unchanged
+io.quarkus.sample.superheroes.statistics.endpoint.TeamStatsChannelHolder,event-statistics,io.quarkus.sample.superheroes.statistics.endpoint.TeamStatsChannelHolder,copied unchanged
+io.quarkus.sample.superheroes.statistics.endpoint.TeamStatsWebSocket,event-statistics,io.quarkus.sample.superheroes.statistics.endpoint.TeamStatsWebSocket,copied unchanged
+io.quarkus.sample.superheroes.statistics.endpoint.TopWinnerStatsChannelHolder,event-statistics,io.quarkus.sample.superheroes.statistics.endpoint.TopWinnerStatsChannelHolder,copied unchanged
+io.quarkus.sample.superheroes.statistics.endpoint.TopWinnerWebSocket,event-statistics,io.quarkus.sample.superheroes.statistics.endpoint.TopWinnerWebSocket,copied unchanged
+io.quarkus.sample.superheroes.statistics.listener.Ranking,event-statistics,io.quarkus.sample.superheroes.statistics.listener.Ranking,copied unchanged
+io.quarkus.sample.superheroes.statistics.listener.SuperStats,event-statistics,io.quarkus.sample.superheroes.statistics.listener.SuperStats,modified: reads fights from the in-process topic channel fights-topic instead of the Kafka fights topic
+io.quarkus.sample.superheroes.statistics.listener.TeamStats,event-statistics,io.quarkus.sample.superheroes.statistics.listener.TeamStats,copied unchanged
+io.quarkus.sample.superheroes.villain.Villain,rest-villains,io.quarkus.sample.superheroes.villain.Villain,copied unchanged
+io.quarkus.sample.superheroes.villain.VillainApplicationLifeCycle,rest-villains,io.quarkus.sample.superheroes.villain.VillainApplicationLifeCycle,copied unchanged
+io.quarkus.sample.superheroes.villain.api.model.Villain,rest-villains,io.quarkus.sample.superheroes.villain.api.model.Villain,generated from rest-villains openapi.yml by quarkus-openapi-generator at build time; committed as source; added alphabetical JSON property order (as written by the reflection-free serializers rest-villains enables)
+io.quarkus.sample.superheroes.villain.api.model.VillainPatch,rest-villains,io.quarkus.sample.superheroes.villain.api.model.VillainPatch,generated from rest-villains openapi.yml by quarkus-openapi-generator at build time; committed as source; added alphabetical JSON property order (as written by the reflection-free serializers rest-villains enables)
+io.quarkus.sample.superheroes.villain.api.resources.HelloResource,rest-villains,io.quarkus.sample.superheroes.villain.api.resources.HelloResource,generated from rest-villains openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.villain.api.resources.VillainsResource,rest-villains,io.quarkus.sample.superheroes.villain.api.resources.VillainsResource,generated from rest-villains openapi.yml by quarkus-openapi-generator at build time; committed as source
+io.quarkus.sample.superheroes.villain.config.VillainConfig,rest-villains,io.quarkus.sample.superheroes.villain.config.VillainConfig,copied unchanged
+io.quarkus.sample.superheroes.villain.health.PingVillainResourceHealthCheck,rest-villains,io.quarkus.sample.superheroes.villain.health.PingVillainResourceHealthCheck,copied unchanged
+io.quarkus.sample.superheroes.villain.mapping.VillainFullUpdateMapper,rest-villains,io.quarkus.sample.superheroes.villain.mapping.VillainFullUpdateMapper,copied unchanged
+io.quarkus.sample.superheroes.villain.mapping.VillainMapper,rest-villains,io.quarkus.sample.superheroes.villain.mapping.VillainMapper,copied unchanged
+io.quarkus.sample.superheroes.villain.mapping.VillainPartialUpdateMapper,rest-villains,io.quarkus.sample.superheroes.villain.mapping.VillainPartialUpdateMapper,copied unchanged
+io.quarkus.sample.superheroes.villain.rest.HelloVillainResource,rest-villains,io.quarkus.sample.superheroes.villain.rest.HelloVillainResource,copied unchanged
+io.quarkus.sample.superheroes.villain.rest.UIResource,rest-villains,io.quarkus.sample.superheroes.villain.rest.UIResource,modified: HTML UI moved from / to /ui/villains (template base path villains/UIResource); not exposed through the original edge
+io.quarkus.sample.superheroes.villain.rest.VillainResource,rest-villains,io.quarkus.sample.superheroes.villain.rest.VillainResource,copied unchanged
+io.quarkus.sample.superheroes.villain.service.VillainService,rest-villains,io.quarkus.sample.superheroes.villain.service.VillainService,copied unchanged

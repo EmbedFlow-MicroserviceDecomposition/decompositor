@@ -1,0 +1,74 @@
+# Super heroes monolith with its data stores.
+# Start: docker compose up -d --build --wait     (application on http://127.0.0.1:20127)
+# Reset data: docker compose down -v && docker compose up -d --wait
+name: ms117-monolith
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./db-init/postgres-init.sh:/docker-entrypoint-initdb.d/1-init.sh:ro
+      - ./db-init/heroes.sql:/seed/heroes.sql:ro
+      - ./db-init/villains.sql:/seed/villains.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U superbad -d villains_database"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  locations-db:
+    image: mariadb:11.5
+    environment:
+      MARIADB_USER: locations
+      MARIADB_PASSWORD: locations
+      MARIADB_DATABASE: locations_database
+      MARIADB_ROOT_PASSWORD: locations
+      MARIADB_SKIP_TEST_DB: "yes"
+    volumes:
+      - ./db-init/locations.sql:/docker-entrypoint-initdb.d/1-init-tables.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  fights-db:
+    image: mongo:8
+    environment:
+      MONGO_INITDB_DATABASE: fights
+      MONGO_INITDB_ROOT_USERNAME: super
+      MONGO_INITDB_ROOT_PASSWORD: super
+    volumes:
+      - ./db-init/mongo-init.js:/docker-entrypoint-initdb.d/1-init-db.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  app:
+    image: ms117/super-heroes-monolith:latest
+    build: .
+    depends_on:
+      postgres: {condition: service_healthy}
+      locations-db: {condition: service_healthy}
+      fights-db: {condition: service_healthy}
+    environment:
+      HEROES_DB_URL: postgresql://postgres:5432/heroes_database
+      VILLAINS_DB_URL: jdbc:postgresql://postgres:5432/villains_database
+      LOCATIONS_DB_URL: jdbc:mariadb://locations-db:3306/locations_database
+      FIGHTS_DB_URL: mongodb://superfight:superfight@fights-db:27017/fights
+      # Narration: OpenAI integration disabled, endpoint unreachable, no API key (built-in fallbacks answer).
+      NARRATION_OPENAI_ENABLED: "false"
+      NARRATION_OPENAI_BASE_URL: http://127.0.0.1:9/v1/
+    ports:
+      - "127.0.0.1:20127:20127"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/20127 && printf \"GET /q/health/ready HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+    restart: on-failure
