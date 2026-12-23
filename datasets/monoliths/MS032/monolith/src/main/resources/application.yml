@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: social-network-monolith
+  profiles:
+    default: docker
+  main:
+    allow-bean-definition-overriding: false
+server:
+  port: ${PORT:${SERVER_PORT:20330}}
+logging:
+  level:
+    root: INFO
+    org.springframework.*: INFO
+    org.neo4j.*: INFO
+    liquibase.integration.spring.SpringLiquibase: ERROR
+management:
+  server:
+    # Actuator itself stays off the public port; the gateway-visible health paths are served by
+    # ServiceHealthController from the groups below.
+    port: ${MANAGEMENT_PORT:20331}
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      group:
+        edge:
+          include: ping
+        user:
+          include: ping,diskSpace,db,r2dbc
+        friend:
+          include: ping,diskSpace,db,r2dbc
+        recommendation:
+          include: ping,diskSpace,neo4j
+---
+postgres.port: ${POSTGRES_PORT:5432}
+postgres.host: ${POSTGRES_HOST:localhost}
+postgres.database-name: ${POSTGRES_DB:postgres}
+postgres.url: jdbc:postgresql://${postgres.host}:${postgres.port}/${postgres.database-name}
+spring:
+  config.activate.on-profile: docker
+  datasource:
+    url: ${postgres.url}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:example}
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    url: ${postgres.url}
+    user: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:example}
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ""

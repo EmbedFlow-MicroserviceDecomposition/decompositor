@@ -1,0 +1,41 @@
+monolith_class,original_service,original_class,note
+io.example.MonolithApplication,new,,"Single Spring Boot entry point; replaces io.example.UserServiceApplication, io.example.FriendServiceApplication (user-/friend-service) and the main method of io.example.RecommendationService; Kafka Source bindings and the load-balanced WebClient bean dropped"
+io.example.user.domain.DomainEvent,user-service,io.example.domain.DomainEvent,package moved
+io.example.user.domain.EventType,user-service,io.example.domain.EventType,package moved
+io.example.user.domain.User,user-service,io.example.domain.User,package moved
+io.example.user.domain.UserController,user-service,io.example.domain.UserController,package moved; Source is now the in-process io.example.shared.messaging.Source; served under /user via GatewayRoutingConfiguration
+io.example.user.domain.UserEvent,user-service,io.example.domain.UserEvent,package moved
+io.example.user.domain.UserRepository,user-service,io.example.domain.UserRepository,package moved
+io.example.user.domain.UserService,user-service,io.example.domain.UserService,package moved
+io.example.friend.domain.friend.DomainEvent,friend-service,io.example.domain.friend.DomainEvent,package moved
+io.example.friend.domain.friend.EventType,friend-service,io.example.domain.friend.EventType,package moved
+io.example.friend.domain.friend.Friend,friend-service,io.example.domain.friend.Friend,package moved
+io.example.friend.domain.friend.FriendController,friend-service,io.example.domain.friend.FriendController,package moved; Source is now the in-process io.example.shared.messaging.Source; served under /friend via GatewayRoutingConfiguration
+io.example.friend.domain.friend.FriendEvent,friend-service,io.example.domain.friend.FriendEvent,package moved
+io.example.friend.domain.friend.FriendMessage,friend-service,io.example.domain.friend.FriendMessage,package moved
+io.example.friend.domain.friend.FriendRepository,friend-service,io.example.domain.friend.FriendRepository,package moved
+io.example.friend.domain.friend.FriendService,friend-service,io.example.domain.friend.FriendService,package moved
+io.example.friend.domain.user.User,friend-service,io.example.domain.user.User,package moved
+io.example.friend.domain.user.UserClient,friend-service,io.example.domain.user.UserClient,REST call to user-service GET /v1/users/{id} replaced by in-process call to io.example.user.domain.UserService.find; result mapped to the friend User projection with Jackson
+io.example.recommendation.RecommendationService,recommendation-service,io.example.RecommendationService,main method removed (now a @Configuration); keeps @EnableNeo4jRepositories/@EntityScan with packages moved and an explicit Neo4j transaction manager reference
+io.example.recommendation.domain.friend.FriendEvent,recommendation-service,io.example.domain.friend.FriendEvent,package moved
+io.example.recommendation.domain.friend.FriendEventType,recommendation-service,io.example.domain.friend.FriendEventType,package moved
+io.example.recommendation.domain.friend.FriendMessage,recommendation-service,io.example.domain.friend.FriendMessage,package moved
+io.example.recommendation.domain.friend.FriendProcessor,recommendation-service,io.example.domain.friend.FriendProcessor,package moved; @EnableBinding/@StreamListener removed (invoked by FriendEventBridge); original FriendSink binding interface replaced by FriendEventBridge
+io.example.recommendation.domain.friend.entity.RankedUser,recommendation-service,io.example.domain.friend.entity.RankedUser,package moved
+io.example.recommendation.domain.user.UserController,recommendation-service,io.example.domain.user.UserController,package moved; served under /recommendation via GatewayRoutingConfiguration
+io.example.recommendation.domain.user.UserEvent,recommendation-service,io.example.domain.user.UserEvent,package moved
+io.example.recommendation.domain.user.UserEventType,recommendation-service,io.example.domain.user.UserEventType,package moved
+io.example.recommendation.domain.user.UserProcessor,recommendation-service,io.example.domain.user.UserProcessor,package moved; @EnableBinding/@StreamListener removed (invoked by UserEventBridge); original UserSink binding interface replaced by UserEventBridge
+io.example.recommendation.domain.user.UserRepository,recommendation-service,io.example.domain.user.UserRepository,package moved; Cypher queries unchanged
+io.example.recommendation.domain.user.entity.User,recommendation-service,io.example.domain.user.entity.User,package moved
+io.example.shared.config.DataSourceConfiguration,shared,io.example.config.DataSourceConfiguration,"Identical class in user-service and friend-service, merged into one; R2DBC repository scan limited to the user and friend packages"
+io.example.shared.config.TransactionConfiguration,new,,Declares the JDBC 'transactionManager' used by the user/friend controllers and the primary Neo4j transaction manager used by the recommendation processors (previously each service had only one)
+io.example.shared.messaging.Source,new,,In-process replacement for the Spring Cloud Stream Source binding used by user-service and friend-service
+io.example.shared.messaging.MessagingConfiguration,new,,Synchronous in-process message channel replacing the Kafka user and friend topics
+io.example.shared.messaging.UserEventBridge,recommendation-service,io.example.domain.user.UserSink,Replaces the UserSink binding and the Kafka 'user' topic: converts user-service UserEvent to recommendation UserEvent via Jackson and calls UserProcessor; consumer errors are logged only
+io.example.shared.messaging.FriendEventBridge,recommendation-service,io.example.domain.friend.FriendSink,Replaces the FriendSink binding and the Kafka 'friend' topic: converts friend-service FriendEvent to recommendation FriendEvent via Jackson and calls FriendProcessor; consumer errors are logged only
+io.example.shared.web.GatewayRoutingConfiguration,new,,Replaces edge-service routes: serves each module's controllers under /user /friend /recommendation
+io.example.shared.web.GatewayRoutes,new,,Gateway route table and RewritePath logic (edge-service configuration)
+io.example.shared.web.GatewayErrorAttributes,new,,Error bodies as seen through the gateway: downstream path for routed requests; gateway-style 404 body for unrouted paths
+io.example.shared.web.ServiceHealthController,new,,Serves /actuator/health (gateway) and /{user|friend|recommendation}/actuator/health from per-service health groups
