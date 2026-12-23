@@ -1,0 +1,194 @@
+# MS117 quarkus-super-heroes at ae00455c01a7a50d89ae8f1db99483abd27abe25, built from source.
+# Build the jars first (see README), then: docker compose up -d --build --wait
+# MS117_SRC: the source checkout at the pinned commit
+# Edge (single BASE_URL): http://127.0.0.1:20117
+name: ms117
+
+# Runs one Quarkus fast-jar built at the pinned commit (build context: the service directory).
+x-jvm: &jvm |
+  FROM eclipse-temurin:25-jre
+  COPY target/quarkus-app/ /deployments/
+  ENTRYPOINT ["java", "-Dquarkus.http.host=0.0.0.0", "-Djava.util.logging.manager=org.jboss.logmanager.LogManager", "-jar", "/deployments/quarkus-run.jar"]
+
+services:
+  fights-db:
+    image: mongo:8
+    environment:
+      MONGO_INITDB_DATABASE: fights
+      MONGO_INITDB_ROOT_USERNAME: super
+      MONGO_INITDB_ROOT_PASSWORD: super
+    volumes:
+      - ./db-init/fights.js:/docker-entrypoint-initdb.d/1-init-db.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  heroes-db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: superman
+      POSTGRES_PASSWORD: superman
+      POSTGRES_DB: heroes_database
+    volumes:
+      - ./db-init/heroes.sql:/docker-entrypoint-initdb.d/1-init-tables.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U superman -d heroes_database"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  villains-db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: superbad
+      POSTGRES_PASSWORD: superbad
+      POSTGRES_DB: villains_database
+    volumes:
+      - ./db-init/villains.sql:/docker-entrypoint-initdb.d/1-init-tables.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U superbad -d villains_database"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  locations-db:
+    image: mariadb:11.5
+    environment:
+      MARIADB_USER: locations
+      MARIADB_PASSWORD: locations
+      MARIADB_DATABASE: locations_database
+      MARIADB_ROOT_PASSWORD: locations
+      MARIADB_SKIP_TEST_DB: "yes"
+    volumes:
+      - ./db-init/locations.sql:/docker-entrypoint-initdb.d/1-init-tables.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+
+  apicurio:
+    image: quay.io/apicurio/apicurio-registry:3.1.7
+    environment:
+      REGISTRY_AUTH_ANONYMOUS_READ_ACCESS_ENABLED: "true"
+      QUARKUS_HTTP_PORT: 8086
+
+  fights-kafka:
+    image: apache/kafka-native:4.2.0
+    environment:
+      LOG_DIR: /tmp/logs
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://fights-kafka:9092
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+
+  rest-heroes:
+    image: ms117/rest-heroes:ae00455
+    build:
+      context: ${MS117_SRC:-../../../decompositor/datasets/microservices/local/MS117}/rest-heroes
+      dockerfile_inline: *jvm
+    depends_on:
+      heroes-db: {condition: service_healthy}
+    environment:
+      QUARKUS_DATASOURCE_REACTIVE_URL: postgresql://heroes-db:5432/heroes_database
+      QUARKUS_HIBERNATE_ORM_SCHEMA_MANAGEMENT_STRATEGY: validate
+      QUARKUS_DATASOURCE_USERNAME: superman
+      QUARKUS_DATASOURCE_PASSWORD: superman
+      QUARKUS_HIBERNATE_ORM_SQL_LOAD_SCRIPT: no-file
+      QUARKUS_OTEL_SDK_DISABLED: "true"
+    restart: on-failure
+
+  rest-villains:
+    image: ms117/rest-villains:ae00455
+    build:
+      context: ${MS117_SRC:-../../../decompositor/datasets/microservices/local/MS117}/rest-villains
+      dockerfile_inline: *jvm
+    depends_on:
+      villains-db: {condition: service_healthy}
+    environment:
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://villains-db:5432/villains_database
+      QUARKUS_HIBERNATE_ORM_SCHEMA_MANAGEMENT_STRATEGY: validate
+      QUARKUS_DATASOURCE_USERNAME: superbad
+      QUARKUS_DATASOURCE_PASSWORD: superbad
+      QUARKUS_HIBERNATE_ORM_SQL_LOAD_SCRIPT: no-file
+      QUARKUS_OTEL_SDK_DISABLED: "true"
+    restart: on-failure
+
+  grpc-locations:
+    image: ms117/grpc-locations:ae00455
+    build:
+      context: ${MS117_SRC:-../../../decompositor/datasets/microservices/local/MS117}/grpc-locations
+      dockerfile_inline: *jvm
+    depends_on:
+      locations-db: {condition: service_healthy}
+    environment:
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:mariadb://locations-db:3306/locations_database
+      QUARKUS_HIBERNATE_ORM_SCHEMA_MANAGEMENT_STRATEGY: validate
+      QUARKUS_DATASOURCE_USERNAME: locations
+      QUARKUS_DATASOURCE_PASSWORD: locations
+      QUARKUS_HIBERNATE_ORM_SQL_LOAD_SCRIPT: no-file
+      QUARKUS_OTEL_SDK_DISABLED: "true"
+    restart: on-failure
+
+  rest-narration:
+    image: ms117/rest-narration:ae00455
+    build:
+      context: ${MS117_SRC:-../../../decompositor/datasets/microservices/local/MS117}/rest-narration
+      dockerfile_inline: *jvm
+    environment:
+      # No AI provider in the benchmark: an unreachable endpoint makes narration use its fixed fallbacks.
+      QUARKUS_LANGCHAIN4J_OPENAI_BASE_URL: http://127.0.0.1:9/v1/
+      QUARKUS_OTEL_SDK_DISABLED: "true"
+    restart: on-failure
+
+  rest-fights:
+    image: ms117/rest-fights:ae00455
+    build:
+      context: ${MS117_SRC:-../../../decompositor/datasets/microservices/local/MS117}/rest-fights
+      dockerfile_inline: *jvm
+    depends_on:
+      fights-db: {condition: service_healthy}
+      apicurio: {condition: service_started}
+      fights-kafka: {condition: service_started}
+    environment:
+      QUARKUS_MONGODB_HOSTS: fights-db:27017
+      KAFKA_BOOTSTRAP_SERVERS: PLAINTEXT://fights-kafka:9092
+      QUARKUS_LIQUIBASE_MONGODB_MIGRATE_AT_START: "false"
+      QUARKUS_MONGODB_CREDENTIALS_USERNAME: superfight
+      QUARKUS_MONGODB_CREDENTIALS_PASSWORD: superfight
+      QUARKUS_STORK_HERO_SERVICE_SERVICE_DISCOVERY_ADDRESS_LIST: rest-heroes:8083
+      QUARKUS_STORK_VILLAIN_SERVICE_SERVICE_DISCOVERY_ADDRESS_LIST: rest-villains:8084
+      QUARKUS_STORK_NARRATION_SERVICE_SERVICE_DISCOVERY_ADDRESS_LIST: rest-narration:8087
+      QUARKUS_GRPC_CLIENTS_LOCATIONS_HOST: grpc-locations
+      QUARKUS_GRPC_CLIENTS_LOCATIONS_PORT: 8089
+      MP_MESSAGING_CONNECTOR_SMALLRYE_KAFKA_APICURIO_REGISTRY_URL: http://apicurio:8086/apis/registry/v2
+      QUARKUS_OTEL_SDK_DISABLED: "true"
+    restart: on-failure
+
+  event-statistics:
+    image: ms117/event-statistics:ae00455
+    build:
+      context: ${MS117_SRC:-../../../decompositor/datasets/microservices/local/MS117}/event-statistics
+      dockerfile_inline: *jvm
+    depends_on: [apicurio, fights-kafka]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: PLAINTEXT://fights-kafka:9092
+      MP_MESSAGING_CONNECTOR_SMALLRYE_KAFKA_APICURIO_REGISTRY_URL: http://apicurio:8086/apis/registry/v2
+      QUARKUS_OTEL_SDK_DISABLED: "true"
+    restart: on-failure
+
+  edge:
+    image: nginx:1.27-alpine
+    depends_on: [rest-heroes, rest-villains, rest-fights, rest-narration, event-statistics]
+    ports:
+      - "127.0.0.1:20117:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro

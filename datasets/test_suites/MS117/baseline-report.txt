@@ -1,0 +1,41 @@
+MS117 baseline (quarkus-super-heroes @ ae00455), 2026-12-19
+Suite: 201 tests + 7 destructive. Python 3.12, pytest 9.2.0, httpx 0.29.0, websockets 15.0.1.
+Environment: startup/docker-compose.yml, edge http://127.0.0.1:20117, Docker Desktop on Apple Silicon (native arm64).
+
+== 1 after reset (11:24:05Z)
+201 passed, 7 skipped in 67.03s (0:01:07)
+== 2 dirty state (11:25:12Z)
+201 passed, 7 skipped in 61.57s (0:01:01)
+== 3 reversed (11:26:14Z)
+201 passed, 7 skipped in 61.66s (0:01:01)
+== 4 (not destructive: variables were not split; plain dirty run) (11:27:16Z)
+201 passed, 7 skipped in 61.53s (0:01:01)
+== 5 dirty (11:28:18Z)
+201 passed, 7 skipped in 60.63s (0:01:00)
+== 6 after second reset, reversed (11:29:35Z)
+201 passed, 7 skipped in 66.29s (0:01:06)
+== 7 dirty (11:30:42Z)
+201 passed, 7 skipped in 62.56s (0:01:02)
+== 8 dirty (11:31:45Z)
+201 passed, 7 skipped in 62.00s (0:01:01)
+== 9 destructive only (11:32:59Z)
+7 passed in 9.79s
+== 10 dirty after destructive (11:33:09Z)
+201 passed, 7 skipped in 62.50s (0:01:02)
+== 11 through run_suite.sh (11:34:12Z)
+run MS117-20261219T113412Z
+system MS117: 201 passed, 0 failed, 7 skipped
+T24ad6af5  skipped
+T2898b5d5  skipped
+Ta013d76e  skipped
+Tb7ff0ba5  skipped
+Te1978d3e  skipped
+Ted15db95  skipped
+Tf4532068  skipped
+
+# After making the compose build portable (inline Dockerfile) and switching suite deadlines to a monotonic clock.
+# One readiness attempt in between ended early because the host slept during the wait (wall-clock jump); not a system failure.
+== 12 after reset, through run_suite.sh (13:02:37Z)
+system MS117: 201 passed, 0 failed, 7 skipped
+== 13 dirty, through run_suite.sh (13:03:56Z)
+system MS117: 201 passed, 0 failed, 7 skipped

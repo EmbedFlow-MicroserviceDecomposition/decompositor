@@ -14,6 +14,7 @@ Black-box HTTP suites for benchmark pairs. Each suite runs against one `BASE_URL
 | MS021 | TeaStore | 100 | Final, baseline 6/6 |
 | MS032 | event-sourcing-microservices-example | 78 | Final, baseline 5/5 |
 | MS118 | LakesideMutual | 127 + 1 destructive | Final, baseline 10/10 |
+| MS117 | quarkus-super-heroes | 201 + 7 destructive | Final, baseline 13/13 |
 | MS114 | yas | about 650 (draft) | Parked: the pinned commit has a broken Spring Boot 4 upgrade |
 
 Each `<ID>/` has `suite/` (pytest), `startup/` (how the original was started), `README.md` (public contract and run notes) and `baseline-report.txt`.
