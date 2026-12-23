@@ -1,0 +1,82 @@
+monolith_class,original_service,original_class,note
+com.piggymetrics.MonolithApplication,new,,"single entry point replacing AuthApplication, AccountApplication, StatisticsApplication and NotificationServiceApplication"
+com.piggymetrics.account.client.AuthServiceClient,account-service,com.piggymetrics.account.client.AuthServiceClient,Feign annotations removed; implemented in-process by AuthServiceClientImpl
+com.piggymetrics.account.client.AuthServiceClientImpl,new,,in-process call to auth UserService instead of Feign POST /uaa/users; failures become HTTP 500 as with Hystrix
+com.piggymetrics.account.client.StatisticsServiceClient,account-service,com.piggymetrics.account.client.StatisticsServiceClient,Feign annotations removed; implemented in-process by StatisticsServiceClientImpl
+com.piggymetrics.account.client.StatisticsServiceClientFallback,account-service,com.piggymetrics.account.client.StatisticsServiceClientFallback,
+com.piggymetrics.account.client.StatisticsServiceClientImpl,new,,in-process call to StatisticsService instead of Feign PUT /statistics/{name}; JSON conversion + validation; failures go to StatisticsServiceClientFallback
+com.piggymetrics.account.config.ResourceServerConfig,account-service,com.piggymetrics.account.config.ResourceServerConfig,limited to /accounts/**; own ResourceServerConfiguration bean; token services use in-process user info; OAuth2 client/Feign interceptor beans removed
+com.piggymetrics.account.controller.AccountController,account-service,com.piggymetrics.account.controller.AccountController,
+com.piggymetrics.account.controller.ErrorHandler,account-service,com.piggymetrics.account.controller.ErrorHandler,@ControllerAdvice limited to the account package (it only applied to account-service)
+com.piggymetrics.account.domain.Account,account-service,com.piggymetrics.account.domain.Account,
+com.piggymetrics.account.domain.Currency,account-service,com.piggymetrics.account.domain.Currency,
+com.piggymetrics.account.domain.Item,account-service,com.piggymetrics.account.domain.Item,
+com.piggymetrics.account.domain.Saving,account-service,com.piggymetrics.account.domain.Saving,
+com.piggymetrics.account.domain.TimePeriod,account-service,com.piggymetrics.account.domain.TimePeriod,
+com.piggymetrics.account.domain.User,account-service,com.piggymetrics.account.domain.User,
+com.piggymetrics.account.repository.AccountRepository,account-service,com.piggymetrics.account.repository.AccountRepository,
+com.piggymetrics.account.service.AccountService,account-service,com.piggymetrics.account.service.AccountService,
+com.piggymetrics.account.service.AccountServiceImpl,account-service,com.piggymetrics.account.service.AccountServiceImpl,
+com.piggymetrics.account.service.security.CustomUserInfoTokenServices,account-service,com.piggymetrics.account.service.security.CustomUserInfoTokenServices,HTTP call to /uaa/users/current replaced by UserInfoClient
+com.piggymetrics.auth.config.OAuth2AuthorizationConfig,auth-service,com.piggymetrics.auth.config.OAuth2AuthorizationConfig,OAuth2 endpoints mapped under /uaa (former context path)
+com.piggymetrics.auth.config.ResourceServerConfig,new,,resource server chain for /uaa/** that Spring Boot auto-configured for @EnableResourceServer on AuthApplication
+com.piggymetrics.auth.config.WebSecurityConfig,auth-service,com.piggymetrics.auth.config.WebSecurityConfig,filter chain limited to /uaa/**
+com.piggymetrics.auth.controller.UserController,auth-service,com.piggymetrics.auth.controller.UserController,
+com.piggymetrics.auth.domain.User,auth-service,com.piggymetrics.auth.domain.User,
+com.piggymetrics.auth.repository.UserRepository,auth-service,com.piggymetrics.auth.repository.UserRepository,
+com.piggymetrics.auth.service.UserService,auth-service,com.piggymetrics.auth.service.UserService,
+com.piggymetrics.auth.service.UserServiceImpl,auth-service,com.piggymetrics.auth.service.UserServiceImpl,
+com.piggymetrics.auth.service.security.MongoUserDetailsService,auth-service,com.piggymetrics.auth.service.security.MongoUserDetailsService,
+com.piggymetrics.monolith.ContextRootRedirectFilter,new,,302 redirect /accounts -> /accounts/ etc. as the servlet container did for each service context root
+com.piggymetrics.monolith.CustomConversionsConfig,shared,com.piggymetrics.statistics.StatisticsApplication.CustomConversionsConfig;com.piggymetrics.notification.NotificationServiceApplication.CustomConversionsConfig,merges the Mongo custom conversions of statistics-service and notification-service
+com.piggymetrics.monolith.ErrorPageSecurityFilterRemover,new,,"removes the Spring Boot 2.6+ ErrorPageSecurityFilter, which the original (Boot 2.0) did not have"
+com.piggymetrics.monolith.GatewaySecurityConfig,new,,open filter chain for paths outside the four services (UI formerly served by the gateway)
+com.piggymetrics.monolith.InProcessUserInfoTokenServices,new,,"equivalent of Spring Boot UserInfoTokenServices auto-configured in notification-service, with in-process user info"
+com.piggymetrics.monolith.JacksonConfig,new,,keeps original JSON format: +0000 date format and Java 8 property order of library types (nested mix-in classes)
+com.piggymetrics.monolith.JsonCharsetFilter,new,,restores Content-Type application/json;charset=UTF-8 written by the original Spring 5.0 services
+com.piggymetrics.monolith.MethodSecurityConfig,new,,replaces @EnableGlobalMethodSecurity of each service; OAuth2 expression handler as configured by Boot 2.0
+com.piggymetrics.monolith.OriginalErrorAttributes,new,,error body attribute order of Spring Boot 2.0 (errors before message)
+com.piggymetrics.monolith.ServicePathConfig,new,,"path prefixes /uaa, /accounts, /statistics, /notifications per service package (former context paths)"
+com.piggymetrics.monolith.ServicePathRequestMatcher,new,,"matches a service by path prefix, also for error dispatches, to select its security filter chain"
+com.piggymetrics.monolith.SingleResourceServerConfiguration,new,,one resource server filter chain per service instead of one @EnableResourceServer per application
+com.piggymetrics.monolith.UserInfoClient,new,,in-process replacement of GET /uaa/users/current used by the resource servers to check tokens
+com.piggymetrics.notification.client.AccountServiceClient,notification-service,com.piggymetrics.notification.client.AccountServiceClient,Feign annotations removed; implemented in-process by AccountServiceClientImpl
+com.piggymetrics.notification.client.AccountServiceClientImpl,new,,in-process call to AccountService instead of Feign GET /accounts/{name}
+com.piggymetrics.notification.config.ResourceServerConfig,notification-service,com.piggymetrics.notification.config.ResourceServerConfig,limited to /notifications/**; own ResourceServerConfiguration bean; token services use in-process user info; OAuth2 client/Feign interceptor beans removed
+com.piggymetrics.notification.controller.RecipientController,notification-service,com.piggymetrics.notification.controller.RecipientController,
+com.piggymetrics.notification.domain.Frequency,notification-service,com.piggymetrics.notification.domain.Frequency,
+com.piggymetrics.notification.domain.NotificationSettings,notification-service,com.piggymetrics.notification.domain.NotificationSettings,
+com.piggymetrics.notification.domain.NotificationType,notification-service,com.piggymetrics.notification.domain.NotificationType,
+com.piggymetrics.notification.domain.Recipient,notification-service,com.piggymetrics.notification.domain.Recipient,
+com.piggymetrics.notification.repository.RecipientRepository,notification-service,com.piggymetrics.notification.repository.RecipientRepository,
+com.piggymetrics.notification.repository.converter.FrequencyReaderConverter,notification-service,com.piggymetrics.notification.repository.converter.FrequencyReaderConverter,
+com.piggymetrics.notification.repository.converter.FrequencyWriterConverter,notification-service,com.piggymetrics.notification.repository.converter.FrequencyWriterConverter,
+com.piggymetrics.notification.service.EmailService,notification-service,com.piggymetrics.notification.service.EmailService,
+com.piggymetrics.notification.service.EmailServiceImpl,notification-service,com.piggymetrics.notification.service.EmailServiceImpl,@RefreshScope removed (no Spring Cloud Config)
+com.piggymetrics.notification.service.NotificationService,notification-service,com.piggymetrics.notification.service.NotificationService,
+com.piggymetrics.notification.service.NotificationServiceImpl,notification-service,com.piggymetrics.notification.service.NotificationServiceImpl,
+com.piggymetrics.notification.service.RecipientService,notification-service,com.piggymetrics.notification.service.RecipientService,
+com.piggymetrics.notification.service.RecipientServiceImpl,notification-service,com.piggymetrics.notification.service.RecipientServiceImpl,
+com.piggymetrics.statistics.client.ExchangeRatesClient,statistics-service,com.piggymetrics.statistics.client.ExchangeRatesClient,Feign annotations removed; implemented by ExchangeRatesClientImpl (HTTP to rates.url)
+com.piggymetrics.statistics.client.ExchangeRatesClientFallback,statistics-service,com.piggymetrics.statistics.client.ExchangeRatesClientFallback,unchanged; like in the original it is not used (Hystrix was not enabled for Feign in statistics-service)
+com.piggymetrics.statistics.client.ExchangeRatesClientImpl,new,,"RestTemplate client for the external rates API (GET ${rates.url}/latest?base=USD), replaces Feign"
+com.piggymetrics.statistics.config.ResourceServerConfig,statistics-service,com.piggymetrics.statistics.config.ResourceServerConfig,limited to /statistics/**; own ResourceServerConfiguration bean; token services use in-process user info
+com.piggymetrics.statistics.controller.StatisticsController,statistics-service,com.piggymetrics.statistics.controller.StatisticsController,
+com.piggymetrics.statistics.domain.Account,statistics-service,com.piggymetrics.statistics.domain.Account,
+com.piggymetrics.statistics.domain.Currency,statistics-service,com.piggymetrics.statistics.domain.Currency,
+com.piggymetrics.statistics.domain.ExchangeRatesContainer,statistics-service,com.piggymetrics.statistics.domain.ExchangeRatesContainer,
+com.piggymetrics.statistics.domain.Item,statistics-service,com.piggymetrics.statistics.domain.Item,
+com.piggymetrics.statistics.domain.Saving,statistics-service,com.piggymetrics.statistics.domain.Saving,
+com.piggymetrics.statistics.domain.TimePeriod,statistics-service,com.piggymetrics.statistics.domain.TimePeriod,
+com.piggymetrics.statistics.domain.timeseries.DataPoint,statistics-service,com.piggymetrics.statistics.domain.timeseries.DataPoint,
+com.piggymetrics.statistics.domain.timeseries.DataPointId,statistics-service,com.piggymetrics.statistics.domain.timeseries.DataPointId,
+com.piggymetrics.statistics.domain.timeseries.ItemMetric,statistics-service,com.piggymetrics.statistics.domain.timeseries.ItemMetric,
+com.piggymetrics.statistics.domain.timeseries.StatisticMetric,statistics-service,com.piggymetrics.statistics.domain.timeseries.StatisticMetric,
+com.piggymetrics.statistics.repository.DataPointRepository,statistics-service,com.piggymetrics.statistics.repository.DataPointRepository,
+com.piggymetrics.statistics.repository.converter.DataPointIdReaderConverter,statistics-service,com.piggymetrics.statistics.repository.converter.DataPointIdReaderConverter,
+com.piggymetrics.statistics.repository.converter.DataPointIdWriterConverter,statistics-service,com.piggymetrics.statistics.repository.converter.DataPointIdWriterConverter,
+com.piggymetrics.statistics.service.ExchangeRatesService,statistics-service,com.piggymetrics.statistics.service.ExchangeRatesService,
+com.piggymetrics.statistics.service.ExchangeRatesServiceImpl,statistics-service,com.piggymetrics.statistics.service.ExchangeRatesServiceImpl,
+com.piggymetrics.statistics.service.StatisticsService,statistics-service,com.piggymetrics.statistics.service.StatisticsService,
+com.piggymetrics.statistics.service.StatisticsServiceImpl,statistics-service,com.piggymetrics.statistics.service.StatisticsServiceImpl,
+com.piggymetrics.statistics.service.security.CustomUserInfoTokenServices,statistics-service,com.piggymetrics.statistics.service.security.CustomUserInfoTokenServices,HTTP call to /uaa/users/current replaced by UserInfoClient

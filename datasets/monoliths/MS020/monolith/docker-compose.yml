@@ -1,0 +1,51 @@
+# PiggyMetrics monolith: application + one MongoDB + exchange-rates stub.
+#   docker compose up -d --build       start (app on http://127.0.0.1:20420)
+#   docker compose down -v             stop and delete all data
+name: ms020-monolith
+
+services:
+  mongodb:
+    image: mongo:4.4
+    restart: unless-stopped
+    volumes: ["mongo-data:/data/db"]
+    ports: ["127.0.0.1:20422:27017"]
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # runs the original demo account dump on every start, like the original account-mongodb image
+  mongo-seed:
+    image: mongo:4.4
+    restart: "no"
+    depends_on: {mongodb: {condition: service_healthy}}
+    volumes: ["./account-service-dump.js:/seed/account-service-dump.js:ro"]
+    command: ["mongo", "--host", "mongodb", "piggymetrics", "/seed/account-service-dump.js"]
+
+  # stand-in for the external exchange rates API (GET /latest?base=USD)
+  rates-stub:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes: ["./rates-stub.conf:/etc/nginx/conf.d/default.conf:ro"]
+    ports: ["127.0.0.1:20421:80"]
+
+  app:
+    build: .
+    image: ms020-piggymetrics-monolith:latest
+    restart: unless-stopped
+    depends_on:
+      mongodb: {condition: service_healthy}
+      mongo-seed: {condition: service_completed_successfully}
+      rates-stub: {condition: service_started}
+    environment:
+      SERVER_PORT: "20420"
+      MONGODB_URI: mongodb://mongodb:27017/piggymetrics
+      RATES_URL: http://rates-stub
+      ACCOUNT_SERVICE_PASSWORD: ms020-account
+      STATISTICS_SERVICE_PASSWORD: ms020-statistics
+      NOTIFICATION_SERVICE_PASSWORD: ms020-notification
+    ports: ["127.0.0.1:20420:20420"]
+
+volumes:
+  mongo-data:

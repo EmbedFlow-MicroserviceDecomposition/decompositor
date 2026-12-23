@@ -1,0 +1,69 @@
+# Merged configuration of auth-service, account-service, statistics-service and
+# notification-service (config/src/main/resources/shared/*.yml in the original).
+
+server:
+  port: ${SERVER_PORT:20420}
+  error:
+    include-message: always
+    include-binding-errors: always
+  servlet:
+    session:
+      cookie:
+        path: /uaa
+
+spring:
+  application:
+    name: piggymetrics-monolith
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://127.0.0.1:27017/piggymetrics}
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  mail:
+    host: smtp.gmail.com
+    port: 465
+    username: dev-user
+    password: dev-password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          socketFactory:
+            port: 465
+            class: javax.net.ssl.SSLSocketFactory
+            fallback: false
+          ssl:
+            enable: true
+
+security:
+  oauth2:
+    resource:
+      # kept for logging only; user info is resolved in-process
+      user-info-uri: in-process:/uaa/users/current
+
+# client secrets of the service clients registered in the authorization server
+# (defaults from env/original/ms020.env; environment variables of the same name override them)
+ACCOUNT_SERVICE_PASSWORD: ms020-account
+STATISTICS_SERVICE_PASSWORD: ms020-statistics
+NOTIFICATION_SERVICE_PASSWORD: ms020-notification
+
+rates:
+  url: ${RATES_URL:http://127.0.0.1:20421}
+
+remind:
+  cron: 0 0 0 * * *
+  email:
+    text: "Hey, {0}! We''ve missed you here on PiggyMetrics. It''s time to check your budget statistics.\r\n\r\nCheers,\r\nPiggyMetrics team"
+    subject: PiggyMetrics reminder
+
+backup:
+  cron: 0 0 12 * * *
+  email:
+    text: "Howdy, {0}. Your account backup is ready.\r\n\r\nCheers,\r\nPiggyMetrics team"
+    subject: PiggyMetrics account backup
+    attachment: backup.json
+
+logging:
+  level:
+    org.springframework.security: INFO
